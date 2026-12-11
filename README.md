@@ -16,6 +16,7 @@ A weekly family meal planner. It runs entirely in the browser: open `index.html`
 - **Use up first:** track leftover ingredients from the Plan page. The planner favors recipes that use them early in the week.
 - **One meal from your leftovers:** Claude writes a single recipe that uses every leftover you've listed, checks which ones it used, and lets you plan it for any night.
 - **Busy nights:** mark nights as busy (in Settings for every week, or per week) and they get a quick or slow cooker meal.
+- **Notes and "To be decided":** tap the note button on any night to type a note ("Potluck: bring a dish"). Pick **To be decided** in the category list to hold a night with no recipe and nothing on the grocery list, then tap **Choose** when you decide. Notes stay when the dinner changes or the night is cleared, and they show in the shared menu.
 - **Ratings:** rate past nights with stars and a separate "the kids loved it / not a hit." Both steer future plans.
 - **Batch size:** make a half, 1½ or double batch on any night; the recipe and grocery amounts adjust, including ranges like "2-3 cloves" and the number of servings.
 - **Cook view:** big checkable ingredients and steps, the screen stays on, and any "simmer 20 minutes" in a step becomes a tap-to-start timer.
