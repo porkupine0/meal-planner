@@ -563,6 +563,17 @@ function weekStartDate(offset=0){
   return addDays(t, -diff + 7*offset);
 }
 const weekDates = start => Array.from({length:7}, (_,i) => addDays(start,i));
+// Iron week: optional settings ironStart/ironEvery/ironDays. Worked out from dates each time; nothing is stored on weeks.
+const ironCfg = () => { const s = S.settings; if (!s.ironStart || !/^\d{4}-\d{2}-\d{2}$/.test(s.ironStart)) return null;
+  return {start: s.ironStart, every: Math.min(45, Math.max(20, Math.round(+s.ironEvery) || 28)), len: Math.min(10, Math.max(1, Math.round(+s.ironDays) || 5))}; };
+const ironDiff = (aISO, bISO) => Math.round((parseISO(aISO) - parseISO(bISO)) / 864e5); // local dates; round absorbs DST
+function isIronDay(dateISO){ const c = ironCfg(); if (!c) return false;
+  const d = ironDiff(dateISO, c.start); return ((d % c.every) + c.every) % c.every < c.len; } // works before and after the start
+function ironNext(fromISO, n = 2){ const c = ironCfg(); if (!c) return [];
+  let k = Math.floor(ironDiff(fromISO, c.start) / c.every); const out = [];
+  if (ironDiff(fromISO, c.start) - k * c.every >= c.len) k++; // today is past this run's end
+  for (; out.length < n; k++) { const st = addDays(parseISO(c.start), k * c.every); out.push({start: iso(st), end: iso(addDays(st, c.len - 1))}); }
+  return out; }
 function hashStr(s){ let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const fmtMin = m => !m ? '' : m < 60 ? `${m} min` : `${Math.floor(m/60)} hr${m%60 ? ' ' + (m%60) + ' min' : ''}`;
@@ -2722,6 +2733,17 @@ function viewSettings(){
       <select id="mc">${[2,3,4,5,7].map(n => `<option value="${n}" ${(+st.maxChicken||3)===n?'selected':''}>${n === 7 ? 'No limit' : n}</option>`).join('')}</select>
       <p class="muted" style="margin:6px 0 0;font-size:13px">The planner also avoids the same main protein, or two soups, on back-to-back nights.</p>
     </div>
+    <div class="panel"><h3>Iron week</h3>
+      <label class="label" for="iron-start">Next start date</label>
+      <input type="date" id="iron-start" value="${esc(st.ironStart || '')}" style="margin:6px 0 12px">
+      <label class="label" for="iron-every" style="display:block">Repeats every</label>
+      <select id="iron-every" style="margin:6px 0 12px">${Array.from({length:26}, (_,i) => i + 20).map(n => `<option value="${n}" ${(ironCfg()?.every || 28) === n ? 'selected' : ''}>${n} days</option>`).join('')}</select>
+      <label class="label" for="iron-len" style="display:block">Lasts</label>
+      <select id="iron-len" style="margin:6px 0 0">${Array.from({length:10}, (_,i) => i + 1).map(n => `<option value="${n}" ${(ironCfg()?.len || 5) === n ? 'selected' : ''}>${n} day${n > 1 ? 's' : ''}</option>`).join('')}</select>
+      <p class="muted" style="margin:10px 0 0;font-size:13px">On these nights the planner picks iron-rich dinners first, and the Plan shows a reminder. Leave the date empty to turn it off. Both phones see the same setting.</p>
+      ${ironCfg() ? `<p class="muted" id="iron-preview" style="margin:8px 0 0;font-size:13px">Coming up: ${ironNext(iso(new Date())).map(r => `${fmtD(parseISO(r.start))} – ${fmtD(parseISO(r.end))}`).join(', ')}</p>
+      <div style="margin-top:10px"><button class="btn" data-act="ironoff">Turn off</button></div>` : ''}
+    </div>
     <div class="panel"><h3>Appearance</h3>
       ${[['light','Light'],['dark','Dark'],['auto','Match my phone']].map(([k,l]) => `<label class="mini" style="margin:4px 0"><input type="radio" name="theme" value="${k}" ${theme()===k?'checked':''}> ${l}</label>`).join('')}
       <p class="muted" style="margin:6px 0 0;font-size:13px">Saved on this phone only.</p>
@@ -3252,6 +3274,7 @@ document.addEventListener('click', async e => {
     case 'kid': { const r = S.byId[t.dataset.id]; const v = +t.dataset.v; saveOverride(r.id, {kr: r.kr === v ? undefined : v}); render(); return; }
     case 'busy': editWeek(w => { const d = w.days[day]; d.busy = !d.busy; const r = d.rid && S.byId[d.rid]; if (d.busy && r && !d.locked && !isBusyOk(r) && d.cat && !NOCOOK.some(n=>n[0]===d.cat)) { const n = pick(d.cat, w, day, Math.random, d.rid); if (n) { d.rid = n; toast('Swapped in a quicker meal'); } } }); return;
     case 'draftbusy': { const w = getWeek(curStart()); w.days[day].busy = !w.days[day].busy; return render(); }
+    case 'ironoff': { S.settings.ironStart = null; saveSettings(); return render(); }
     case 'patbusy': { const dw = t.dataset.dow; S.settings.busy = {...(S.settings.busy||{}), [dw]: !S.settings.busy?.[dw]}; S.drafts = {}; saveSettings(); return render(); }
     case 'cook': { const m = {type:'cook', id:t.dataset.id, done:{}, scale: +t.dataset.scale || 1, white: t.dataset.white === '1'}; openModal(m); keepAwake(true).then(ok => { if (ok && S.modal === m) { m.awake = true; renderModal(); } else if (ok) keepAwake(false); }); return; }
     case 'timer': startTimer(+t.dataset.min, t.dataset.label); return;
@@ -3351,6 +3374,9 @@ document.addEventListener('change', e => {
   if (t.id === 'ws') { S.settings.weekStart = +t.value; S.drafts = {}; migrateWeekStart(+t.value); saveSettings(); S.weekOffset = 0; toast(`Weeks now start on ${DOWL[+t.value]}. Your planned meals moved to match.`); return render(); }
   if (t.id === 'nr') { S.settings.noRepeat = +t.value; saveSettings(); return; }
   if (t.id === 'fam') { S.settings.family = +t.value; saveSettings(); toast(+t.value ? `Recipes are sized for ${t.value}` : 'Recipes stay as written'); return render(); }
+  if (t.id === 'iron-start') { S.settings.ironStart = t.value || null; saveSettings(); return render(); }
+  if (t.id === 'iron-every') { S.settings.ironEvery = +t.value; saveSettings(); return render(); }
+  if (t.id === 'iron-len') { S.settings.ironDays = +t.value; saveSettings(); return render(); }
   if (t.id === 'mc') { S.settings.maxChicken = +t.value; saveSettings(); return; }
   if (t.name === 'theme') { applyTheme(t.value); return; }
   if (t.name === 'red') { S.settings.redMode = t.value; saveSettings(); return render(); }
@@ -3424,7 +3450,7 @@ async function boot(){
   else if (FB_CONFIG.apiKey) startFirebase();
 }
 // For automated checks only: ?debug exposes the internals.
-if (/[?&]debug\b/.test(location.search)) window.__T = {menuText, daySlots, proteinNote, proteinOf, tileEmoji, nuOf, S, asLeanBeef, parseIngredient, ingOf, cleanName, whiteSwap, swapsList, fitsDay, reminder, groceryModel, groceryEntries, walmartModel, wmDefault, wmPick, packsFor, editWeek, getWeek, curStart, pick, generateWeek, render, scaleLine, aisleOf};
+if (/[?&]debug\b/.test(location.search)) window.__T = {ironCfg, isIronDay, ironNext, menuText, daySlots, proteinNote, proteinOf, tileEmoji, nuOf, S, asLeanBeef, parseIngredient, ingOf, cleanName, whiteSwap, swapsList, fitsDay, reminder, groceryModel, groceryEntries, walmartModel, wmDefault, wmPick, packsFor, editWeek, getWeek, curStart, pick, generateWeek, render, scaleLine, aisleOf};
 boot();
 // ---------- updates (GitHub Pages) ----------
 // Home-screen apps keep running an old copy, so check for a newer version when the app is opened or brought back.

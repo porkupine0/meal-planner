@@ -65,6 +65,11 @@ SC['settings-both'] = async ({ A, B, R }) => { // A changes household size, B to
   await par(() => setSel(A, '#fam', '6'), () => click(B, '[data-staple="6"]'), 700); await H.quiesce(R);
   const s = R.store['app/settings']; const lost = []; if (s.family !== 6) lost.push('family'); if (!s.staples.find(x => x.name === 'Shredded cheese').on) lost.push('staple6'); return { lost };
 };
+SC['settings-iron'] = async ({ A, B, R }) => { // A sets the Iron week start date, B toggles a staple
+  await go(A, 'settings'); await go(B, 'settings');
+  await par(() => setSel(A, '#iron-start', '2027-01-04'), () => click(B, '[data-staple="6"]'), 700); await H.quiesce(R);
+  const s = R.store['app/settings']; const lost = []; if (s.ironStart !== '2027-01-04') lost.push('ironStart'); if (!s.staples.find(x => x.name === 'Shredded cheese').on) lost.push('staple6'); return { lost };
+};
 SC['settings-vs-shopping'] = async ({ A, B, R }) => {
   await go(A, 'settings'); await go(B, 'grocery'); const cks = shuffle(await keys(B, '[data-check]')).slice(0, 4);
   await par(() => setSel(A, '#fam', '5'), () => seq(cks.map(k => () => click(B, q(k))), [80, 250]), 500); await H.quiesce(R);
