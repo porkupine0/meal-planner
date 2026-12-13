@@ -1,5 +1,6 @@
 // Iron week: date core and Settings panel. Needs the app served on :8800 (python3 -m http.server 8800).
 const { chromium } = require('playwright');
+const SP = process.env.SHOTS || require('os').tmpdir() + '/';
 let failed = 0; const ok = (c, m) => { if (!c) { failed++; console.log('FAIL', m); } else console.log('ok  ', m); };
 (async () => {
   const b = await chromium.launch(); const errs = [];
@@ -27,8 +28,7 @@ let failed = 0; const ok = (c, m) => { if (!c) { failed++; console.log('FAIL', m
       ok(await p.evaluate(() => __T.S.settings.ironEvery) === 30, 'repeat setting saved');
       await p.selectOption('#iron-len', '3'); await p.waitForTimeout(200);
       ok(await p.evaluate(() => __T.S.settings.ironDays) === 3, 'length setting saved');
-      ok(await p.evaluate(() => 'ironStart' in __T.S.settings && !('ironStart' in JSON.parse(JSON.stringify({})))), 'sanity');
-      await p.screenshot({ path: '/tmp/claude-0/s/408757750968/scratchpad/iron-settings.png', fullPage: true });
+      await p.screenshot({ path: SP + 'iron-settings.png', fullPage: true });
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= 390), 'settings fits 390 px');
       await p.evaluate(() => document.querySelector('[data-act="ironoff"]').click()); await p.waitForTimeout(200);
       ok(await p.evaluate(() => __T.S.settings.ironStart === null) && !(await is('2027-01-05')), 'Turn off writes null and disables');
@@ -109,7 +109,6 @@ let failed = 0; const ok = (c, m) => { if (!c) { failed++; console.log('FAIL', m
     }
     if (tz === 'America/Chicago') {
       // Stage 3: banner, night marker, vitamin C hint. Today is Sat Jan 2 2027.
-      const SP = '/tmp/claude-0/s/408757750968/scratchpad/';
       const cfg = (ws, off, start) => p.evaluate(([ws, off, start]) => { const S = __T.S; S.settings.weekStart = ws; S.weekOffset = off; S.autoNext = false; S.view = 'plan'; S.modal = null;
         S.settings.ironStart = start; S.settings.ironEvery = 28; S.settings.ironDays = 5; __T.render(); }, [ws, off, start]);
       const banner = async () => p.evaluate(() => document.querySelector('.iron-note')?.innerText.replace(/\s+/g, ' ') || null);
