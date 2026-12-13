@@ -107,6 +107,74 @@ let failed = 0; const ok = (c, m) => { if (!c) { failed++; console.log('FAIL', m
         await p.evaluate(() => { __T.S.modal = null; document.getElementById('modal-root').innerHTML = ''; document.body.style.overflow = ''; });
       }
     }
+    if (tz === 'America/Chicago') {
+      // Stage 3: banner, night marker, vitamin C hint. Today is Sat Jan 2 2027.
+      const SP = '/tmp/claude-0/s/408757750968/scratchpad/';
+      const cfg = (ws, off, start) => p.evaluate(([ws, off, start]) => { const S = __T.S; S.settings.weekStart = ws; S.weekOffset = off; S.autoNext = false; S.view = 'plan'; S.modal = null;
+        S.settings.ironStart = start; S.settings.ironEvery = 28; S.settings.ironDays = 5; __T.render(); }, [ws, off, start]);
+      const banner = async () => p.evaluate(() => document.querySelector('.iron-note')?.innerText.replace(/\s+/g, ' ') || null);
+      const reset = () => p.evaluate(() => { const S = __T.S; S.modal = null; document.getElementById('modal-root').innerHTML = ''; document.body.style.overflow = ''; });
+      await cfg(5, 0, '2027-01-04');
+      let t = await banner(); console.log('     [wk5 cur Jan 1-7] ' + t);
+      ok(t && t.includes('starts Monday') && t.includes('Mon–Thu'), 'Fri-start current week: starts Monday');
+      ok(await p.evaluate(() => document.querySelector('.pattern').innerText.split('🥩').length - 1) === 4, 'setup grid shows 4 iron markers');
+      await p.screenshot({ path: SP + 'iron-setup.png', fullPage: true });
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= 390), 'setup fits 390 px');
+      await p.evaluate(() => { __T.S.settings.ironStart = null; __T.render(); });
+      ok(await banner() === null && await p.evaluate(() => !document.querySelector('.pattern').innerText.includes('🥩')), 'feature off: no banner, no markers');
+      await p.screenshot({ path: SP + 'iron-setup-off.png', fullPage: true });
+      await cfg(5, 0, '2027-01-04');
+      await p.click('[data-act="generate"]'); await p.waitForSelector('.day'); await p.waitForTimeout(300);
+      t = await banner(); console.log('     [wk5 cur planned] ' + t);
+      ok(t && t.includes('starts Monday'), 'banner still present after Make my plan');
+      ok(await p.$$eval('.day.iron', a => a.length) === 4, '4 .day.iron after planning');
+      ok(await p.$$eval('.day.iron', a => a.every(x => x.title === 'Iron night' && x.querySelector('.vh') && x.querySelector('[data-day]'))), 'iron cards have title, hidden text, data-day');
+      ok(await p.evaluate(() => { const n = document.querySelector('.iron-note'), t = document.querySelector('.tonight, [data-tonight]') || document.querySelector('.days'); return !!n && (n.compareDocumentPosition(t) & 4) !== 0; }), 'banner sits before the day cards');
+      // Vitamin C hint
+      const hint = () => p.evaluate(() => [...document.querySelectorAll('.day')].filter(a => a.querySelector('.iron-c')).map(a => a.querySelector('[data-day]').dataset.day));
+      let h = await hint();
+      ok(h.length > 0 && h.every(d => d >= '2027-01-04' && d <= '2027-01-07'), 'vitamin C hint on iron nights only: ' + h.join(','));
+      const target = h[0];
+      await p.evaluate(d => { __T.editWeek(w => { w.days[d].side = null; w.days[d].sideText = null; }); }, target); await p.waitForTimeout(150);
+      await p.evaluate(d => { __T.S.modal = {type: 'pick', day: d, side: true}; __T.render(); }, target);
+      await p.waitForSelector('[data-act="sidetext"]'); await p.waitForTimeout(100);
+      const labels = await p.$$eval('.modal [data-act="sidetext"], #modal-root [data-act="sidetext"]', a => a.map(x => x.textContent.trim()));
+      ok(['Bell peppers', 'Broccoli', 'Sliced tomatoes', 'Orange slices', 'Strawberries'].every(x => labels.includes(x)) && (await p.content()).includes('Vitamin C sides help with iron'), 'side picker shows vitamin C label and chips');
+      await p.screenshot({ path: SP + 'iron-side.png' });
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= 390), 'side picker fits 390 px');
+      await p.click('[data-act="sidetext"][data-text="Broccoli"]'); await p.waitForTimeout(250);
+      h = await hint(); ok(!h.includes(target), 'hint gone after choosing Broccoli');
+      await p.evaluate(d => { const e = document.querySelector(`[data-day="${d}"]`).closest('article'); e.scrollIntoView(); }, target);
+      // Non-iron night: no side, still no hint
+      const nonIron = await p.evaluate(() => { const d = [...document.querySelectorAll('.day:not(.iron):not(.past)')].find(a => a.querySelector('.meal')); return d ? d.querySelector('[data-day]').dataset.day : null; });
+      ok(nonIron && !(await hint()).includes(nonIron), 'no hint on non-iron night ' + nonIron);
+      await p.evaluate(() => { __T.render(); window.scrollTo(0, 0); });
+      await p.screenshot({ path: SP + 'iron-plan.png', fullPage: true });
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= 390), 'plan fits 390 px');
+      // Day header vs feature off
+      const hdr = () => p.evaluate(() => [...document.querySelectorAll('.day-h')].map(h => Math.round(h.getBoundingClientRect().height)));
+      const hOn = await hdr(); await p.evaluate(() => { __T.S.settings.ironStart = null; __T.render(); }); const hOff = await hdr();
+      await p.screenshot({ path: SP + 'iron-plan-off.png', fullPage: true });
+      ok(hOn.every((x, i) => x <= hOff[i]), `day header height not worse (on ${hOn.join(',')} off ${hOff.join(',')})`);
+      ok(await p.$$eval('.day.iron, .iron-note, .iron-c', a => a.length) === 0, 'feature off: no iron UI on the plan');
+      // Dark theme
+      await p.evaluate(() => { __T.S.settings.ironStart = '2027-01-04'; document.documentElement.dataset.theme = 'dark'; __T.render(); });
+      await p.screenshot({ path: SP + 'iron-dark.png', fullPage: true });
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= 390), 'dark plan fits 390 px');
+      await p.evaluate(() => { delete document.documentElement.dataset.theme; });
+      // Next week, Fri-start: Jan 8-14, Friday only
+      await cfg(5, 1, '2027-01-04'); t = await banner(); console.log('     [wk5 next Jan 8-14] ' + t);
+      ok(t && t.includes('Friday') && !t.includes('Mon') && !t.includes('starts'), 'next week shows Friday only');
+      await cfg(5, 2, '2027-01-04'); ok(await banner() === null, 'non-iron week: no banner');
+      await cfg(5, -1, '2027-01-04'); ok(await banner() === null, 'past week: no banner');
+      // Mon-start
+      await cfg(1, 0, '2027-01-04'); t = await banner(); console.log('     [wk1 cur Dec 28-Jan 3] ' + t);
+      ok(t && t.includes('next week') && t.includes('starting Monday'), 'Mon-start current week: next-week one-liner');
+      await cfg(1, 1, '2027-01-04'); t = await banner(); console.log('     [wk1 next Jan 4-10] ' + t);
+      ok(t && t.includes('starts Monday') && t.includes('Mon–Fri'), 'Mon-start next week: starts Monday, Mon-Fri');
+      await cfg(1, 1, null); ok(await banner() === null, 'feature off: no banner');
+      await reset();
+    }
     await c.close();
   }
   ok(errs.length === 0, 'no page errors ' + errs.join('|'));

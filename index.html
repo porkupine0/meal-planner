@@ -134,6 +134,11 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .plan-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .usefirst{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--sky-soft);color:var(--sky);border-radius:var(--r);padding:10px 14px;margin-bottom:14px;font-weight:600;font-size:14px}
 .usefirst .chip{background:var(--surface);color:var(--sky)}
+.iron-note{background:var(--surface-2);color:var(--ink);border-left:3px solid var(--tomato);border-radius:var(--r);padding:10px 14px;margin-bottom:14px;font-size:14px}
+.iron-note b{display:block}
+.iron-note small{color:var(--muted);font-size:13px}
+.iron-note.quiet{padding:7px 14px;color:var(--muted);font-size:13px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .draft-note{background:var(--sun-soft);color:var(--ink);border-radius:var(--r);padding:10px 14px;margin-bottom:14px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
 .day{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;min-width:0}
@@ -142,6 +147,8 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .day-date{display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:46px;border-radius:11px;background:var(--surface-2);flex:none;line-height:1}
 .day-date b{font-family:var(--f-display);font-size:19px}
 .day-date span{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.day.iron .day-date{box-shadow:inset 0 -3px 0 var(--tomato)}
+.iron-c{font-size:12.5px;color:var(--muted);padding:0 12px 8px;margin-top:-4px}
 .day.today .day-date{background:var(--accent);color:var(--accent-ink)}
 .day.today .day-date span{color:inherit;opacity:.85}
 .day-h select{flex:1;font-weight:600}
@@ -1622,6 +1629,24 @@ function noteLine(id, day, past){
   if (!day.note) return '';
   return `<div class="day-note">${I.note}${past ? `<span class="grow">${esc(day.note)}</span>` : `<button class="grow" data-act="note" data-day="${id}" aria-label="Edit note: ${esc(day.note)}">${esc(day.note)}</button><button class="btn ghost sm icon" data-act="unnote" data-day="${id}" aria-label="Remove note">${I.x}</button>`}</div>`;
 }
+// Iron week: sides that bring vitamin C, which helps iron absorb.
+const VITC_RE = /\b(bell peppers?|sweet peppers?|peppers|broccoli|tomato(?:es)?|lemon|lime|oranges?|clementines?|mandarins?|strawberr(?:y|ies)|kiwis?|cauliflower|brussels sprouts|cabbage|slaw|mango|pineapple|cantaloupe|snap peas|kale)\b/i;
+// Reminder above the week. Shows only for the days still ahead; one quiet line when the next run is next week.
+function ironBanner(dates){
+  if (!ironCfg()) return '';
+  const today = iso(new Date()), ids = dates.map(iso);
+  if (ids[6] < today) return '';
+  const rem = ids.filter(id => id >= today && isIronDay(id));
+  if (!rem.length) {
+    const nxt = Array.from({length: 7}, (_, i) => iso(addDays(dates[6], i + 1)));
+    return nxt.some(isIronDay) ? `<div class="iron-note quiet">🥩 Iron week next week, starting ${DOWL[parseISO(nxt.find(isIronDay)).getDay()]}</div>` : '';
+  }
+  const dn = id => DOWL[parseISO(id).getDay()];
+  const first = rem[0], last = rem[rem.length - 1];
+  const range = rem.length === 1 ? dn(first) : `${dn(first).slice(0, 3)}–${dn(last).slice(0, 3)}`;
+  const starts = first > today && !isIronDay(iso(addDays(parseISO(first), -1)));
+  return `<div class="iron-note"><b>🥩 Iron week ${starts ? `starts ${dn(first)}` : `— ${range}`}</b><small>Iron-rich dinners come first ${rem.length === 1 ? 'on ' : ''}${range}.</small></div>`;
+}
 function sideLine(id, day, past){
   const side = day.side && S.byId[day.side];
   if (past && !side && !day.sideText) return '';
@@ -1631,7 +1656,9 @@ function sideLine(id, day, past){
   else if (day.sideText) left = `Side: <b style="color:var(--ink);padding:0 4px">${esc(day.sideText)}</b><button class="btn ghost sm icon" data-act="unside" data-day="${id}" aria-label="Remove side">${I.x}</button>`;
   else if (past) left = '';
   else left = `<button class="btn ghost sm" data-act="side" data-day="${id}">${I.plus}Add a side</button>`;
-  return `<div class="side-line"><span class="row" style="gap:4px;flex:1;min-width:0">${left}</span>${scale}</div>`;
+  const sideName = side ? side.n : day.sideText || '';
+  const ironC = !past && day.rid && isIronDay(id) && !VITC_RE.test(sideName) ? `<div class="iron-c">Iron night: a vitamin C side helps it absorb (peppers, broccoli, sliced tomatoes or a squeeze of lemon).</div>` : '';
+  return `<div class="side-line"><span class="row" style="gap:4px;flex:1;min-width:0">${left}</span>${scale}</div>${ironC}`;
 }
 const VIEWS = [['plan','Plan',I.plan],['grocery','Groceries',I.cart],['recipes','Recipes',I.book],['settings','Settings',I.gear]];
 function renderTabs(){
@@ -1713,6 +1740,7 @@ function viewSetup(start, w, label, dates){
       <button class="btn icon" data-act="wk" data-n="1" aria-label="Next week">${I.chevr}</button></div>
       ${S.weekOffset!==0?`<div class="plan-actions"><button class="btn" data-act="wk0">This week</button></div>`:''}</div>
     ${S.autoNext && S.weekOffset === 1 ? `<div class="draft-note">This week is almost over, so here's next week. <button class="linkbtn" data-act="wk0">Plan the rest of this week instead</button></div>` : ''}
+    ${ironBanner(dates)}
     <div class="setup">
       <section class="panel"><div class="label">Step 1</div><h3>What needs to be used up?</h3>
         <p class="muted" style="margin:0 0 4px;font-size:14px">Add leftover or half-used ingredients from the fridge. The first meals of the week will be planned around them.</p>
@@ -1723,7 +1751,7 @@ function viewSetup(start, w, label, dates){
         ${(() => { const q = recentFresh(); return q.length ? `<div class="label" style="margin:14px 0 6px">Left from last week's meals? Tap to add</div><div class="chips">${q.map(k => `<button class="chipbtn" data-act="quickfridge" data-name="${esc(k)}">+ ${esc(k)}</button>`).join('')}</div>` : ''; })()}</section>
       <section class="panel"><div class="label">Step 2</div><h3>What kind of night is each day?</h3>
         <p class="muted" style="margin:0 0 10px;font-size:14px">Filled in from your usual week. Change any of them for this week.</p>
-        <div class="pattern">${dates.map(d => { const id = iso(d); return `<span>${DOW[d.getDay()]} ${d.getDate()}</span><select data-draftcat="${id}" aria-label="Category for ${DOWL[d.getDay()]}">${catOptions(w.days[id]?.cat || '')}</select><button class="chipbtn busy-t" data-act="draftbusy" data-day="${id}" aria-pressed="${!!w.days[id]?.busy}" title="Busy nights get a quick or slow cooker meal">Busy</button>`; }).join('')}</div>
+        <div class="pattern">${dates.map(d => { const id = iso(d); return `<span>${DOW[d.getDay()]} ${d.getDate()}${id >= iso(new Date()) && isIronDay(id) ? ' <span role="img" aria-label="iron night">🥩</span>' : ''}</span><select data-draftcat="${id}" aria-label="Category for ${DOWL[d.getDay()]}">${catOptions(w.days[id]?.cat || '')}</select><button class="chipbtn busy-t" data-act="draftbusy" data-day="${id}" aria-pressed="${!!w.days[id]?.busy}" title="Busy nights get a quick or slow cooker meal">Busy</button>`; }).join('')}</div>
         <p class="muted" style="margin:10px 0 0;font-size:13px"><b>Busy</b> nights get a quick or slow cooker meal.</p></section>
       <section class="panel setup-go"><div class="label">Step 3</div>
         <button class="btn primary" data-act="generate" style="width:100%;justify-content:center;padding:13px">${I.wand}Make my plan${fr.length ? ` (using up ${fr.length} item${fr.length>1?'s':''} first)` : ''}</button>
@@ -1824,8 +1852,9 @@ function viewPlan(){
         <button class="btn ghost" data-act="lock" data-day="${id}" aria-pressed="${!!day.locked}" aria-label="${day.locked?'Unlock':'Lock'} this night" title="Lock keeps this meal when you reroll">${day.locked?I.lock:I.unlock}${day.locked?'Locked':'Lock'}</button>
         <button class="btn ghost" data-act="clear" data-day="${id}" aria-label="Clear night" ${!r&&!day.cat?'disabled':''}>${I.x}Clear</button>
       </div>`;
-    return `<article class="day ${id===today?'today':''} ${day.locked?'locked':''} ${past?'past':''}">
-      <div class="day-h"><div class="day-date"><span>${id === iso(new Date()) ? 'TODAY' : DOW[d.getDay()]}</span><b>${d.getDate()}</b></div>
+    const ironNt = !past && isIronDay(id);
+    return `<article class="day ${id===today?'today':''} ${day.locked?'locked':''} ${past?'past':''} ${ironNt?'iron':''}"${ironNt ? ' title="Iron night"' : ''}>
+      <div class="day-h">${ironNt ? '<span class="vh">Iron night</span>' : ''}<div class="day-date"><span>${id === iso(new Date()) ? 'TODAY' : DOW[d.getDay()]}</span><b>${d.getDate()}</b></div>
         <select id="cat-${id}" data-cat="${id}" aria-label="Category for ${DOWL[d.getDay()]}" ${past ? 'disabled' : ''}>${catOptions(day.cat)}</select>${past ? '' : `<button class="chipbtn busy-t" data-act="busy" data-day="${id}" aria-pressed="${!!day.busy}" title="Busy nights get a quick or slow cooker meal">Busy</button><button class="chipbtn busy-t note-t" data-act="note" data-day="${id}" aria-pressed="${!!day.note}" aria-label="${day.note ? 'Edit' : 'Add a'} note for ${DOWL[d.getDay()]}" title="A note for this day, like a potluck or practice">${I.note}</button>`}</div>
       ${noteLine(id, day, past)}${mealLines(id, day, past)}${body}${foot}</article>`;
   }).join('');
@@ -1844,6 +1873,7 @@ function viewPlan(){
           <button class="btn ghost" data-act="history">${I.book}History and stats</button>
           <button class="btn ghost" data-act="replan">${I.trash}Start this week over</button></div></details>
       </div></div>
+    ${ironBanner(dates)}
     ${tonightCard(w)}
     ${tomorrowCard(w)}
     ${useUpPanel()}
@@ -3074,6 +3104,7 @@ function renderModal(){
         <div class="addrow" style="margin:0"><input type="text" id="side-text" placeholder="Type a side: fruit, chips, salad…" aria-label="Type a side"><button class="btn primary" data-act="sidetext">Add</button></div>
         ${entree && (entree.sides || []).length ? `<div class="label">Usually with ${esc(entree.n)}</div><div class="chips">${entree.sides.map(x => x.startsWith('r:') ? (S.byId[x.slice(2)] ? `<button class="chipbtn usual" data-choose="${esc(x.slice(2))}">${esc(S.byId[x.slice(2)].n)}</button>` : '') : `<button class="chipbtn usual" data-act="sidetext" data-text="${esc(x.slice(2))}">${esc(x.slice(2))}</button>`).join('')}</div><div class="label">Other ideas</div>` : ''}
         <div class="chips">${['Fruit','Chips','Salad','Veggies','Garlic bread','Rolls','Rice','Corn'].map(x => `<button class="chipbtn" data-act="sidetext" data-text="${x}">${x}</button>`).join('')}</div>
+        ${m.side && m.day >= iso(new Date()) && isIronDay(m.day) ? `<div class="label">Vitamin C sides help with iron</div><div class="chips">${['Bell peppers','Broccoli','Sliced tomatoes','Orange slices','Strawberries'].map(x => `<button class="chipbtn" data-act="sidetext" data-text="${x}">${x}</button>`).join('')}</div>` : ''}
         ${entree && aiMode() ? `<button class="btn wrap" data-act="aiopen" data-day="${esc(m.day)}" data-side="1">${I.wand}Ask Claude for a side that goes with ${esc(entree.n)}</button>` : ''}
         <div class="label" style="margin-top:4px">Or pick a side recipe</div></div>` : aiMode() ? `<div style="padding:0 16px 12px"><button class="btn" style="width:100%;justify-content:center" data-act="aiopen" data-day="${esc(m.day)}">${I.wand}Create a new recipe with Claude</button></div>` : '';
     head = sideHead + `<div class="searchbox" style="padding:0 16px 12px">${I.search.replace('<svg','<svg style="left:27px"')}<input type="search" id="pick-q" placeholder="Search recipes or ingredients" value="${esc(m.q||'')}" aria-label="Search"></div>
@@ -3478,7 +3509,7 @@ async function boot(){
   else if (FB_CONFIG.apiKey) startFirebase();
 }
 // For automated checks only: ?debug exposes the internals.
-if (/[?&]debug\b/.test(location.search)) window.__T = {ironCfg, isIronDay, ironNext, ironScore, ironTier, inCat, plannable, menuText, daySlots, proteinNote, proteinOf, tileEmoji, nuOf, S, asLeanBeef, parseIngredient, ingOf, cleanName, whiteSwap, swapsList, fitsDay, reminder, groceryModel, groceryEntries, walmartModel, wmDefault, wmPick, packsFor, editWeek, getWeek, curStart, pick, generateWeek, render, scaleLine, aisleOf};
+if (/[?&]debug\b/.test(location.search)) window.__T = {ironBanner, ironCfg, isIronDay, ironNext, ironScore, ironTier, inCat, plannable, menuText, daySlots, proteinNote, proteinOf, tileEmoji, nuOf, S, asLeanBeef, parseIngredient, ingOf, cleanName, whiteSwap, swapsList, fitsDay, reminder, groceryModel, groceryEntries, walmartModel, wmDefault, wmPick, packsFor, editWeek, getWeek, curStart, pick, generateWeek, render, scaleLine, aisleOf};
 boot();
 // ---------- updates (GitHub Pages) ----------
 // Home-screen apps keep running an old copy, so check for a newer version when the app is opened or brought back.
