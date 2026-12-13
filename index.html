@@ -1657,7 +1657,7 @@ function sideLine(id, day, past){
   else if (past) left = '';
   else left = `<button class="btn ghost sm" data-act="side" data-day="${id}">${I.plus}Add a side</button>`;
   const sideName = side ? side.n : day.sideText || '';
-  const ironC = !past && day.rid && isIronDay(id) && !VITC_RE.test(sideName) ? `<div class="iron-c">Iron night: a vitamin C side helps it absorb (peppers, broccoli, sliced tomatoes or a squeeze of lemon).</div>` : '';
+  const ironC = !past && day.rid && isIronDay(id) && !VITC_RE.test(sideName) ? `<div class="iron-c">Iron night: add a vitamin C side (peppers or broccoli).</div>` : '';
   return `<div class="side-line"><span class="row" style="gap:4px;flex:1;min-width:0">${left}</span>${scale}</div>${ironC}`;
 }
 const VIEWS = [['plan','Plan',I.plan],['grocery','Groceries',I.cart],['recipes','Recipes',I.book],['settings','Settings',I.gear]];
@@ -3513,7 +3513,7 @@ if (/[?&]debug\b/.test(location.search)) window.__T = {ironBanner, ironCfg, isIr
 boot();
 // ---------- updates (GitHub Pages) ----------
 // Home-screen apps keep running an old copy, so check for a newer version when the app is opened or brought back.
-const APP_VERSION = '2026-12-11.1';
+const APP_VERSION = '2026-12-13.1';
 let updateShown = false;
 let lastCheck = 0;
 async function checkForUpdate(){

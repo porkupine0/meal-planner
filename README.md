@@ -100,8 +100,14 @@ In **Authentication → Settings → Authorized domains**, add the GitHub Pages 
 
 Open any recipe and tap **Edit or adjust**. Change the name, servings, ingredients (one per line) or directions and tap **Save changes**. The grocery list uses the edited version. **Adjust with Claude** rewrites the recipe for a change you describe (white sauce instead of red, healthier, quicker, slow cooker, use the fridge leftovers, or anything you type); review what it filled in, then save or tap **Undo**. **Restore original** puts back the imported version of one of your recipes.
 
+## Iron week
+
+In Settings, set a next start date, how many days it repeats and how many days it lasts. On those nights the planner favors iron-rich dinners (beef, dark-meat poultry, beans and lentils, leafy greens). The Plan shows a "🥩 Iron week" banner, with a heads-up the week before. Iron nights get a small marker and an "Iron-rich" chip, plus a one-line vitamin C side tip. Leave the date empty or tap Turn off to stop.
+
 ## Tests
 
 `node tests/grocery.js` runs every ingredient line in `recipes.json` through the app's parser and Walmart matcher and compares the result to `tests/grocery-golden.json`. After an intended change to the grocery engine or the catalog, review the differences it prints and accept them with `node tests/grocery.js --update`. Needs Playwright.
 
 `tools/nutrition.js` reads the nutrition text on recipes and estimates it from ingredients. Run `node tools/nutrition.js test` for its checks. The planner uses it softly: dinners at or above 28 g protein, no more than two nights over 900 kcal a week, no two heavy nights in a row. Unknown nutrition always counts as fine, and 4 and 5 star favorites always pass the protein line. Night types are soft preferences too: Mexican nights lean to tacos, burritos, fajitas, nachos and quesadillas; Slow Cooker nights to recipes that start in the morning; Pasta nights to recipes with pasta. When fewer than 12 recipes fit, the whole category is used. Favorites under 28 g can carry one optional protein add-on (an "Optional:" ingredient line and a closing sentence; the grams it adds are saved as `pAdd`), shown as "20 g protein · 34 with add-on"; optional lines show on the grocery list but stay out of the Walmart cart. Choosing a night by hand shows a quiet "Beef again: Mon and Wed too" note when the same main protein is on a neighboring night.
+
+`node tests/iron-smoke.js` checks Iron week: the Settings fields, the banner and heads-up, the night marker and chip, the vitamin C tip, and that nothing shows when it is off. The `settings-iron` sync scenario (`MOCKFILE=fbmock2f.js node tests/sync/run.js settings-iron 10`) checks that the Iron week settings sync between phones without losing other settings.

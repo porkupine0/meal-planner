@@ -32,3 +32,8 @@ Breakfast and lunch (added Nov 17):
 - Red-sauce recipes picked for breakfast or lunch get no white-sauce swap.
 - Rows appear once the week is planned, not on the "not planned yet" setup screen.
 - An old version of the app (before this update) removes that day's breakfast and lunch if you press Clear on that night.
+
+Iron week:
+- Iron is estimated mostly from ingredients; the source nutrition text lists iron on only about 27 recipes.
+- The Claude recipe creator, "What can I make tonight?" and the breakfast and lunch picks are not iron-aware.
+- The iron-rich guess can misread some dishes the same way the protein guess does.
