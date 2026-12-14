@@ -43,6 +43,19 @@ let failed = 0; const ok = (c, m) => { if (!c) { failed++; console.log('FAIL', m
   await p.click('#fl-copy'); await p.waitForTimeout(300);
   const pl2 = JSON.parse((await p.evaluate(() => navigator.clipboard.readText())).split('SBFL1:')[1]);
   ok(pl2.meal === 'lunch' && pl2.recipeId === null && pl2.perServing === null && pl2.ingredients === null && pl2.name === 'Grilled cheese', 'free-text lunch payload');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+  // inbox: signed out -> copy only; signed in (fake Firestore) -> one doc at fuelInbox/{uid}/items/{id}; throwing write -> copy still fine
+  await p.evaluate(() => { window.__w = []; window.__fakeFs = { doc: (d, ...path) => path.join('/'), setDoc: (r, data) => { if (window.__throw) throw new Error('boom'); window.__w.push([r, data]); return Promise.resolve(); } }; });
+  const flow = async () => { await p.click('[data-act="fuel"][data-slot="l"]'); await p.waitForSelector('#fl-copy'); await p.click('#fl-copy'); await p.waitForTimeout(300); const t = await p.textContent('#fl-msg'); await p.keyboard.press('Escape'); return t; };
+  let t = await flow(); ok(t.startsWith('Copied.') && !t.includes('inbox') && (await p.evaluate(() => __w.length)) === 0, 'signed out: copied, no inbox write');
+  await p.evaluate(() => { __T.setFb({ fs: __fakeFs, fdb: 'db' }); __T.FB.user = { uid: 'u1' }; __T.FB.state = 'on'; });
+  t = await flow(); const w = await p.evaluate(() => __w);
+  ok(t.startsWith('Copied.') && t.includes("Also sent to Fuel Log's inbox."), 'signed in: message adds inbox note');
+  ok(w.length === 1 && /^fuelInbox\/u1\/items\/[0-9a-f-]{36}$/.test(w[0][0]) && w[0][1].uid === 'u1' && w[0][1].id === w[0][0].split('/')[3] && w[0][1].v === 1, 'one doc at fuelInbox/{uid}/items/{id} with payload + uid');
+  await p.evaluate(() => { window.__throw = true; });
+  t = await flow(); ok(t.startsWith('Copied.') && !t.includes('inbox'), 'write throws: copy still succeeds, no inbox note');
+  await p.evaluate(() => { __fakeFs.setDoc = () => Promise.reject(new Error('offline')); });
+  t = await flow(); ok(t.startsWith('Copied.') && !t.includes('inbox'), 'write rejects: copy still succeeds');
   ok(errs.length === 0, 'no page errors ' + errs.join('|'));
   await b.close(); process.exit(failed ? 1 : 0);
 })();

@@ -42,7 +42,7 @@ Settings → Other meals has two switches, **Plan breakfast too** and **Plan lun
 
 ## Log in Fuel Log
 
-Tonight's dinner card, the recipe window, and each breakfast or lunch on the Plan have a **Log in Fuel Log** button. It opens a sheet: pick ½, 1, 1½ or 2 servings (1 is preselected) or type any amount up to 20, check the calories and protein, then tap **Copy for Fuel Log**. Open Fuel Log and tap **Paste from Supper Board**. Meals with no nutrition numbers (like a typed-in breakfast) are copied without them and Fuel Log estimates them. Nothing is saved or synced by Supper Board; the format is described in `docs/fuel-log-handoff.md`.
+Tonight's dinner card, the recipe window, and each breakfast or lunch on the Plan have a **Log in Fuel Log** button. It opens a sheet: pick ½, 1, 1½ or 2 servings (1 is preselected) or type any amount up to 20, check the calories and protein, then tap **Copy for Fuel Log**. Open Fuel Log and tap **Paste from Supper Board**. Meals with no nutrition numbers (like a typed-in breakfast) are copied without them and Fuel Log estimates them. When family sync is signed in it also drops the meal in your Fuel Log inbox; otherwise nothing is saved or synced by Supper Board; the format is described in `docs/fuel-log-handoff.md`.
 
 ## Saving
 

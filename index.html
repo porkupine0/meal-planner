@@ -3084,8 +3084,21 @@ async function copyText(text){
   document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
   let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok;
 }
-// The one place a payload leaves the app. Today: clipboard only. Returns true when copied.
-async function sendToFuelLog(payload){ return copyText(fuelText(payload)); }
+// The one place a payload leaves the app. Copies first, always. Then, if family sync is signed in, also writes fuelInbox/{uid}/items/{id} (idempotent by id; never part of S or the board).
+// Returns true when copied; sets FL_INBOX to a promise<boolean> for the inbox write (never rejects, never awaited here).
+let FL_INBOX = null;
+function fuelInboxWrite(payload){
+  try {
+    if (IN_CLAUDE || !fb || !FB.user || FB.state !== 'on') return Promise.resolve(false);
+    const {fs, fdb} = fb, uid = FB.user.uid;
+    return Promise.resolve(fs.setDoc(fs.doc(fdb, 'fuelInbox', uid, 'items', payload.id), { ...payload, uid })).then(() => true, e => { console.warn('Fuel Log inbox write failed', e); return false; });
+  } catch (e) { console.warn('Fuel Log inbox skipped', e); return Promise.resolve(false); }
+}
+async function sendToFuelLog(payload){
+  const ok = await copyText(fuelText(payload));
+  FL_INBOX = fuelInboxWrite(payload);
+  return ok;
+}
 function flValid(){ return FL && Number.isFinite(FL.n) && FL.n > 0 && FL.n <= 20; }
 function flTotals(){
   const s = FL.src, p = s.perServing, n = FL.n;
@@ -3363,7 +3376,8 @@ document.addEventListener('click', async e => {
     case 'flserv': if (!FL) return; FL.n = +t.dataset.n; $('#fl-n').value = FL.n; return flSync();
     case 'flcopy': {
       if (!flValid()) return; const p = fuelPayload(FL.src, FL.n); const ok = await sendToFuelLog(p); const msg = $('#fl-msg'); if (!msg) return;
-      if (ok) { msg.style.color = 'var(--accent)'; msg.textContent = 'Copied. Open Fuel Log and tap Paste from Supper Board.'; }
+      if (ok) { msg.style.color = 'var(--accent)'; msg.textContent = 'Copied. Open Fuel Log and tap Paste from Supper Board.';
+        FL_INBOX.then(w => { const m = $('#fl-msg'); if (w && m && m === msg) m.textContent += " Also sent to Fuel Log's inbox."; }); }
       else { msg.style.color = 'var(--sun)'; msg.innerHTML = 'Couldn\'t copy automatically. Select the text below and copy it, then paste it in Fuel Log.<textarea readonly id="fl-manual" rows="4" style="margin-top:6px;width:100%"></textarea>'; const ta = $('#fl-manual'); ta.value = fuelText(p); ta.select(); }
       return;
     }
@@ -3601,11 +3615,11 @@ async function boot(){
   else if (FB_CONFIG.apiKey) startFirebase();
 }
 // For automated checks only: ?debug exposes the internals.
-if (/[?&]debug\b/.test(location.search)) window.__T = {ironBanner, ironCfg, isIronDay, ironNext, ironScore, ironTier, inCat, plannable, menuText, daySlots, proteinNote, proteinOf, tileEmoji, nuOf, S, asLeanBeef, parseIngredient, ingOf, cleanName, whiteSwap, swapsList, fitsDay, reminder, groceryModel, groceryEntries, walmartModel, wmDefault, wmPick, packsFor, editWeek, getWeek, curStart, pick, generateWeek, render, scaleLine, aisleOf};
+if (/[?&]debug\b/.test(location.search)) window.__T = {ironBanner, ironCfg, isIronDay, ironNext, ironScore, ironTier, inCat, plannable, menuText, daySlots, proteinNote, proteinOf, tileEmoji, nuOf, S, asLeanBeef, parseIngredient, ingOf, cleanName, whiteSwap, swapsList, fitsDay, reminder, groceryModel, groceryEntries, walmartModel, wmDefault, wmPick, packsFor, editWeek, getWeek, curStart, pick, generateWeek, render, scaleLine, aisleOf, FB, setFb: v => { fb = v; }};
 boot();
 // ---------- updates (GitHub Pages) ----------
 // Home-screen apps keep running an old copy, so check for a newer version when the app is opened or brought back.
-const APP_VERSION = '2026-12-14.1';
+const APP_VERSION = '2026-12-14.2';
 let updateShown = false;
 let lastCheck = 0;
 async function checkForUpdate(){
