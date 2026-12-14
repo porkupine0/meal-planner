@@ -398,6 +398,13 @@ details.pantry summary::-webkit-details-marker{display:none}
 .rcard .rn{font-weight:700;line-height:1.25}
 .morebtn{display:flex;justify-content:center;margin-top:16px}
 /* modal */
+.fl-scrim{z-index:60}
+.fl-q{flex:1;min-width:0;font-size:18px;min-height:46px}
+.fl-q[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.fl-quick{display:flex;gap:8px}
+.fl-grid{display:grid;grid-template-columns:1fr auto auto;gap:4px 16px;font-size:15px;text-align:right}.fl-grid>:nth-child(3n+1){text-align:left}
+.fl-totals{background:var(--surface-2);border-radius:12px;padding:12px}
+.tonight-b{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .scrim{position:fixed;inset:0;background:rgba(10,15,12,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
 @media (min-width:761px){.scrim{align-items:center;padding:24px}}
 .modal{background:var(--surface);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;box-shadow:var(--shadow);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1021,10 +1028,11 @@ const slotLabel0 = k => (MEALS.find(x => x[0] === k) || ['', 'Meal'])[1];
 function mealLines(id, day, past){
   const rows = MEALS.filter(([k]) => mealOn(k)).map(([k, label]) => {
     const v = day[k], r = v && v.r && S.byId[v.r];
+    const fl = v && (r || v.t) ? `<button class="btn ghost sm" data-act="fuel" data-day="${id}" data-slot="${k}">Log in Fuel Log</button>` : '';
     const rm = past ? '' : `<button class="btn ghost sm icon" data-act="unmeal" data-day="${id}" data-slot="${k}" aria-label="Remove ${label.toLowerCase()}">${I.x}</button>`;
     if (r) { const sel = past ? '' : `<select class="scale-sel" data-mscale="${id}|${k}" aria-label="${label} batch size">${SCALES.map(([x,l]) => `<option value="${x}" ${(v.s||1) === x ? 'selected' : ''}>${l === '1×' ? 'Regular batch' : l + ' batch'}</option>`).join('')}</select>`;
-      return `<div class="meal-line"><span class="ml-k">${label}</span>${sel}<div class="ml-name"><button class="btn ghost sm" data-open="${r.id}">${esc(r.n)}</button>${rm}</div></div>`; }
-    if (v && v.t) return `<div class="meal-line"><span class="ml-k">${label}</span><b class="ml-t">${esc(v.t)}</b>${rm}</div>`;
+      return `<div class="meal-line"><span class="ml-k">${label}</span>${sel}<div class="ml-name"><button class="btn ghost sm" data-open="${r.id}">${esc(r.n)}</button>${fl}${rm}</div></div>`; }
+    if (v && v.t) return `<div class="meal-line"><span class="ml-k">${label}</span><b class="ml-t">${esc(v.t)}</b>${fl}${rm}</div>`;
     if (past) return '';
     return `<div class="meal-line"><span class="ml-k">${label}</span><button class="btn ghost sm" data-act="meal" data-day="${id}" data-slot="${k}">${I.plus}Add ${label.toLowerCase()}</button></div>`;
   }).join('');
@@ -1813,7 +1821,7 @@ function tonightCard(w){
   const side = day.side && S.byId[day.side];
   return `<section class="tonight">${thumbHTML(r)}<div class="grow"><div class="label">Tonight</div><button class="meal-name" data-open="${r.id}" data-day="${id}">${esc(r.n)}</button>
     <div class="muted" style="font-size:13.5px">${dayScale(day, r) !== 1 ? esc(fmtQty(dayScale(day, r))) + '× batch · ' : ''}${[r.t ? fmtMin(r.t) : '', side ? 'with ' + side.n : day.sideText ? 'with ' + day.sideText : ''].filter(Boolean).map(esc).join(' · ')}${reminder(r) ? ` · <b style="color:var(--sun)">${esc(reminder(r))}</b>` : ''}</div></div>
-    <button class="btn primary" data-act="cook" data-id="${r.id}" data-scale="${dayScale(day, r)}" data-white="${isWhite(day, r) ? 1 : 0}">Cook</button></section>`;
+    <div class="tonight-b"><button class="btn primary" data-act="cook" data-id="${r.id}" data-scale="${dayScale(day, r)}" data-white="${isWhite(day, r) ? 1 : 0}">Cook</button><button class="btn ghost sm" data-act="fuel" data-id="${r.id}" data-day="${id}" data-meal="dinner" data-scale="${dayScale(day, r)}">Log in Fuel Log</button></div></section>`;
 }
 function viewPlan(){
   const start = curStart(); const dates = weekDates(start); const w = getWeek(start);
@@ -3044,6 +3052,75 @@ async function keepAwake(on){
   return false;
 }
 function closeModal(){ if (S.modal?.type === 'cook') keepAwake(false); S.modal = null; $('#modal-root').innerHTML = ''; document.body.style.overflow = ''; }
+// ---------- Fuel Log handoff (contract: docs/fuel-log-handoff.md, payload v1) ----------
+// Not part of S and never synced: the sheet state lives in FL only. A later stage can extend sendToFuelLog() with an inbox write.
+let FL = null;
+const FL_QUICK = [[0.5, '½'], [1, '1'], [1.5, '1½'], [2, '2']];
+const flNum = n => { const w = Math.floor(n), h = n - w; return h === 0.5 ? (w ? w + '½' : '½') : String(+n.toFixed(2)); };
+const flUUID = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+  : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+// What is being logged: a recipe (edited version, already merged into S.byId) or a free-text meal.
+function fuelSource({id, text, meal, date, scale}){
+  const r = id ? S.byId[id] : null;
+  const sv = r ? parseServes(r.s) : 0;
+  const rs = sv ? Math.round(sv * (scale || 1) * 100) / 100 : null;
+  const nu = r ? nuOf(r) : null;
+  const num = v => (typeof v === 'number' && Number.isFinite(v)) ? v : null;
+  const per = nu && num(nu.kcal) != null ? {kcal: nu.kcal, protein: num(nu.protein), carbs: num(nu.carb), fat: num(nu.fat)} : null;
+  return {name: String(r ? r.n : text || 'Meal').slice(0, 80), recipeId: r ? r.id : null, meal, date: date || iso(new Date()),
+    recipeServings: rs, perServing: per, lines: r ? (r.i || []).map(l => String(l).trim()).filter(Boolean).slice(0, 60) : [],
+    addOn: r && num(r.pAdd) > 0 ? r.pAdd : null};
+}
+function fuelPayload(src, n){
+  const p = {v: 1, id: flUUID(), sentAt: new Date().toISOString(), date: src.date, meal: src.meal, name: src.name, recipeId: src.recipeId,
+    servingsEaten: n, recipeServings: src.recipeServings, perServing: src.perServing, ingredients: src.perServing ? null : (src.lines.length ? src.lines : null)};
+  if (src.addOn) p.addOnProtein = src.addOn;
+  return p;
+}
+const fuelText = p => `Supper Board → Fuel Log: ${flNum(p.servingsEaten)} ${p.servingsEaten === 1 ? 'serving' : 'servings'} of ${p.name} (${p.meal})\nSBFL1:${JSON.stringify(p)}`;
+async function copyText(text){
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; } } catch {}
+  const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok;
+}
+// The one place a payload leaves the app. Today: clipboard only. Returns true when copied.
+async function sendToFuelLog(payload){ return copyText(fuelText(payload)); }
+function flValid(){ return FL && Number.isFinite(FL.n) && FL.n > 0 && FL.n <= 20; }
+function flTotals(){
+  const s = FL.src, p = s.perServing, n = FL.n;
+  if (!p) return '<b>Fuel Log will estimate this one.</b>' + (s.lines.length ? ' It gets the ingredient list.' : '');
+  const row = k => p[k] == null ? '–' : (flValid() ? Math.round(p[k] * n * 10) / 10 : '…');
+  return `<div class="fl-grid"><span></span><b>Per serving</b><b>Your total</b>
+    <span>Calories</span><span>${Math.round(p.kcal)}</span><span id="fl-kcal">${row('kcal')}</span>
+    <span>Protein (g)</span><span>${p.protein == null ? '–' : Math.round(p.protein)}</span><span>${row('protein')}</span></div>`;
+}
+function renderFuel(){
+  let root = $('#fuel-root'); if (!root) { root = document.createElement('div'); root.id = 'fuel-root'; document.body.appendChild(root); }
+  if (!FL) { root.innerHTML = ''; return; }
+  const s = FL.src;
+  root.innerHTML = `<div class="scrim fl-scrim" data-act="flclose"><div class="modal fl-sheet" role="dialog" aria-modal="true" aria-label="Log in Fuel Log">
+    <div class="modal-h"><h2>Log in Fuel Log</h2><button class="btn icon ghost" data-act="flclose" aria-label="Close">${I.x}</button></div>
+    <div class="modal-b">
+      <div><div class="label">${esc(s.meal)}${s.date !== iso(new Date()) ? ' · ' + esc(fmtD(parseISO(s.date))) : ''}</div><div style="font-size:17px;font-weight:700">${esc(s.name)}</div>${s.recipeServings ? `<div class="muted" style="font-size:13.5px">Makes ${esc(String(s.recipeServings))} servings</div>` : ''}</div>
+      <div><div class="label" style="margin-bottom:6px">How much was eaten?</div>
+        <div class="fl-quick" role="group" aria-label="Servings eaten">${FL_QUICK.map(([v, l]) => `<button class="btn ghost fl-q" data-act="flserv" data-n="${v}" aria-pressed="${FL.n === v}">${l}</button>`).join('')}</div>
+        <label class="row" style="margin-top:10px;gap:8px"><span class="muted">Servings</span><input type="number" id="fl-n" inputmode="decimal" step="any" min="0" max="20" value="${FL.n}" style="width:96px" aria-label="Servings eaten"></label></div>
+      <div id="fl-totals" class="fl-totals">${flTotals()}</div>
+      <div id="fl-err" class="muted" style="color:var(--sun);font-size:13.5px" role="alert">${flValid() ? '' : 'Enter an amount above 0 and up to 20.'}</div>
+      <button class="btn primary" id="fl-copy" data-act="flcopy" ${flValid() ? '' : 'disabled'}>Copy for Fuel Log</button>
+      <div id="fl-msg" role="status" style="font-size:14.5px"></div>
+    </div></div></div>`;
+}
+function openFuel(opts){ FL = {src: fuelSource(opts), n: 1}; renderFuel(); setTimeout(() => $('#fl-copy')?.focus(), 30); }
+function closeFuel(){ FL = null; renderFuel(); }
+function flSync(){ // update in place so the number box keeps focus while typing
+  $('#fl-totals').innerHTML = flTotals(); $('#fl-copy').disabled = !flValid();
+  $('#fl-err').textContent = flValid() ? '' : 'Enter an amount above 0 and up to 20.';
+  $('#fl-msg').textContent = '';
+  document.querySelectorAll('.fl-q').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === FL.n)));
+}
+
 function renderModal(){
   const m = S.modal; if (!m) return;
   let title = '', body = '', head = '';
@@ -3060,7 +3137,7 @@ function renderModal(){
     // Reading comes first (photo, ingredients, steps); changing the recipe's details is folded under "Details".
     body = `${r.img && S.thumbs[r.id] ? `<img class="hero" src="${S.thumbs[r.id]}" alt="">` : `<div class="hero tile">${tileHTML(r)}</div>`}
       <div class="row" style="justify-content:space-between"><div class="stars" role="group" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button class="star ${n<=(r.r||0)?'on':''}" data-rate="${n}" aria-label="${n} star${n>1?'s':''}">${I.star}</button>`).join('')}</div>
-        <div class="row"><button class="btn primary" data-act="cook" data-id="${r.id}" data-scale="${m.scale}" data-white="${m.white ? 1 : 0}">Cook</button><select id="plan-day" style="width:auto" aria-label="Night to plan this recipe"><option value="">Plan for…</option>${dates.map(d=>`<option value="${iso(d)}">${fmtD(d)}</option>`).join('')}</select>${m.forDay?`<button class="btn primary" data-act="useforday">Use for ${esc(fmtD(parseISO(m.forDay)))}</button>`:''}</div></div>
+        <div class="row"><button class="btn primary" data-act="cook" data-id="${r.id}" data-scale="${m.scale}" data-white="${m.white ? 1 : 0}">Cook</button><button class="btn ghost" data-act="fuel" data-id="${r.id}" data-day="${m.day || ''}" data-meal="dinner" data-scale="${m.scale}">Log in Fuel Log</button><select id="plan-day" style="width:auto" aria-label="Night to plan this recipe"><option value="">Plan for…</option>${dates.map(d=>`<option value="${iso(d)}">${fmtD(d)}</option>`).join('')}</select>${m.forDay?`<button class="btn primary" data-act="useforday">Use for ${esc(fmtD(parseISO(m.forDay)))}</button>`:''}</div></div>
       ${r.de ? `<p style="margin:0;font-size:15.5px">${esc(r.de)}</p>`:''}
       <div class="meal-meta">${r.t ? `<span class="chip">${I.clock}${fmtMin(r.t)} total</span>` : ''}${r.h ? `<span class="chip">${fmtMin(r.h)} hands-on</span>` : ''}${r.s ? `<span class="chip">${esc(servesText(scaleServes(r.s, m.scale)))}</span>` : ''}${isQuick(r) ? `<span class="chip quick">${I.bolt}Quick</span>` : ''}${reminder(r) ? `<span class="chip warn">${esc(reminder(r))}</span>` : ''}${r.kr ? kidChip(r) : ''}</div>
       ${r.red && S.settings.redMode !== 'off' ? `<div class="tip" style="margin:0"><b>White-sauce swap:</b> ${esc(SWAP[r.red]||SWAP.other)}</div>`:''}
@@ -3277,6 +3354,19 @@ document.addEventListener('click', async e => {
   const a = t.dataset.act; const day = t.dataset.day;
   switch (a) {
     case 'close': return closeModal();
+    case 'fuel': {
+      const sl = t.dataset.slot; const d = sl && getWeek(curStart()).days[day]; const v = d && d[sl];
+      if (sl) { if (!v) return; return openFuel({id: v.r || null, text: v.t, meal: sl === 'b' ? 'breakfast' : 'lunch', date: day, scale: v.s || 1}); }
+      return openFuel({id: t.dataset.id, meal: t.dataset.meal || 'dinner', date: day || null, scale: +t.dataset.scale || 1});
+    }
+    case 'flclose': if (t.classList.contains('scrim') && e.target !== t) return; return closeFuel();
+    case 'flserv': if (!FL) return; FL.n = +t.dataset.n; $('#fl-n').value = FL.n; return flSync();
+    case 'flcopy': {
+      if (!flValid()) return; const p = fuelPayload(FL.src, FL.n); const ok = await sendToFuelLog(p); const msg = $('#fl-msg'); if (!msg) return;
+      if (ok) { msg.style.color = 'var(--accent)'; msg.textContent = 'Copied. Open Fuel Log and tap Paste from Supper Board.'; }
+      else { msg.style.color = 'var(--sun)'; msg.innerHTML = 'Couldn\'t copy automatically. Select the text below and copy it, then paste it in Fuel Log.<textarea readonly id="fl-manual" rows="4" style="margin-top:6px;width:100%"></textarea>'; const ta = $('#fl-manual'); ta.value = fuelText(p); ta.select(); }
+      return;
+    }
     case 'wk': S.weekOffset += +t.dataset.n; return render();
     case 'wk0': S.weekOffset = 0; return render();
     case 'generate': { let res; editWeek(w => { res = generateWeek(w, {unlockedOnly: true}); }); window.scrollTo(0,0); if ((S.fridge.items||[]).length) useUpToast(res); else toast('Your week is planned'); return; }
@@ -3453,6 +3543,7 @@ document.addEventListener('input', e => {
   if (t.id === 'rq') { clearTimeout(searchTimer); searchTimer = setTimeout(() => { S.rf.q = t.value; S.rf.limit = 60; render(); }, 180); }
   if (t.id === 'pick-q') { S.modal.q = t.value; S.modal.focus = 'pick-q'; clearTimeout(searchTimer); searchTimer = setTimeout(renderModal, 150); }
   if (t.id === 'fridge-in') S.fridgeDraft = t.value;
+  if (t.id === 'fl-n' && FL) { FL.n = t.value === '' ? NaN : +t.value; flSync(); }
   if (/^re-(n|s|i|d|ask)$/.test(t.id) && S.modal?.edit) S.modal.edit[t.id.slice(3)] = t.value;
 });
 document.addEventListener('toggle', e => {
@@ -3460,6 +3551,7 @@ document.addEventListener('toggle', e => {
 }, true);
 document.addEventListener('click', e => { const open = document.querySelector('details.more[open]'); if (open && !open.contains(e.target)) open.open = false; if (open && e.target.closest('.menu button') && !(e.target.closest('[data-act="replan"]') && !e.target.closest('[data-act="replan"]').dataset.sure)) open.open = false; }, true);
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && FL) { closeFuel(); return; }
   if (e.key === 'Escape' && S.modal) closeModal();
   if (e.key === 'Enter' && e.target.id === 'meal-text') { e.preventDefault(); document.querySelector('[data-act="mealtext"]:not([data-text])')?.click(); return; }
   if (e.key === 'Enter' && e.target.id === 'note-text') { e.preventDefault(); document.querySelector('[data-act="notesave"]')?.click(); return; }
@@ -3513,7 +3605,7 @@ if (/[?&]debug\b/.test(location.search)) window.__T = {ironBanner, ironCfg, isIr
 boot();
 // ---------- updates (GitHub Pages) ----------
 // Home-screen apps keep running an old copy, so check for a newer version when the app is opened or brought back.
-const APP_VERSION = '2026-12-13.1';
+const APP_VERSION = '2026-12-14.1';
 let updateShown = false;
 let lastCheck = 0;
 async function checkForUpdate(){
