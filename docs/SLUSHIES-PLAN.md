@@ -1,0 +1,105 @@
+# Slushies plan (round starting Dec 17, 2026, 5 AM Central)
+
+Two new recipe groups for the Ninja SLUSHi Max: **30 slushies** (no alcohol) and **30 alcoholic slushies**.
+The coordinator session reads this file first when the scheduled run fires.
+
+## What the user asked for (Dec 16)
+- Balanced recipes with a good spread: classics and new ones, sweet, fruity, tart/acidic, creamy.
+- Alcoholic ones show ABV to 0.1%, worked out by code, never by hand.
+- Machine: Ninja SLUSHi Max, up to 20% alcohol.
+- One full machine batch per recipe.
+- **Alcohol allowed:** clear spirits (vodka, gin, blanco tequila, mezcal), aged tequila, **all rum**, wine, prosecco and other sparkling wine, beer, coffee liqueur, amaretto and other nut liqueurs, and fruit and herbal liqueurs.
+- **Alcohol not allowed:** whiskey, bourbon, rye, scotch, brandy, cognac, armagnac, pisco, and **liqueurs built on them**: Baileys and other Irish cream, Grand Marnier (use Cointreau or triple sec instead), Fireball, Southern Comfort, Drambuie, B&B. RumChata is fine because it's rum-based.
+- **Non-alcoholic mix:** fruit and juice slushies, creamy frappés, coffee and tea ones for adults, and kid twins of some alcoholic recipes (virgin piña colada, for example).
+- Quality comes before saving tokens.
+- The "chef review" is an independent AI chat acting as a professional chef and mixologist with the rubric below. **No human has reviewed these.** Say so to the user and never call it a professional review.
+
+## Machine facts (from web search summaries, not an opened manual)
+Sources: the SharkNinja support article "Alcohol Requirements – Ninja SLUSHi Max FS600 series", the FS605 owner's manual copies on manuals.plus, and the SharkNinja FS605 product pages.
+- **Vessel:** 150 oz. **Max liquid fill:** 112 oz. One Target listing says 96 oz max fill, so **size every batch at 88–96 oz of liquid**, which is safe under both figures.
+- **Sugar:** every input needs **at least 4.5% sugar** (older manuals say 4%). Our tool requires an **estimated ≥ 6%** for margin, and warns below 10% because those may come out icy or thin.
+- **Alcohol:** **SPIKED** takes 2.8–15% ABV (one guide says 16%; use 15). **SPIKED MAX** takes up to 20%. No alcoholic recipe may be below 2.8% or above 20.0%.
+- **Presets:** Slush, Spiked Slush, Spiked Slush Max, Frappé, Milkshake, Frozen Juice, and SlushAssist. The names vary by region.
+- **Practical rules:** no ice; whole fruit is blended and strained into the base; carbonation is added flat or poured on top after dispensing. Verify these against the manual during the run if a search turns up specifics.
+
+## Data shape (drafts and the final recipes)
+Each recipe is an app recipe object, the same format as `recipes.json`:
+
+```json
+{"id":"new-<10 hex>","n":"Frozen Strawberry Daiquiri","k":"drink","c":[],"t":10,"h":10,"s":"About 11 servings (8 oz)",
+ "r":0,"i":["..."],"d":"...","no":"","de":"...","src":"Added by Claude","u":"","nu":"Calories: ...\nProtein: ...\nCarbohydrate: ...\nFat: ...\nServing Size: 1 of 11 servings",
+ "red":null,"img":false,"nw":1,
+ "sl":"alc","abv":11.4,"sug":14.2,"preset":"Spiked Slush","tw":"<id of twin, optional>",
+ "mix":[{"n":"white rum, 80 proof","oz":16,"abv":40},{"n":"strawberry purée","oz":24,"sug":"strawberry puree"}]}
+```
+
+- `sl` is `"na"` or `"alc"`. `abv` is for `alc` only, with one decimal. `sug` is estimated sugar %, one decimal. `preset` is the machine program to use.
+- `mix` lists every liquid that goes into the vessel, in fl oz. ABV and sugar are computed from it.
+- Every `mix` entry must match an ingredient line in `i`. Spirits name their proof in `i` ("80-proof vodka").
+- Optional garnishes and toppers poured after dispensing are not in `mix`, and the instructions say they are optional.
+- `mix` stays in `tools/slushies-src/*.json` (the source of truth). The merge script drops it from `recipes.json` but keeps `abv`, `sug` and `preset`.
+- **ABV** = Σ(oz × abv) ÷ Σ oz over the whole vessel, rounded once to 0.1. There's no ice and no dilution.
+- **Preset** must agree with the ABV: 2.8–15.0 → Spiked Slush; 15.1–20.0 → Spiked Slush Max; non-alcoholic → Slush, Frappé, Milkshake or Frozen Juice.
+- **Sugar:** grams of sugar per fl oz come from a table in the tool. Sugar % = sugar g ÷ total weight g, with density from the table (default 1.03 g/ml).
+
+## Files
+- `tools/slushies.js`: the conversion and ABV/sugar tables, `node tools/slushies.js check <file>` (prints each recipe's ABV, sugar, volume and any problems), and `merge` (adds checked drafts to `recipes.json`).
+- `tests/slushies.js`: recomputes ABV and sugar for every recipe and checks:
+  - counts of 30 + 30
+  - unique names, none already in the catalog
+  - total volume of 88–96 oz
+  - sugar estimate ≥ 6%
+  - ABV between 2.8 and 20.0
+  - the preset matches the ABV
+  - the banned-liquor list (name and ingredient check)
+  - every `mix` item appears in `i`
+- `tools/slushies-src/na.json` and `tools/slushies-src/alc.json`, written by the writer chats. **Writer chats never edit `recipes.json` or `index.html`.**
+
+## App changes (UI chat)
+- **Don't add these to `CATS` or `TAGS`.** Those feed the dinner-night categories.
+- Keep `k:'drink'`. The Recipe box gets two chips, **Slushies** and **Boozy slushies**, next to Sides and Desserts. They filter on `sl`. `filteredRecipes` currently hides drinks unless you search, so let these chips through. Add them to the mains-toggle list (the `['side','dessert','hidden']` line).
+- Cards and the recipe modal show an **ABV chip** ("11.4% ABV") and the machine preset.
+- **Alcoholic slushies never show up in the side, breakfast or lunch pickers.** The non-alcoholic ones may.
+- Twins link to each other in the modal ("Kid version: …" / "Grown-up version: …").
+- Add the new fields to the data-shape notes in the README.
+- Check at 390 px. Bump `APP_VERSION`. Run all tests.
+
+## Chats (models and effort chosen for quality first)
+| Chat | Task | Model / effort | Branch |
+|---|---|---|---|
+| Coordinator (this session) | Build `tools/slushies.js` and `tests/slushies.js` first, push, spawn the chats, verify, merge the drafts, run the final checks | Opus 5.5 | `claude/eloquent-hypatia-efg8oz` |
+| UI | App changes above | Opus 5.5, medium | `claude/slushies-ui` |
+| Writer NA | 30 non-alcoholic slushies, including ≥ 6 kid twins of alcoholic recipes (coordinate names through the plan list below) | Opus 5.5, high | `claude/slushies-na` |
+| Writer ALC | 30 alcoholic slushies | Opus 5.5, high | `claude/slushies-alc` |
+| Reviewer | Independent chef and mixologist review of both drafts against the rubric, written to `docs/slushies-review.md` | Fable 5.2, high | `claude/slushies-review` |
+| Fix pass | Each writer fixes the reviewer's findings in its own file | same writer chats | same branches |
+
+## Recipe spread (writers aim for this; the reviewer checks it)
+- **Alcoholic (30):**
+  - about 12 classics: frozen margarita, strawberry daiquiri, piña colada, frosé, frozen mojito, bushwhacker, painkiller, frozen paloma, mango margarita, frozen Aperol spritz, lemon drop, frozen negroni-style (gin)
+  - about 18 new ones
+  - flavor mix: at least 8 sweet/fruity, 8 tart/citrus, 4 creamy, 3 coffee or nut, 3 wine/prosecco/beer, 2 mezcal or aged tequila
+  - ABV spread: at least 8 under 10%, at least 8 between 10 and 15%, and at least 4 Spiked Slush Max (15.1–20%)
+- **Non-alcoholic (30):**
+  - about 8 classics: cherry limeade, blue raspberry, lemonade, watermelon, Arnold Palmer, virgin piña colada, strawberry lemonade, creamsicle
+  - at least 6 kid twins
+  - at least 4 creamy frappés or milkshakes
+  - at least 3 coffee or tea ones, labeled as having caffeine
+  - the rest fruity, tart or new
+- **Family rules:** no seafood (it doesn't come up here). Note common allergens (nuts, dairy, coconut) in `no`.
+
+## Chef and mixologist rubric (reviewer)
+For each recipe, the reviewer scores 1–5 and writes one line on each of these:
+1. Balance: sweet and acid. Most fruit and citrus slushes land around 14–18% sugar with clear acidity; creamy ones can be sweeter.
+2. Flavor clarity: is it a recognizable drink, does it taste like its name, does it deliver what it promises?
+3. Texture risk in the machine: sugar too low means icy; sugar too high or too much alcohol means it won't freeze; dairy, pulp and carbonation handling.
+4. Accuracy of classics: proportions close to accepted specs, scaled to a batch.
+5. Practicality: easy-to-find ingredients, clear steps, sensible garnish.
+
+Across the set, the reviewer also checks the spread above and looks for near-duplicates. Any recipe scoring under 4 on balance or accuracy goes back for a fix, and so does any machine-rule violation. The reviewer must not change the files; it writes findings only.
+
+## Finish
+1. All tests pass: `tests/slushies.js`, `tests/grocery.js` (new lines only, then `--update`), `tests/flex-smoke.js`, the claude-artifact smoke test, and the sync scenarios that touch settings.
+2. Spot-check 5 random recipes by hand against `tools/slushies.js check`.
+3. Advisor sign-off. Archive each child chat once its work is merged and signed off.
+4. Report to the user. **Don't push to main without the user's OK.**
