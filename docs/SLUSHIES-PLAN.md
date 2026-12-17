@@ -66,6 +66,25 @@ Each recipe is an app recipe object, the same format as `recipes.json`:
 - Add the new fields to the data-shape notes in the README.
 - Check at 390 px. Bump `APP_VERSION`. Run all tests.
 
+## Kid twins (exact names, fixed by the coordinator on Dec 17)
+The writers work on separate branches, so these names are fixed here. Each recipe's `tw` holds its twin's exact name, and `merge` turns it into an id.
+
+| Alcoholic (Writer ALC) | Kid version (Writer NA) |
+|---|---|
+| Frozen Piña Colada | Virgin Piña Colada Slush |
+| Frozen Strawberry Daiquiri | Strawberry Lime Slush |
+| Frozen Margarita | No-Rita Lime Slush |
+| Frozen Mojito | Mint Limeade Slush |
+| Mango Margarita Slush | Mango Lime Slush |
+| Painkiller Slush | Pineapple Orange Coconut Slush |
+
+Writers may add more pairs only by agreeing on names through the coordinator.
+
+## Tools (built Dec 17, 5 AM)
+- `node tools/slushies.js check tools/slushies-src/alc.json` prints each recipe's oz, ABV and sugar, with every error. `table` prints the sugar table. An ingredient missing from it gets a new key in `SUGAR`, with a comment saying where the number came from.
+- `node tests/slushies.js --partial` runs while you're still writing; the full run needs 30 + 30.
+- `tests/fixtures/alc-example.json` is a complete recipe that passes. Copy its shape: each `mix` item has `line` pointing at its `i` line, that line states "<oz> oz", and a spirit's line states its proof.
+
 ## Specialty drink slot (UI chat; the user asked on Dec 16)
 **User's answer: an optional switch; when it's on, each night's card can hold a specialty drink, plus one more ("+ Add another drink"), so up to two drinks per night.** Build it on the breakfast/lunch slot pattern (`MEALS`, `mealOn`, `daySlots`, `mealLines`, `case 'meal'`).
 - **Data:**
