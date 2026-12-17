@@ -181,17 +181,18 @@ SC['flex-both'] = async ({ A, B, R }) => {
 const checkProducts = P => P.ev(() => { __T.S.view = 'grocery'; __T.S.weekOffset = 0; __T.S.wmEdit = true; __T.render(); });
 const plusBtns = P => P.ev(() => [...document.querySelectorAll('[data-act="buy"][aria-label^="Buy one more"]')].map(e => [e.dataset.key, +e.dataset.n]).filter(([k]) => k.startsWith('i:')));
 const qb = k => '[data-act="buy"][aria-label^="Buy one more"][data-key="' + k.replace(/"/g, '\\"') + '"]';
+const bn = v => v && typeof v === 'object' ? v.n : v; // an amount edit is stored as {n, was}
 SC['buy-both'] = async ({ A, B, R }) => { // two phones change the amount of different items at once
   await checkProducts(A); await checkProducts(B); const [a, b] = shuffle(await plusBtns(A));
   await par(() => click(A, qb(a[0])), () => click(B, qb(b[0])), 600); await H.quiesce(R);
-  const buy = week(R).buy || {}, lost = []; if (buy[a[0]] !== a[1]) lost.push('A ' + a[0] + '=' + buy[a[0]]); if (buy[b[0]] !== b[1]) lost.push('B ' + b[0] + '=' + buy[b[0]]);
-  for (const P of [A, B]) { const pb = await P.ev(() => __T.getWeek(__T.curStart()).buy || {}); if (pb[a[0]] !== a[1] || pb[b[0]] !== b[1]) lost.push(P.name + ' sees ' + JSON.stringify(pb)); }
+  const buy = week(R).buy || {}, lost = []; if (bn(buy[a[0]]) !== a[1]) lost.push('A ' + a[0] + '=' + bn(buy[a[0]])); if (bn(buy[b[0]]) !== b[1]) lost.push('B ' + b[0] + '=' + bn(buy[b[0]]));
+  for (const P of [A, B]) { const pb = await P.ev(() => __T.getWeek(__T.curStart()).buy || {}); if (bn(pb[a[0]]) !== a[1] || bn(pb[b[0]]) !== b[1]) lost.push(P.name + ' sees ' + JSON.stringify(pb)); }
   return { lost };
 };
 SC['buy-vs-checks'] = async ({ A, B, R }) => { // one phone changes an amount twice while the other checks off groceries
   await checkProducts(A); await go(B, 'grocery'); const [a] = shuffle(await plusBtns(A)); const cks = shuffle(await keys(B, '[data-check]')).slice(0, 4);
   await par(() => seq([() => click(A, qb(a[0])), () => click(A, qb(a[0]))], [80, 250]), () => seq(cks.map(k => () => click(B, q(k))), [80, 250]), 500); await H.quiesce(R);
-  const w = week(R), lost = missing(Object.keys(w.checked || {}), cks); if ((w.buy || {})[a[0]] !== a[1] + 1) lost.push('buy ' + a[0] + '=' + (w.buy || {})[a[0]] + ' want ' + (a[1] + 1));
+  const w = week(R), lost = missing(Object.keys(w.checked || {}), cks); if (bn((w.buy || {})[a[0]]) !== a[1] + 1) lost.push('buy ' + a[0] + '=' + bn((w.buy || {})[a[0]]) + ' want ' + (a[1] + 1));
   return { lost };
 };
 // Specialty drinks: A adds drink 1 and B adds drink 2 to the same night at the same moment. dr1 and dr2 are separate fields, so both survive.
