@@ -107,4 +107,113 @@ add({ id: 'new-b97bd385d0', n: 'Painkiller Slush', tw: 'Pineapple Orange Coconut
   ],
   garnish: 'Grate fresh nutmeg over each glass and add an orange wedge (optional).',
 });
+
+// ---------- Other classics ----------
+add({ id: 'new-4edd952d5f', n: 'Frosé', pour: 8, t: 60, h: 20,
+  de: 'Dry rosé, strawberries and a squeeze of lemon, frozen into the pink slush that made frosé famous.',
+  items: [
+    sp(50, 'dry rosé wine', 12, 'dry rosé wine', 'dry rosé wine, 12% ABV (two 750 ml bottles, less a splash; a bold, fruity one works best)', '6 1/4 cups (50 oz)'),
+    lq(18, 'strawberry puree', 'strawberry purée', 'strawberry purée (about 1 lb fresh or thawed frozen strawberries, hulled, blended and strained)'),
+    lq(21, 'simple syrup', 'simple syrup', SYR(21)),
+    lq(5, 'lemon juice', 'lemon juice', 'fresh lemon juice (about 3 lemons)'),
+    'Optional garnish: strawberry halves or lemon twists',
+  ],
+  prep: [
+    'Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.',
+    'Blend the strawberries until completely smooth, press through a fine strainer to remove the seeds, and measure 2 1/4 cups.',
+    'Stir the rosé, strawberry purée, syrup and lemon juice together in a large pitcher. Chill until cold.',
+  ],
+  garnish: 'Garnish with a strawberry half or a lemon twist (optional).',
+});
+
+add({ id: 'new-88a155817b', n: 'Bushwhacker Slush', pour: 6, t: 40, h: 15,
+  de: 'Dark rum, coffee liqueur, chocolate and coconut: the Pensacola beach-bar milkshake for grown-ups.',
+  notes: 'Contains dairy and coconut. Coffee liqueur has a little caffeine.',
+  items: [
+    sp(14, 'dark rum', 40, 'dark rum', 'dark rum, 80-proof'),
+    sp(12, 'coffee liqueur', 20, 'coffee liqueur', 'coffee liqueur, such as Kahlúa, 40-proof'),
+    sp(10, 'creme de cacao', 24, 'dark crème de cacao', 'dark crème de cacao, 48-proof'),
+    lq(16, 'cream of coconut', 'cream of coconut', 'cream of coconut, such as Coco López (stir the can well before measuring)'),
+    lq(40, 'whole milk', 'whole milk', 'cold whole milk'),
+    'Optional garnish: chocolate syrup for the glasses and freshly grated nutmeg',
+  ],
+  prep: [
+    'Stir the cream of coconut in its can until smooth, then measure.',
+    'Whisk the cream of coconut with 1 cup of the milk until smooth, then whisk in the rest of the milk, the rum, coffee liqueur and crème de cacao. Keep it cold in the fridge until you fill the machine.',
+  ],
+  garnish: 'Swirl a little chocolate syrup inside each glass before filling and finish with grated nutmeg (optional).',
+});
+
+add({ id: 'new-79c95d6eae', n: 'Frozen Paloma', pour: 8, t: 50, h: 20,
+  de: 'Pink grapefruit, blanco tequila and lime with a pinch of salt: Mexico\'s favorite highball, frozen.',
+  items: [
+    sp(20, 'tequila', 40, 'blanco tequila', 'blanco tequila, 80-proof'),
+    lq(44, 'grapefruit juice', 'grapefruit juice', 'fresh pink grapefruit juice (about 6 large grapefruit) or 100% bottled'),
+    lq(6, 'lime juice', 'lime juice', 'fresh lime juice (about 6 limes)'),
+    lq(18, 'agave syrup', 'agave syrup', AGAVE(18)),
+    lq(6, 'water', 'water', 'cold water'),
+    '1/4 tsp kosher salt',
+    'Optional to finish: grapefruit soda, grapefruit wedges and coarse salt for the rims',
+  ],
+  prep: [
+    'Make the agave syrup: whisk the agave nectar with the warm water until smooth, then chill it until cold.',
+    'Juice the grapefruit and limes and strain out the seeds and pulp.',
+    'Stir the tequila, juices, agave syrup, water and salt together in a large pitcher until the salt dissolves. Chill until cold.',
+  ],
+  garnish: 'Salt the rims if you like, top with a splash of grapefruit soda and add a grapefruit wedge (optional).',
+});
+
+add({ id: 'new-1ddb253808', n: 'Frozen Aperol Spritz', pour: 8, t: 45, h: 15,
+  de: 'Aperol and prosecco with a little orange, frozen into a bittersweet sunset-orange slush.',
+  notes: 'The prosecco is stirred flat before it goes in; the machine can\'t take fizz.',
+  items: [
+    sp(25, 'aperol', 11, 'Aperol', 'Aperol, 22-proof (one 750 ml bottle)', '3 cups plus 2 tbsp (25 oz)'),
+    sp(50, 'prosecco', 11, 'prosecco', 'prosecco, 11% ABV (two 750 ml bottles, less a splash), stirred flat', '6 1/4 cups (50 oz)'),
+    lq(7, 'orange juice', 'orange juice', 'orange juice, chilled'),
+    lq(12, 'simple syrup', 'simple syrup', SYR(12)),
+    'Optional to finish: club soda or more prosecco, orange half-wheels and green olives',
+  ],
+  prep: [
+    'Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.',
+    'Pour the prosecco into a large pitcher and stir it gently for a minute or two until the bubbles die down; carbonation can\'t go in the machine.',
+    'Stir in the Aperol, orange juice and syrup. Chill until cold.',
+  ],
+  garnish: 'Top each glass with a splash of club soda or fresh prosecco and add an orange half-wheel, plus a green olive on a pick if you like it Venetian-style (optional).',
+});
+
+add({ id: 'new-4861b73d91', n: 'Lemon Drop Slush', pour: 6, t: 60, h: 25,
+  de: 'Vodka, Cointreau and lots of fresh lemon in a sugar-rimmed glass: sweet-tart and seriously lemony.',
+  items: [
+    sp(24, 'vodka', 40, 'vodka', 'vodka, 80-proof'),
+    sp(8, 'cointreau', 40, 'Cointreau', 'Cointreau (orange liqueur), 80-proof'),
+    lq(14, 'lemon juice', 'lemon juice', 'fresh lemon juice (about 9 lemons; zest 2 of them first for the syrup)'),
+    lq(24, 'simple syrup', 'lemon syrup', 'lemon syrup (2 cups sugar dissolved in 2 cups hot water with the zest of 2 lemons, strained and cooled)'),
+    lq(24, 'water', 'water', 'cold water'),
+    'Optional garnish: sugar for the rims and lemon twists',
+  ],
+  prep: [
+    'Make the lemon syrup: zest 2 lemons into the hot water, stir in the sugar until it dissolves, steep 15 minutes, strain, then chill until cold.',
+    'Juice the lemons and strain out the seeds.',
+    'Stir the vodka, Cointreau, lemon juice, lemon syrup and water together in a large pitcher. Chill until cold.',
+  ],
+  garnish: 'For sugared rims, run a lemon wedge around each glass and dip it in sugar before filling. Add a lemon twist (optional).',
+});
+
+add({ id: 'new-a267186bb2', n: 'Frozen Negroni', pour: 6, t: 45, h: 15,
+  de: 'Gin, Campari and sweet vermouth, softened with fresh orange: a bittersweet, grown-up slush.',
+  items: [
+    sp(16, 'gin', 40, 'gin', 'London dry gin, 80-proof'),
+    sp(16, 'campari', 24, 'Campari', 'Campari, 48-proof'),
+    sp(16, 'sweet vermouth', 16, 'sweet vermouth', 'sweet vermouth, 16% ABV'),
+    lq(20, 'orange juice', 'orange juice', 'fresh orange juice (about 7 oranges), strained'),
+    lq(12, 'simple syrup', 'simple syrup', SYR(12)),
+    lq(12, 'water', 'water', 'cold water'),
+    'Optional garnish: orange peels or half-wheels',
+  ],
+  prep: [
+    'Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.',
+    'Stir the gin, Campari, vermouth, orange juice, syrup and water together in a large pitcher. Chill until cold.',
+  ],
+  garnish: 'Twist an orange peel over each glass to release its oil, then drop it in (optional).',
+});
 };
