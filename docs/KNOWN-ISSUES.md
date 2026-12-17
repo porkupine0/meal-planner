@@ -39,6 +39,10 @@ Breakfast and lunch (added Nov 17):
 - Rows appear once the week is planned, not on the "not planned yet" setup screen.
 - An old version of the app (before this update) removes that day's breakfast and lunch if you press Clear on that night.
 
+Specialty drinks (added Dec 17):
+- A phone still on the version before drinks drops them: its Clear night removes that night's drinks, Change days doesn't carry a night that has only drinks, and changing the week's first day deletes a week that has only drinks. The Update bar from the version bump fixes it; update both phones.
+- Two phones that save a drink to the same empty night within about a second of each other (before either has received the other's drink) both write drink 1, and one is lost. A phone that has already received the other's drink, even with its picker still open, saves into drink 2.
+
 Iron week:
 - Iron is estimated mostly from ingredients; the source nutrition text lists iron on only about 27 recipes.
 - The Claude recipe creator, "What can I make tonight?" and the breakfast and lunch picks are not iron-aware.

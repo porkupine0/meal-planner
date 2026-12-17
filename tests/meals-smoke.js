@@ -3,9 +3,10 @@
 const { chromium } = require('playwright');
 let failed = 0; const ok = (c, m) => { if (!c) { failed++; console.log('FAIL', m); } else console.log('ok  ', m); };
 (async () => {
-  const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true });
+  const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true, timezoneId: 'America/Chicago' });
   await c.route(/firebase|gstatic|googleapis|anthropic/, r => r.abort());
   const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.clock.setFixedTime(new Date('2026-11-13T09:00:00-06:00')); // pinned: a run on the last night of a week has no future nights to test with
   await p.goto('http://localhost:8800/?debug&nosw'); await p.waitForSelector('.tab'); await p.waitForTimeout(400);
   await p.click('[data-act="generate"]'); await p.waitForTimeout(500);
   const state = () => p.evaluate(() => { const T = __T, m = T.groceryModel(), w = T.getWeek(T.curStart()); return { total: m.total, url: T.walmartModel(m).url, noRecipe: m.noRecipe.length, days: JSON.parse(JSON.stringify(w.days)), groups: Object.fromEntries(Object.values(m.groups).map(g => [g.core, g.qty])) }; });

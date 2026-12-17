@@ -194,4 +194,45 @@ SC['buy-vs-checks'] = async ({ A, B, R }) => { // one phone changes an amount tw
   const w = week(R), lost = missing(Object.keys(w.checked || {}), cks); if ((w.buy || {})[a[0]] !== a[1] + 1) lost.push('buy ' + a[0] + '=' + (w.buy || {})[a[0]] + ' want ' + (a[1] + 1));
   return { lost };
 };
+// Specialty drinks: A adds drink 1 and B adds drink 2 to the same night at the same moment. dr1 and dr2 are separate fields, so both survive.
+// (B's picker is opened for dr2 directly: on screen, "Add another drink" shows once B's phone has seen a first drink.)
+const drinkSetup = async (A, B, R) => {
+  await go(A, 'settings'); await click(A, '[data-meal-slot="d"]'); await H.quiesce(R, 600); await go(A, 'plan'); await go(B, 'plan');
+  const w0 = clone(week(R)); return { w0, d: shuffle(Object.keys(w0.days).filter(d => w0.days[d].rid && !w0.days[d].locked && d > '2026-11-13'))[0] };
+};
+const addDrink = (P, d, slot, text) => async () => {
+  await P.ev(([d, slot]) => { const e = document.querySelector(`[data-act="meal"][data-day="${d}"]`); if (!e) throw new Error('no drink button'); e.dataset.slot = slot; e.click(); }, [d, slot]);
+  await P.ev(t => { document.querySelector('#meal-text').value = t; document.querySelector('[data-act="mealtext"]:not([data-text])').click(); }, text);
+};
+SC['drink-both'] = async ({ A, B, R }) => {
+  const { d } = await drinkSetup(A, B, R); if (!d) return { lost: [], skip: 'no future night' };
+  await par(addDrink(A, d, 'dr1', 'Lemonade'), addDrink(B, d, 'dr2', 'Iced tea'), 300); await H.quiesce(R);
+  const day = week(R).days[d], lost = []; if (day.dr1?.t !== 'Lemonade') lost.push('dr1 ' + d); if (day.dr2?.t !== 'Iced tea') lost.push('dr2 ' + d);
+  if (R.store['app/settings'].mealD !== true) lost.push('mealD');
+  for (const P of [A, B]) if (await P.ev(d => document.querySelectorAll(`[data-act="unmeal"][data-day="${d}"]`).length, d) !== 2) lost.push(P.name + ' does not show both drinks');
+  return { lost };
+};
+// A adds a drink while B rerolls that night's dinner: the drink and the new dinner both stay.
+SC['drink-vs-reroll'] = async ({ A, B, R }) => {
+  const { w0, d } = await drinkSetup(A, B, R); if (!d) return { lost: [], skip: 'no future night' };
+  await par(addDrink(A, d, 'dr1', 'Lemonade'), () => click(B, `[data-act="reroll"][data-day="${d}"]`), 300); await H.quiesce(R);
+  const day = week(R).days[d], lost = []; if (day.dr1?.t !== 'Lemonade') lost.push('drink ' + d); if (day.rid === w0.days[d].rid) lost.push('reroll ' + d); return { lost };
+};
+// The real flow, nothing forced: both phones tap the real "Add a drink" button on the same empty night (both are offered drink 1),
+// then each types a drink and saves. The slot is chosen at save time, so a phone that has received the other's drink by then saves to drink 2.
+// drink-both-real: both pickers are open at once and the saves land 2-3 s apart (the second phone's picker is still open when the first drink arrives).
+// drink-both-instant: the saves land within 0.8 s, faster than the network carries the first drink across. This is the documented known limit.
+const openDrink = (P, d) => P.ev(d => { const e = document.querySelector(`[data-act="meal"][data-day="${d}"]`); if (!e) throw new Error('no drink button'); if (e.dataset.slot !== 'dr1') throw new Error('expected drink 1, got ' + e.dataset.slot); e.click(); }, d);
+const saveDrink = (P, text) => P.ev(t => { document.querySelector('#meal-text').value = t; document.querySelector('[data-act="mealtext"]:not([data-text])').click(); }, text);
+const drinkReal = gap => async ({ A, B, R }) => {
+  const { d } = await drinkSetup(A, B, R); if (!d) return { lost: [], skip: 'no future night' };
+  await par(() => openDrink(A, d), () => openDrink(B, d), 300);
+  const [P1, P2] = Math.random() < .5 ? [A, B] : [B, A];
+  await saveDrink(P1, 'Lemonade'); await sleep(rnd(gap)); await saveDrink(P2, 'Iced tea'); await H.quiesce(R);
+  const day = week(R).days[d], have = [day.dr1?.t, day.dr2?.t], lost = ['Lemonade', 'Iced tea'].filter(x => !have.includes(x)).map(x => x + ' ' + d);
+  for (const P of [A, B]) if (await P.ev(d => document.querySelectorAll(`[data-act="unmeal"][data-day="${d}"]`).length, d) !== 2 - lost.length) lost.push(P.name + ' shows a different number of drinks');
+  return { lost };
+};
+SC['drink-both-real'] = drinkReal([2000, 3000]);
+SC['drink-both-instant'] = drinkReal([0, 800]);
 module.exports = { SC, PROFILES, WID };
