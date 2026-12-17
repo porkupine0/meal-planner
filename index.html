@@ -684,13 +684,22 @@ function parseIngredient(line){
     return [mk('salt',null,null,line), mk('black pepper',null,null,line)];
   // "juice of 2 limes", "zest and juice of 1 lemon": buy the fruit
   const jz = s.match(/^(?:the\s+)?(?:fresh(?:ly)?[- ]squeezed\s+)?(?:juice|juic|zest)(?:\s+(?:and|&)\s+(?:juice|zest))?\s+(?:of|from)\s+(?:(\d+\/\d+|\d+|[½¼]|one|two|three|four|an?|half(?:\s+an?)?)\s+)?(?:large\s+|small\s+|medium\s+)?(lemon|lime|orange)s?\b/i);
-  if (jz) { const w = (jz[1] || '1').toLowerCase(); const q = ({one:1,two:2,three:3,four:4,a:1,an:1})[w] ?? (/^half/.test(w) ? .5 : parseQty(w)[0] ?? 1); return [mk(jz[2].toLowerCase(), q, null, line)]; }
+  if (jz) { const w = (jz[1] || '1').toLowerCase(); const q = ({one:1,two:2,three:3,four:4,a:1,an:1})[w] ?? (/^half/.test(w) ? .5 : parseQty(w)[0] ?? 1); const out = [mk(jz[2].toLowerCase(), q, null, line)];
+    // "zest of 1 orange and 2 limes", "zest of 2 oranges, plus 1 cinnamon stick (optional)"
+    const j2 = s.slice(jz[0].length).match(/^\s+and\s+(\d+)\s+(lemon|lime|orange)s?\b/i); if (j2) out.push(mk(j2[2].toLowerCase(), +j2[1], null, line));
+    const cs = s.match(/\bplus\s+(\d+)\s+cinnamon sticks?\b/i); if (cs) { const it = mk('cinnamon sticks', +cs[1], null, line); if (optional) it.opt = true; out.push(it); }
+    return out; }
+  // "3 cinnamon sticks and 4 whole cloves": two things on one line
+  const two = s.match(/^(\d+\s+[a-z][a-z ]*?)\s+and\s+(\d+\s+[a-z][a-z ]*)$/i);
+  if (two) return [...parseIngredient(two[1]), ...parseIngredient(two[2])].map(it => ({...it, raw: line, ...(optional ? {opt: true} : {})}));
   s = s.replace(/^(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/i, w => WORD_NUM[w.toLowerCase()]);
   s = s.replace(/^(\d+)\s+\d+\/\d+-inch(?:-thick)?\s*/, '$1 ');
   let [qty, n] = parseQty(s); s = s.slice(n).trim();
   // ranges like "2-3", "2 to 3", "½–¾": buy for the larger amount
   const r = s.match(/^(?:-|–|to)\s*(?=[\d½¼¾⅓⅔⅛])/); if (r) { const [q2, n2] = parseQty(s.slice(r[0].length)); if (q2) qty = q2; s = s.slice(r[0].length + n2).trim(); }
   s = s.replace(/^x\s+/i,'');
+  // "1 1/2 packed cups fresh mint leaves": the cup is the unit
+  if (qty != null) s = s.replace(/^(?:(?:lightly|loosely|firmly|well)\s+)?(?:packed|heaping|level|scant)\s+(?=(?:cups?|tablespoons?|tbsps?|teaspoons?|tsps?)\b)/i, '');
   // "12-oz bag frozen cauliflower" is one 12 oz bag, not 12 of something
   if (qty != null && /^-\s*(?:oz|ounces?|lbs?|pounds?)\b/i.test(s)) s = s.replace(/^-\s*/, '');
   let size = '';
@@ -717,6 +726,7 @@ function parseIngredient(line){
   // "6 garlic cloves" means 6 cloves of garlic, like "6 cloves garlic": it joins the Garlic line, follows the garlic pantry setting and counts in bulbs, not one bulb per clove
   if (/^garlic cloves?$/.test(name)) { name = 'garlic'; if (qty != null && !unit) unit = 'clove'; }
   if (!name) return [];
+  const db = drinkBuy(name, qty, unit, line); if (db) return db.map(x => { if (optional) x.opt = true; return x; });
   const it = mk(name, qty, unit, line); it.size = size; if (optional) it.opt = true;
   // a container with its size, like "2 cans (15 oz)" or "two 4-ounce balls": remember the ounces in each
   const so = String(size || '').replace(/(\d)-(\d+\/\d+)/, '$1 $2').match(/([\d.\/½¼¾⅓⅔]+(?:\s+\d+\/\d+)?)\s*-?\s*(oz|ounces?|lbs?|pounds?)\b/i);
@@ -724,6 +734,61 @@ function parseIngredient(line){
   if (sq && unit && !/^(oz|lb|g|gm|kg|cup|tbsp|tsp)$/.test(unit)) it.eachOz = sq * (/^l|^p/i.test(so[2]) ? 16 : 1);
   return [it];
 }
+// Drink lines (the slushies): buy what the drink is made from, not the homemade juice, purée, syrup or infusion.
+// Returns the items to buy, or null to keep the line as parsed.
+const DRINK_FRUIT = {strawberry:['strawberries','lb'], raspberry:['raspberries','lb'], blackberry:['blackberries','lb'], blueberry:['blueberries','lb'], peach:['peaches','lb'], cherry:['cherries','lb'],
+  mango:['mangoes','each',9], banana:['bananas','each'], kiwi:['kiwis','each'], honeydew:['honeydew melon','melon'], watermelon:['seedless watermelon','melon']};
+const AMT = '(\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:\\.\\d+)?)';
+function drinkBuy(name, qty, unit, line){
+  const L = line, amt = re => { const m = L.match(re); return m ? parseQty(m[1])[0] : null; };
+  const cupsOf = what => amt(new RegExp(AMT + '\\s+(?:packed\\s+)?cups?\\s+(?:each\\s+of\\s+)?' + what + '\\b', 'i'));
+  let m;
+  // fresh citrus juice that says how many fruit: "fresh lime juice (about 12 limes)" buys 12 limes
+  if ((m = name.match(/^(lime|lemon|orange|blood orange) juice$/)) && /\bfresh\b/i.test(L)) {
+    const n = amt(new RegExp('about\\s+(\\d+)\\s+(?:large\\s+|medium\\s+|small\\s+)?' + m[1] + 's?\\b', 'i'));
+    if (n) return [mk(m[1] === 'blood orange' ? 'blood oranges' : m[1], n, null, L)];
+  }
+  // "fresh pink grapefruit juice ... or 100% bottled": bottled is the easy buy
+  if (/^(?:pink|ruby red) grapefruit juice$/.test(name) && /bottled/i.test(L)) return [mk('grapefruit juice', qty, unit, L)];
+  // fruit purée: the fruit, by weight when the line gives one, else by count
+  if ((m = name.match(/^(\w+) pur[ée]e$/)) && DRINK_FRUIT[m[1]]) {
+    const [fruit, how, ozEach] = DRINK_FRUIT[m[1]];
+    const lb = amt(new RegExp(AMT + '\\s*(?:-|–)?\\s*(?:\\d+\\s*)?lbs?\\b', 'i')), frozenOnly = /\bfrozen\b/i.test(L) && !/\bfresh\b|\bripe\b/i.test(L);
+    if (how === 'lb') return [mk((frozenOnly ? 'frozen ' : '') + fruit, lb, lb ? 'lb' : null, L)];
+    if (how === 'melon') return [mk(fruit, 1, null, L)];
+    const n = amt(new RegExp('about\\s+(\\d+)\\s+(?:(?!lb\\b|\\d)[^)])*?' + m[1], 'i')) || (lb && ozEach ? Math.round(lb * 16 / ozEach) : null);
+    return [mk(fruit, n, null, L)];
+  }
+  // cucumber juice: the cucumbers
+  if (name === 'cucumber juice') { const n = amt(/about\s+(\d+(?:\s+\d+\/\d+)?)\s+(?:large\s+)?english cucumbers?/i); return [mk(/english/i.test(L) ? 'english cucumbers' : 'cucumbers', n, null, L)]; }
+  // homemade syrups: the sugar (or agave nectar, honey) and whatever is steeped in it
+  if (/\bsyrup$/.test(name) && /\(/.test(L)) {
+    const out = []; let q;
+    if ((q = cupsOf('sugar')) != null) out.push(mk('sugar', q, 'cup', L));
+    else if ((q = cupsOf('agave nectar')) != null) out.push(mk('agave nectar', q, 'cup', L));
+    else if ((q = cupsOf('honey')) != null) out.push(mk('honey', q, 'cup', L));
+    if (!out.length) return null; // a store-bought syrup ("cherry syrup, such as Torani")
+    if ((m = L.match(/\b(\d+|one|two|three)\s+cinnamon sticks?\b/i))) out.push(mk('cinnamon sticks', WORD_NUM[m[1].toLowerCase()] || +m[1], null, L));
+    if (/\bpiece of (?:sliced )?fresh ginger\b/i.test(L)) out.push(mk('ginger', 1, null, L));
+    if (/\bstrips? (?:of )?orange peel\b/i.test(L)) out.push(mk('orange', 1, null, L));
+    if ((m = L.match(/\bzest of (\d+) (lemon|lime|orange)s?\b/i))) out.push(mk(m[2].toLowerCase(), +m[1], null, L));
+    for (const h of ['basil', 'mint']) if ((q = cupsOf(h + ' leaves')) != null) out.push(mk(h + ' leaves', q, 'cup', L));
+    return out;
+  }
+  // herb water: the herb
+  if ((m = name.match(/^(basil|mint) water$/))) { const q = cupsOf(m[1] + ' leaves'); return [mk(m[1] + ' leaves', q, q != null ? 'cup' : null, L)]; }
+  if (name === 'hibiscus infusion') { const q = cupsOf('dried hibiscus flowers'); return [mk('dried hibiscus flowers', q, q != null ? 'cup' : null, L)]; }
+  if (/brewed (?:black )?tea$/.test(name)) return [mk('black tea bags', amt(/(\d+)\s+(?:black\s+)?tea bags/i), null, L)];
+  if (/^strong brewed .*coffee$/.test(name)) return [mk('ground coffee', null, null, L)];
+  if (name === 'brew coffee' && /\bcold brew coffee\b/i.test(L)) return [mk('cold brew coffee', qty, unit, L)];
+  if (name === 'dairy eggnog') return [mk('eggnog', qty, unit, L)];
+  if (/^cointreau\b/.test(name)) return [mk('cointreau', qty, unit, L)];
+  return null;
+}
+// Beer, wine, spirits and liqueurs: on the list in their own aisle, never in the Walmart cart.
+const BOOZE_RE = /\b(vodka|gin|rum|tequila|mezcal|bourbon|whiske?y|scotch|brandy|cognac|liqueur|schnapps|vermouth|amaretto|limoncello|campari|aperol|cointreau|triple sec|kahl[uú]a|rumchata|cr[eè]me de \w+|prosecco|champagne|cava|wine|beer|lager|stout|sherry|sake)\b/i;
+const NOT_BOOZE_RE = /vinegar|sauce|ginger beer|root beer|non-alcoholic|extract|flavou?r|cake|syrup|cooking wine|rice wine|gingerbread/i;
+const isBooze = name => BOOZE_RE.test(name) && !NOT_BOOZE_RE.test(name);
 // Leading words that describe a size, cut or brand rather than what you buy.
 const SIZE_LEAD_RE = /^(?:(?:[\d.\/½¼¾⅓⅔\s]+(?:-?\s*to\s*[\d.\/½¼¾⅓⅔]+)?\s*-?\s*(?:pound|lb|ounce|oz|inch|in)\.?(?:-by-[\d.]+-inch)?|[\d.]+-by-[\d.]+-inch)[\s-]+(?:(?:thick\s+)?(?:pieces?|balls?|blocks?|slices?|wedges?|logs?)\s+)?(?:of\s+)?|\d+(?:\/\d+)?\s*(?:%|percent)(?:[- ](?:lean|reduced-fat|lower-sodium|less fat|fat))?\s+|1\/3 less fat\s+|(?:<or>|or|\/|:|–|-|_c\.|t\.|t|gms?|count(?: package)?|medium-size|large-size|small-size|(?:thin|thick|1-inch-thick|1\/4-inch-thick)?\s*slices?(?: of)?|handful(?: of)?|small handful(?: of)?|a handful(?: of)?|drizzle of|minute(?: cooked)?|little balls of|bulk|pre-shredded|part-skim|low-moisture|high quality|really good quality|good quality|hot cooked|extra lean|reduced sodium|low sodium|lower sodium|non fat|nonfat|fat free|full fat|whole-milk|whole milk(?= (?:ricotta|cottage|plain|greek|yogurt))|organic|untreated|fully cooked|ready-to-use|refrigerated(?= (?:crescent|biscuit|pie|pizza))|wide strips?)\s+)/i;
 // Notes after the ingredient name: brands, cuts, substitutions and serving hints.
@@ -742,6 +807,7 @@ function cleanName(s){
   s = s.replace(/^(?:drained|rinsed|pitted|sliced|chopped|diced|halved|peeled)(?:\s*(?:,|and|&)\s*(?:drained|rinsed|pitted|sliced|chopped|diced|halved|peeled))+\s+/i, '');
   s = s.replace(/^(frozen|canned|crispy|petite|dried)\s+(?:(?:finely|thinly|roughly|coarsely)\s+)?(?:chopped|diced|minced|sliced|fried|crushed|cubed)\s+/i, '$1 ');
   s = s.split(/,|;| – | — |\s-\s/)[0];
+  s = s.replace(/\s+(?:for the rims?\b|to top each\b).*$/i, ''); // "Tajín for the rims", "club soda to top each glass"
   { const mm = s.match(/^(.*?)\s+(?:or|\/)\s+(.*)$/i);
     if (mm) { const first = mm[1].trim(), second = mm[2].trim().replace(/^(?:crushed|chopped|diced|minced|sliced|fresh|dried)\s+/i, '').split(/\s+/); const last = second[second.length-1];
       const fw = first.split(/\s+/); s = (second.length > 1 && (fw.length < second.length || (fw.length === second.length && /^(broth|stock|chicken|beef|pork|cheese|beans|pasta|noodles|tortillas|bread|rolls|buns|wontons|dumplings)$/i.test(last))) && !fw.includes(last)) ? first + ' ' + last : first; } }
@@ -776,22 +842,24 @@ function pantryKey(it, map){
 }
 function aisleOf(it){
   const n = it.name;
-  if (/\bfrozen\b/.test(n) || /tater tots|hash brown|frozen/.test(n)) return 'Frozen';
+  if (isBooze(n)) return 'Beer, Wine & Spirits';
+  if (/\bfrozen\b/.test(n) || /tater tots|hash brown|frozen|ice cream/.test(n)) return 'Frozen';
   if (/\brefrigerated\b|crescent|biscuit|pizza dough|tortellini|wonton|pierog|gnocchi|ravioli|puff pastry/.test(n)) return 'Dairy & Refrigerated';
   if (/broth|stock|bouillon|cream of |\bsoup\b|gravy mix|soup mix/.test(n)) return 'Pantry & Canned';
-  if (/\b(chicken|beef|steak|pork|sausage|bacon|ham|turkey|salami|pepperoni|kielbasa|brisket|meatballs?|prosciutto|pancetta|chorizo|bratwurst|brats|hot dogs?|chuck|sirloin|ribs|andouille|roast|tenderloin|loin|lamb|veal|cube steak|shoulder|belly|drumsticks?|thighs?|wings?|tenders?|cutlets?)\b/.test(n) && !/seasoning|sauce|bouillon/.test(n)) return 'Meat & Deli';
-  if (/\b(milk|cream|butter|cheese|cheddar|mozzarella|parmesan|provolone|swiss|feta|ricotta|yogurt|eggs?|half and half|sour cream|buttermilk|velveeta|queso|cotija|havarti|gouda|brie|burrata|monterey jack|pepper jack|colby|american|tzatziki|hummus|pico de gallo|guacamole)\b/.test(n) && !/peanut butter|butter lettuce|cream of|creamed corn|ice cream|cream style|buttermilk ranch|ranch|egg noodle|egg roll|eggplant|alfredo/.test(n)) return 'Dairy & Refrigerated';
+  if (/\b(chicken|beef|steak|pork|sausage|bacon|ham|turkey|salami|pepperoni|kielbasa|brisket|meatballs?|prosciutto|pancetta|chorizo|bratwurst|brats|hot dogs?|chuck|sirloin|ribs|andouille|roast|tenderloin|loin|lamb|veal|cube steak|shoulder|belly|drumsticks?|thighs?|wings?|tenders?|cutlets?)\b/.test(n) && !/seasoning|sauce|bouillon|coffee/.test(n)) return 'Meat & Deli';
+  if (/\b(milk|cream|butter|cheese|cheddar|mozzarella|parmesan|provolone|swiss|feta|ricotta|yogurt|eggs?|half and half|half-and-half|eggnog|sour cream|buttermilk|velveeta|queso|cotija|havarti|gouda|brie|burrata|monterey jack|pepper jack|colby|american|tzatziki|hummus|pico de gallo|guacamole)\b/.test(n) && !/peanut butter|butter lettuce|cream of|creamed corn|ice cream|cream style|buttermilk ranch|ranch|egg noodle|egg roll|eggplant|alfredo/.test(n)) return 'Dairy & Refrigerated';
   if (/\b(bread|rolls?|buns?|tortillas?|pitas?|naan|croissants?|bagels?|baguette|ciabatta|flatbreads?|english muffins?|texas toast|brioche|hoagies?|tostadas?|focaccia|sourdough|rye|waffles?)\b/.test(n) && !/breadcrumbs|bread crumbs|panko|stuffing|chips|strips/.test(n)) return 'Bakery';
-  if (/\b(onions?|garlic|shallots?|scallions?|lettuce|romaine|iceberg|spinach|kale|arugula|greens|tomato(es)?|bell peppers?|peppers?|jalape|poblano|serrano|carrots?|celery|potato(es)?|avocados?|limes?|lemons?|oranges?|cilantro|parsley|basil|mint|dill|chives|thyme|rosemary|broccoli|cauliflower|zucchini|squash|cucumbers?|mushrooms?|cabbage|coleslaw|apples?|grapes|strawberr|blueberr|raspberr|berries|bananas?|pineapple|kiwis?|asparagus|green beans|snap peas|bok choy|brussels|sweet potato|ginger|corn on|ears? (?:of )?corn|leeks?|mango|peach|fruit|herbs?|radish|beets?|fennel|leeks?|edamame)\b/.test(n)
+  if (/\b(onions?|garlic|shallots?|scallions?|lettuce|romaine|iceberg|spinach|kale|arugula|greens|tomato(es)?|bell peppers?|peppers?|jalape|poblano|serrano|carrots?|celery|potato(es)?|avocados?|limes?|lemons?|oranges?|cilantro|parsley|basil|mint|dill|chives|thyme|rosemary|broccoli|cauliflower|zucchini|squash|cucumbers?|mushrooms?|cabbage|coleslaw|apples?|grapes|strawberr\w*|blueberr\w*|raspberr\w*|blackberr\w*|berries|cherries|bananas?|pineapple|kiwis?|grapefruits?|melons?|honeydew|watermelon|cantaloupe|asparagus|green beans|snap peas|bok choy|brussels|sweet potato|ginger|corn on|ears? (?:of )?corn|leeks?|mango(?:e?s)?|peach(?:es)?|fruit|herbs?|radish|beets?|fennel|leeks?|edamame)\b/.test(n)
       && !/powder|dried|ground|juice|sauce|paste|sun-dried|canned|flakes|seasoning|soup|puree|salsa|pepperoni|pepper jack|black pepper|cayenne|pepper flakes/.test(n)
+      && !/nectar|syrup|concentrate|ginger (?:beer|ale)|\bsoda\b|jam|jelly|preserves|pie filling|vinaigrette|maraschino|pur[eé]e/.test(n)
       && !(it.unit === 'can' || it.unit === 'jar')) return 'Produce';
   if (/\b(chips|doritos|fritos|crackers|ritz|pretzels?|cereal|chex|croutons|wonton strips|nuts|pecans|almonds|cashews|walnuts|peanuts|pine nuts|granola|popcorn|marshmallows|chocolate)\b/.test(n)) return 'Snacks & Nuts';
   if (/\b(powder|seasoning|paprika|cumin|oregano|cinnamon|nutmeg|turmeric|garam|curry|cayenne|salt|black pepper|pepper flakes|bay|flour|sugar|baking|yeast|vanilla|cornstarch|extract|cocoa|sesame seeds|poppy seeds|dried|chili powder|cornmeal|oats|breadcrumbs|bread crumbs|panko|stuffing)\b/.test(n)) return 'Spices & Baking';
-  if (/\b(sauce|dressing|mayo|mayonnaise|mustard|ketchup|vinegar|oil|honey|syrup|salsa|pesto|jam|preserves|jelly|relish|pickles?|sriracha|hoisin|teriyaki|bbq|ranch|aioli|spray|gochujang|chipotle)\b/.test(n)) return 'Sauces & Condiments';
+  if (/\b(sauce|dressing|mayo|mayonnaise|mustard|ketchup|vinegar|oil|honey|agave|syrup|salsa|pesto|jam|preserves|jelly|relish|pickles?|sriracha|hoisin|teriyaki|bbq|ranch|aioli|spray|gochujang|chipotle)\b/.test(n)) return 'Sauces & Condiments';
   if (/\b(pasta|penne|rigatoni|ziti|spaghetti|fettuccine|linguine|macaroni|elbow|rotini|farfalle|orzo|shells|noodles?|lasagna|ditalini|cavatappi|orecchiette|angel hair|couscous|quinoa|rice|barley|ramen|lo mein|yakisoba|acini)\b/.test(n)) return 'Pasta, Rice & Grains';
   return 'Pantry & Canned';
 }
-const AISLE_ORDER = ['Produce','Meat & Deli','Dairy & Refrigerated','Bakery','Frozen','Pasta, Rice & Grains','Pantry & Canned','Sauces & Condiments','Spices & Baking','Snacks & Nuts'];
+const AISLE_ORDER = ['Produce','Meat & Deli','Dairy & Refrigerated','Bakery','Frozen','Pasta, Rice & Grains','Pantry & Canned','Sauces & Condiments','Spices & Baking','Snacks & Nuts','Beer, Wine & Spirits'];
 const ingCache = new Map();
 function ingOf(r){
   const key = r.id + '|' + hashStr(r.i.join('\n'));
@@ -2652,7 +2720,9 @@ const WM_DEFAULTS = [
   [/^grapefruit juice$/i, "662428453", "Great Value Ruby Red Grapefruit 100% Juice, 64 fl oz"],
 ].map(([re, id, label]) => ({re, id, label}));
 // canned: the recipe calls for it by the can (corn, beans), so look for the canned product
-const wmDefault = (name, canned, sliced) => { let n = String(name || '').toLowerCase(); if (canned && /\bcorn\b/.test(n) && !/cream|frozen|chip|tortilla|starch|meal|flake/.test(n)) n = 'canned corn'; if (sliced && /^(?:deli )?(?:american )?cheese$/.test(n)) n = 'american cheese'; else if (sliced && /cheddar|pepper ?jack|monterey jack|mozzarella|colby/.test(n) && !/shredded|grated|fresh/.test(n)) n = 'sliced ' + n.replace(/^sliced\s+/, ''); const d = n && WM_DEFAULTS.find(x => x.re.test(n)); return d ? {id: d.id, qty: 1, label: d.label, auto: true} : null; };
+// No default product: alcohol (never in the Walmart cart), and drink items the table would mismatch (frozen concentrate to bottled juice, ginger beer to ginger root, blood oranges to navels).
+const WM_NONE_RE = /(?:juice|limeade|lemonade) concentrate|ginger beer|blood orange|nectar/;
+const wmDefault = (name, canned, sliced) => { let n = String(name || '').toLowerCase(); if (isBooze(n) || WM_NONE_RE.test(n)) return null; if (canned && /\bcorn\b/.test(n) && !/cream|frozen|chip|tortilla|starch|meal|flake/.test(n)) n = 'canned corn'; if (sliced && /^(?:deli )?(?:american )?cheese$/.test(n)) n = 'american cheese'; else if (sliced && /cheddar|pepper ?jack|monterey jack|mozzarella|colby/.test(n) && !/shredded|grated|fresh/.test(n)) n = 'sliced ' + n.replace(/^sliced\s+/, ''); const d = n && WM_DEFAULTS.find(x => x.re.test(n)); return d ? {id: d.id, qty: 1, label: d.label, auto: true} : null; };
 // The product used for an item: your own pick, else the default (unless you turned it off).
 const LEAN_BEEF_RE = /(\b9[0-3]\s*(\/|%|percent)|\b(?<!\d\d% )lean ground beef|extra lean)/i, FATTY_BEEF_RE = /\b(7\d|8[0-5])\s*(\/|%|percent)/;
 // lean (90/10 and up) ground beef is its own grocery line and product; 80/20 stays regular
@@ -2772,7 +2842,7 @@ function walmartModel(m){
     ...m.extras.filter(e => !ch['extra|' + e.id]).map(e => ({key:'x:' + e.name.toLowerCase(), name:e.name})),
   ].filter(r => storeOf(r.key) === 'walmart');
   const byId = new Map(); const missing = [];
-  for (const r of rows) { const st = buyState(r.b || r, m.w); const p = wmPick(r.key, r.name, r.parts); if (!(p && p.id)) { if (st.n !== 0) missing.push(r); continue; }
+  for (const r of rows) { const st = buyState(r.b || r, m.w); const p = wmPick(r.key, r.name, r.parts); if (!(p && p.id)) { if (st.n !== 0 && !isBooze(r.name)) missing.push(r); continue; } // beer, wine and spirits are bought in person, not left out by mistake
     const x = byId.get(p.id) || {...r, p, need: undefined, set: {}};
     // a number you set (and still in effect) is used as is; lines you didn't change that share the product are added up as before
     if (st.e && !st.stale) x.set[r.key] = st.e.n;
@@ -2843,7 +2913,7 @@ function viewGrocery(){
     ${staplesHTML}${aisles}${extrasHTML}
     <div class="addrow"><input type="text" id="extra-in" placeholder="Paper towels, snacks…" aria-label="Add grocery item"><button class="btn" data-act="addextra">${I.plus}Add</button></div>
     ${!edit && (n || wm.missing.length) ? `<details class="wm-check" style="margin-top:18px" ${S.wmSent ? 'open' : ''}><summary><b>${S.wmSent ? 'Did everything make it into the cart?' : 'What goes in your Walmart cart'}</b> <span class="muted">${n} product${n === 1 ? '' : 's'} in your cart${wm.missing.length ? ` · ${wm.missing.length} with no product picked` : ''}</span></summary>
-      <p class="muted" style="margin:0 0 8px;font-size:13px">Walmart can skip items it doesn't have at your store, without telling you. Check your cart against this list, and tap <b>Open</b> to add anything missing. Optional and Sam's Club items aren't sent.</p>
+      <p class="muted" style="margin:0 0 8px;font-size:13px">Walmart can skip items it doesn't have at your store, without telling you. Check your cart against this list, and tap <b>Open</b> to add anything missing. Optional items, beer, wine and spirits, and Sam's Club items aren't sent.</p>
       ${n ? `<ul class="items">${wm.mapped.map(x => `<li><div class="it-b"><div class="it-name"><span class="it-qty">${x.n} ×</span> ${esc(x.p.label || ('Item #' + x.p.id))}</div><div class="it-for">for ${esc(x.name)}</div></div><a class="btn sm it-x" href="https://www.walmart.com/ip/${esc(x.p.id)}" target="_blank" rel="noopener">Open</a></li>`).join('')}</ul>` : ''}
       ${wm.missing.length ? `<p style="margin:10px 0 4px;font-size:13.5px"><b>Not sent</b> <span class="muted">(no Walmart product picked)</span></p><ul class="items">${wm.missing.map(x => `<li><div class="it-b"><div class="it-name">${esc(x.name)}</div></div><a class="btn sm it-x" href="${esc(wmSearch(x.name))}" target="_blank" rel="noopener">Search</a></li>`).join('')}</ul>` : ''}
     </details>` : ''}
