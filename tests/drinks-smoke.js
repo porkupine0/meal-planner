@@ -98,16 +98,26 @@ const FIX = [ALC, NA, ALC2];
   await p.selectOption(`#cat-${night}`, 'any'); await p.waitForTimeout(200);
   if (await p.$('[data-act="fill"]')) { await p.click('[data-act="fill"]'); await p.waitForTimeout(300); }
   s = await st(); ok(drinksOf(s.days[night]) === want && !!s.days[night].rid, 'Fill open days keeps the drinks');
-  // 7. Start this week over keeps the drinks (and the week stays saved, so a reload keeps them)
+  // 7. Start this week over clears everything, drinks included, and goes back to the setup screen; Undo brings it back
   await p.click('details.more summary'); await p.click('[data-act="replan"]'); await p.click('[data-act="replan"]'); await p.waitForTimeout(300);
-  s = await st(); ok(drinksOf(s.days[night]) === want && !s.days[night].rid && s.saved, 'Start this week over keeps the drinks');
-  ok(Object.values(s.days).every(d => !d.rid), 'Start this week over cleared the dinners');
+  s = await st(); ok(!s.saved && !s.days[night].dr1 && !s.days[night].dr2 && Object.values(s.days).every(d => !d.rid), 'Start this week over clears dinners and drinks');
+  ok(await p.$('[data-act="generate"]') !== null, 'Start this week over shows the setup screen');
+  await p.click('.toast [data-act="undo"]'); await p.waitForTimeout(300);
+  s = await st(); ok(s.saved && drinksOf(s.days[night]) === want, 'Undo brings the week and its drinks back');
+  // the drink slot is chosen when saving: the other phone's drink landing while this picker is open sends this one to drink 2
+  const n2 = nights.find(k => k > night && !s.days[k].dr1 && !s.days[k].dr2 && k !== nights[nights.length - 1]);
+  await p.click(`[data-act="meal"][data-slot="dr1"][data-day="${n2}"]`); await p.waitForTimeout(200);
+  await p.evaluate(k => { const w = __T.S.weeks[__T.getWeek(__T.curStart()).start]; w.days[k].dr1 = {t: 'Other phone'}; }, n2);
+  await p.fill('#meal-text', 'Iced tea'); await p.press('#meal-text', 'Enter'); await p.waitForTimeout(300);
+  s = await st(); ok(s.days[n2].dr1?.t === 'Other phone' && s.days[n2].dr2?.t === 'Iced tea', 'a drink saved after the slot filled elsewhere goes to drink 2');
+  await p.click(`[data-act="unmeal"][data-slot="dr1"][data-day="${n2}"]`); await p.waitForTimeout(150); await p.click(`[data-act="unmeal"][data-slot="dr2"][data-day="${n2}"]`); await p.waitForTimeout(200);
   // 8. Change days moves a drinks-only night
   const last = nights[nights.length - 1], nextStart = '2026-11-20';
+  if ((await st()).days[last].rid) { await p.click(`[data-act="clear"][data-day="${last}"]`); await p.waitForTimeout(300); }
   await p.click(`[data-act="meal"][data-slot="dr1"][data-day="${last}"]`); await p.waitForTimeout(250);
   await p.fill('#meal-text', 'Lemonade'); await p.press('#meal-text', 'Enter'); await p.waitForTimeout(300);
   s = await st(); ok(s.days[last].dr1 && s.days[last].dr1.t === 'Lemonade' && !s.days[last].rid, 'typed drink on a night with no dinner: ' + last);
-  ok(await p.evaluate(() => __T.groceryModel().noRecipe.some(x => x.text === 'Lemonade' && x.label === 'Drink')), 'typed drink shows under Meals without a recipe');
+  ok(await p.evaluate(() => !__T.groceryModel().noRecipe.some(x => x.text === 'Lemonade')), 'typed drink stays off "Meals without a recipe"');
   await p.click('[data-act="flexopen"]'); await p.waitForTimeout(150);
   await p.click(`[data-act="flex"][data-b="${nextStart}"][data-d="-1"]`); await p.waitForTimeout(400);
   const moved = await p.evaluate(([n, k]) => { const w = __T.S.weeks[n]; return w && w.days[k] && w.days[k].dr1; }, [nextStart, last]);
@@ -147,6 +157,7 @@ const FIX = [ALC, NA, ALC2];
   ok(await p.$eval('.modal .twin', e => /Kid version: Example Strawberry Lime Slush/.test(e.textContent)), 'modal links the kid version');
   ok(await p.$('.modal #plan-day') === null && await p.$('.modal #plan-drink') !== null, 'a slushie is added as a drink, never planned as dinner');
   ok(await p.$('.modal [data-course]') === null, 'no "Dinner" course toggle on an alcoholic slushie');
+  ok(await p.$('.modal [data-act="fuel"]') === null && await p.$('.modal .chip.quick') === null, 'slushie modal has no Fuel Log button and no Quick chip');
   await shot('recipe-modal-light');
   await p.click(`.modal .twin [data-open="${NA.id}"]`); await p.waitForTimeout(300);
   ok(await p.$eval('.modal .twin', e => /Grown-up version: Example Strawberry Daiquiri Slush/.test(e.textContent)), 'twin modal links the grown-up version');

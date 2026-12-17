@@ -979,7 +979,7 @@ function thumbHTML(r, cls='thumb'){
 function badges(r, opts={}){
   const b = [];
   if (r.t) b.push(`<span class="chip">${I.clock}${fmtMin(r.t)}</span>`);
-  if (isQuick(r)) b.push(`<span class="chip quick">${I.bolt}Quick</span>`);
+  if (isQuick(r) && !r.sl) b.push(`<span class="chip quick">${I.bolt}Quick</span>`);
   if (isFav(r)) b.push(`<span class="chip fav">${I.star}${r.r}</span>`);
   { const nu = r.k === 'main' ? nuOf(r) : null; if (nu && nu.protein >= 12 && nu.protein < 150) b.push(nu.protein < 28 && r.pAdd && (r.i || []).some(l => /^\s*optional\b/i.test(l)) ? `<span class="chip">${Math.round(nu.protein)} g protein · ${Math.round(nu.protein + r.pAdd)} with add-on</span>` : `<span class="chip ${nu.protein >= 28 ? 'protein' : ''}">${Math.round(nu.protein)} g protein</span>`); }
   if (r.nw && !r.r) b.push(`<span class="chip new">New</span>`);
@@ -1037,6 +1037,9 @@ const MEALS = [['b','Breakfast'],['l','Lunch'],['dr1','Drink'],['dr2','Drink']];
 const MEAL_SETTING = {b:'mealB', l:'mealL', dr1:'mealD', dr2:'mealD'};
 const mealOn = k => !!S.settings[MEAL_SETTING[k]];
 const isDrinkSlot = k => k === 'dr1' || k === 'dr2';
+// Which drink field a new drink goes in, chosen when saving (inside editWeek, from the freshest copy of the night), not when the
+// button was drawn: if the other phone's drink already landed in the slot this phone was offered, use the other one. null = two drinks already.
+const freeDrinkSlot = (d, want) => !d[want] ? want : ['dr1', 'dr2'].find(k => !d[k]) || null;
 // Anything planned on a night: dinner, a side, a note, or any slot (breakfast, lunch, drinks). One rule, so a drinks-only night isn't treated as empty.
 const hasPlan = d => !!d && !!(d.rid || d.sideText || d.note || MEALS.some(([k]) => d[k]));
 // Alcoholic slushies go in the drink slot only: never on the dinner plan, the side, breakfast or lunch pickers.
@@ -2087,7 +2090,8 @@ function groceryModel(){
     if (from && dk < from) continue;
     for (const sl of daySlots(day)) {
       const night = DOW[parseISO(dk).getDay()] + ' ' + sl.label.toLowerCase();
-      if (!sl.r) { if (!/^(leftovers?|eat(ing)? out|take-?out|[\w ]+ out|nothing)$/i.test(sl.t.trim())) noRecipe.push({day: dk, label: sl.label, text: sl.t}); continue; }
+      // typed drinks ("lemonade", "milk") stay on the plan card only; the reminder box is for meals
+      if (!sl.r) { if (!isDrinkSlot(sl.k) && !/^(leftovers?|eat(ing)? out|take-?out|[\w ]+ out|nothing)$/i.test(sl.t.trim())) noRecipe.push({day: dk, label: sl.label, text: sl.t}); continue; }
       if (isDrinkSlot(sl.k)) slotDrinks++; else slotMeals++;
       ingOf(sl.r).map(it0 => grocerySwap(it0, sl.r)).forEach(it => add(sl.s !== 1 && it.qty != null ? {...it, qty: it.qty * sl.s} : it, sl.r.n, night));
     }
@@ -3247,9 +3251,9 @@ function renderModal(){
     // Reading comes first (photo, ingredients, steps); changing the recipe's details is folded under "Details".
     body = `${r.img && S.thumbs[r.id] ? `<img class="hero" src="${S.thumbs[r.id]}" alt="">` : `<div class="hero tile">${tileHTML(r)}</div>`}
       <div class="row" style="justify-content:space-between"><div class="stars" role="group" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button class="star ${n<=(r.r||0)?'on':''}" data-rate="${n}" aria-label="${n} star${n>1?'s':''}">${I.star}</button>`).join('')}</div>
-        <div class="row"><button class="btn primary" data-act="cook" data-id="${r.id}" data-scale="${m.scale}" data-white="${m.white ? 1 : 0}">Cook</button><button class="btn ghost" data-act="fuel" data-id="${r.id}" data-day="${m.day || ''}" data-meal="dinner" data-scale="${m.scale}">Log in Fuel Log</button>${r.k === 'drink' || isBoozy(r) ? (S.settings.mealD ? `<select id="plan-drink" style="width:auto" aria-label="Night to add this drink to"><option value="">Add as a drink…</option>${dates.map(d=>`<option value="${iso(d)}">${fmtD(d)}</option>`).join('')}</select>` : '') : `<select id="plan-day" style="width:auto" aria-label="Night to plan this recipe"><option value="">Plan for…</option>${dates.map(d=>`<option value="${iso(d)}">${fmtD(d)}</option>`).join('')}</select>`}${m.forDay && !isBoozy(r)?`<button class="btn primary" data-act="useforday">Use for ${esc(fmtD(parseISO(m.forDay)))}</button>`:''}</div></div>
+        <div class="row"><button class="btn primary" data-act="cook" data-id="${r.id}" data-scale="${m.scale}" data-white="${m.white ? 1 : 0}">Cook</button>${r.sl ? '' : `<button class="btn ghost" data-act="fuel" data-id="${r.id}" data-day="${m.day || ''}" data-meal="dinner" data-scale="${m.scale}">Log in Fuel Log</button>`}${r.k === 'drink' || isBoozy(r) ? (S.settings.mealD ? `<select id="plan-drink" style="width:auto" aria-label="Night to add this drink to"><option value="">Add as a drink…</option>${dates.map(d=>`<option value="${iso(d)}">${fmtD(d)}</option>`).join('')}</select>` : '') : `<select id="plan-day" style="width:auto" aria-label="Night to plan this recipe"><option value="">Plan for…</option>${dates.map(d=>`<option value="${iso(d)}">${fmtD(d)}</option>`).join('')}</select>`}${m.forDay && r.k !== 'drink' && !isBoozy(r)?`<button class="btn primary" data-act="useforday">Use for ${esc(fmtD(parseISO(m.forDay)))}</button>`:''}</div></div>
       ${r.de ? `<p style="margin:0;font-size:15.5px">${esc(r.de)}</p>`:''}
-      <div class="meal-meta">${r.t ? `<span class="chip">${I.clock}${fmtMin(r.t)} total</span>` : ''}${r.h ? `<span class="chip">${fmtMin(r.h)} hands-on</span>` : ''}${r.s ? `<span class="chip">${esc(servesText(scaleServes(r.s, m.scale)))}</span>` : ''}${isQuick(r) ? `<span class="chip quick">${I.bolt}Quick</span>` : ''}${reminder(r) ? `<span class="chip warn">${esc(reminder(r))}</span>` : ''}${r.kr ? kidChip(r) : ''}${slushChips(r)}</div>
+      <div class="meal-meta">${r.t ? `<span class="chip">${I.clock}${fmtMin(r.t)} total</span>` : ''}${r.h ? `<span class="chip">${fmtMin(r.h)} hands-on</span>` : ''}${r.s ? `<span class="chip">${esc(servesText(scaleServes(r.s, m.scale)))}</span>` : ''}${isQuick(r) && !r.sl ? `<span class="chip quick">${I.bolt}Quick</span>` : ''}${reminder(r) ? `<span class="chip warn">${esc(reminder(r))}</span>` : ''}${r.kr ? kidChip(r) : ''}${slushChips(r)}</div>
       ${twinLine(r)}
       ${r.red && S.settings.redMode !== 'off' ? `<div class="tip" style="margin:0"><b>White-sauce swap:</b> ${esc(SWAP[r.red]||SWAP.other)}</div>`:''}
       ${sp ? `<div class="tip spicy" style="margin:0"><b>Heat on the side:</b> leave out or halve the ${esc(sp)} and pass it at the table.</div>` : ''}
@@ -3462,8 +3466,9 @@ document.addEventListener('click', async e => {
   if (t.hasAttribute('data-course')) { const r = S.byId[S.modal.id]; saveOverride(r.id, {k: r.k === 'main' ? 'side' : 'main'}); render(); return; }
   if (t.dataset.choose) {
     const m = S.modal; const id = t.dataset.choose;
-    editWeek(w => { const d = w.days[m.day] ||= {cat:'',rid:null}; if (m.slot) { d[m.slot] = {r: id}; } else if (m.side) { d.side = id; d.sideText = null; rememberSide(d.rid, 'r:' + id); } else { d.rid = id; if (!d.cat || NOCOOK.some(n=>n[0]===d.cat)) d.cat = 'any'; d.locked = true; } });
-    closeModal(); toast(m.slot ? `${slotLabel0(m.slot)} added` : m.side ? 'Side added' : 'Planned and locked'); return;
+    let full = false;
+    editWeek(w => { const d = w.days[m.day] ||= {cat:'',rid:null}; if (m.slot) { const k = isDrinkSlot(m.slot) ? freeDrinkSlot(d, m.slot) : m.slot; if (k) d[k] = {r: id}; else full = true; } else if (m.side) { d.side = id; d.sideText = null; rememberSide(d.rid, 'r:' + id); } else { d.rid = id; if (!d.cat || NOCOOK.some(n=>n[0]===d.cat)) d.cat = 'any'; d.locked = true; } });
+    closeModal(); toast(full ? `${fmtD(parseISO(m.day))} already has two drinks` : m.slot ? `${slotLabel0(m.slot)} added` : m.side ? 'Side added' : 'Planned and locked'); return;
   }
   const a = t.dataset.act; const day = t.dataset.day;
   switch (a) {
@@ -3488,13 +3493,7 @@ document.addEventListener('click', async e => {
     case 'flex': return flexBoundary(t.dataset.b, +t.dataset.d);
     case 'generate': { let res; editWeek(w => { res = generateWeek(w, {unlockedOnly: true}); }); window.scrollTo(0,0); if ((S.fridge.items||[]).length) useUpToast(res); else toast('Your week is planned'); return; }
     case 'planhand': editWeek(()=>{}); return;
-    case 'replan': { if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = 'Tap again to clear this week'; return; } snapshot('Week cleared'); const id = iso(curStart()); const old = S.weeks[id]; const nw = buildDraft(curStart()); let kept = 0;
-      // dinners, sides and the grocery list start over; breakfast, lunch and drinks stay, the same way Clear night keeps them
-      if (old) for (const [k,d] of Object.entries(old.days||{})) { const nd = nw.days[k] || (MEALS.some(([mk]) => d[mk]) ? (nw.days[k] = blankDay(parseISO(k))) : null); if (!nd) continue; nd.cat = d.cat; nd.busy = !!d.busy; for (const [mk] of MEALS) if (d[mk]) { nd[mk] = d[mk]; kept++; } }
-      // a week holding only kept slots is still saved (so they survive a reload); otherwise it goes back to the setup screen
-      if (kept) { const ow = S.weeks[id]; nw.saved = true; S.weeks[id] = nw; delete S.drafts[id]; writeWeek(ow, nw); }
-      else { delete S.weeks[id]; removeDoc('weeks/' + id); S.drafts[id] = nw; }
-      render(); toast(kept ? 'Week cleared. Breakfast, lunch and drinks kept.' : 'Week cleared', true); return; }
+    case 'replan': { if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = 'Tap again to clear this week'; return; } snapshot('Week cleared'); const id = iso(curStart()); const old = S.weeks[id]; delete S.weeks[id]; removeDoc('weeks/' + id); S.drafts[id] = buildDraft(curStart()); if (old) for (const [k,d] of Object.entries(old.days||{})) if (S.drafts[id].days[k]) { S.drafts[id].days[k].cat = d.cat; S.drafts[id].days[k].busy = !!d.busy; } render(); toast('Week cleared', true); return; }
     case 'fill': editWeek(w => { const today = iso(new Date()); for (const k of Object.keys(w.days).sort()) { const d = w.days[k]; if (k >= today && d.cat && !d.rid && !NOCOOK.some(n=>n[0]===d.cat)) d.rid = pick(d.cat, w, k); } }); toast('Open days filled'); return;
     case 'rerollall': { let res; snapshot('Rerolled'); editWeek(w => { res = generateWeek(w, {unlockedOnly: true, keepToday: true}); }); const locked = Object.values(getWeek(curStart()).days).filter(d => d.locked).length; if ((S.fridge.items||[]).length) useUpToast(res, true); else toast(locked ? `Rerolled. ${locked} locked night${locked>1?'s':''} kept.` : 'Rerolled the nights from tomorrow on', true); return; }
     case 'savepattern': { snapshot('Usual week saved', true); const w = getWeek(curStart()); const p = {...(S.settings.pattern || {})}, b = {...(S.settings.busy || {})}; for (const [k,d] of Object.entries(w.days)) { const dw = parseISO(k).getDay(); p[dw] = d.cat || ''; if (d.busy) b[dw] = true; else delete b[dw]; } /* a week with changed days keeps the usual nights it doesn't cover */ S.settings.pattern = p; S.settings.busy = b; saveSettings(); toast('Saved as your usual week, with busy nights', true); return; }
@@ -3504,7 +3503,7 @@ document.addEventListener('click', async e => {
     case 'pick': { const c = getWeek(curStart()).days[day]?.cat; return openModal({type:'pick', day, onlyCat: !!c && !['any','new','fav'].includes(c) && !NOCOOK.some(n => n[0] === c), focus:'pick-q'}); }
     case 'side': return openModal({type:'pick', day, side:true, focus:'pick-q'});
     case 'meal': return openModal({type:'pick', day, slot: t.dataset.slot, focus:'meal-text'});
-    case 'mealtext': { const m = S.modal; const v = (t.dataset.text || $('#meal-text')?.value || '').trim(); if (!v) { $('#meal-text')?.focus(); return; } editWeek(w => { const d = w.days[m.day] ||= {cat:'',rid:null}; d[m.slot] = {t: v}; }); closeModal(); toast(`${slotLabel0(m.slot)} added`); return; }
+    case 'mealtext': { const m = S.modal; const v = (t.dataset.text || $('#meal-text')?.value || '').trim(); if (!v) { $('#meal-text')?.focus(); return; } let full = false; editWeek(w => { const d = w.days[m.day] ||= {cat:'',rid:null}; const k = isDrinkSlot(m.slot) ? freeDrinkSlot(d, m.slot) : m.slot; if (k) d[k] = {t: v}; else full = true; }); closeModal(); toast(full ? `${fmtD(parseISO(m.day))} already has two drinks` : `${slotLabel0(m.slot)} added`); return; }
     case 'unmeal': editWeek(w => { if (w.days[day]) delete w.days[day][t.dataset.slot]; }); return;
     case 'note': return openModal({type:'note', day, focus:'note-text'});
     case 'notesave': { const m = S.modal; const v = ($('#note-text')?.value || '').trim().slice(0, 200); editWeek(w => { const d = w.days[m.day] ||= {cat:'', rid:null}; if (v) d.note = v; else delete d.note; }); closeModal(); toast(v ? 'Note saved' : 'Note removed'); return; }
@@ -3654,9 +3653,10 @@ document.addEventListener('change', e => {
   if (t.name === 'red') { S.settings.redMode = t.value; saveSettings(); return render(); }
   if (t.matches('[data-toggle-mains]')) { S.rf.mains = !t.checked; S.rf.autoMains = false; S.rf.limit = 60; return render(); }
   if (t.id === 'rsort') { S.rf.sort = t.value; return render(); }
-  if (t.id === 'plan-drink') { const m = S.modal; const dayId = t.value; if (!dayId) return; const d0 = getWeek(curStart()).days[dayId] || {}; const k = ['dr1', 'dr2'].find(x => !d0[x]);
-    if (!k) { t.value = ''; toast(`${fmtD(parseISO(dayId))} already has two drinks`); return; }
-    editWeek(w => { const d = w.days[dayId] ||= {cat:'', rid:null}; d[k] = {r: m.id}; }); closeModal(); toast(`Drink added for ${fmtD(parseISO(dayId))}`); return; }
+  if (t.id === 'plan-drink') { const m = S.modal; const dayId = t.value; if (!dayId) return; let full = false;
+    editWeek(w => { const d = w.days[dayId] ||= {cat:'', rid:null}; const k = freeDrinkSlot(d, 'dr1'); if (k) d[k] = {r: m.id}; else full = true; });
+    if (full) { if ($('#plan-drink')) $('#plan-drink').value = ''; toast(`${fmtD(parseISO(dayId))} already has two drinks`); return; }
+    closeModal(); toast(`Drink added for ${fmtD(parseISO(dayId))}`); return; }
   if (t.id === 'plan-day') { const m = S.modal; const dayId = t.value; if (!dayId) return; editWeek(w => { const d = w.days[dayId]; d.rid = m.id; d.locked = true; if (!d.cat || NOCOOK.some(n=>n[0]===d.cat)) d.cat = 'any'; }); closeModal(); toast(`Planned for ${fmtD(parseISO(dayId))}`); return; }
   if (t.id === 'm-h' || t.id === 'm-t') { const v = t.value === '' ? undefined : Math.max(0, +t.value); saveOverride(S.modal.id, {[t.id === 'm-h' ? 'h' : 't']: v}); render(); return; }
   if (t.id === 'm-q') { saveOverride(S.modal.id, {q: t.value || undefined}); render(); return; }
