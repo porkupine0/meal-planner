@@ -16,8 +16,8 @@ const SHOTS = process.env.SHOTS || '.';
   await p.clock.setFixedTime(new Date('2026-12-18T09:00:00-06:00')); // a Friday: the first night of the default week
   await p.goto('http://localhost:8800/?debug&nosw'); await p.waitForSelector('.tab'); await p.waitForTimeout(300);
   await p.click('[data-act="generate"]'); await p.waitForTimeout(300);
-  // Friday is a double batch of the birria for a household of six, so the list wants more than one bunch of cilantro
-  await p.evaluate(id => { const T = __T; T.S.settings.family = 6; localStorage.setItem('sb.app/settings', JSON.stringify(T.S.settings)); T.editWeek(w => { const d = Object.keys(w.days).sort()[0]; Object.assign(w.days[d], { rid: id, cat: w.days[d].cat || 'any', scale: 2, locked: true }); }); T.S.view = 'grocery'; T.render(); }, BIRRIA);
+  // Friday (the only dinner planned) is a double batch of the birria for a household of six, so the list wants more than one bunch of cilantro
+  await p.evaluate(id => { const T = __T; T.S.settings.family = 6; localStorage.setItem('sb.app/settings', JSON.stringify(T.S.settings)); T.editWeek(w => { const ks = Object.keys(w.days).sort(), d = ks[0]; for (const k of ks.slice(1)) Object.assign(w.days[k], { rid: null, side: null, sideText: '' }); /* only the birria, so no other line shares the cilantro product */ Object.assign(w.days[d], { rid: id, cat: w.days[d].cat || 'any', scale: 2, locked: true }); }); T.S.view = 'grocery'; T.render(); }, BIRRIA);
   await p.waitForTimeout(200);
   const st = () => p.evaluate(() => { const T = __T, m = T.groceryModel(), g = Object.values(m.groups).find(g => g.core === 'cilantro');
     const a = document.querySelector('a[data-wmcart]'); const url = a ? a.getAttribute('href') : '';
@@ -65,12 +65,12 @@ const SHOTS = process.env.SHOTS || '.';
   const li = await p.$eval(`[data-check="${s0.k}"]`, e => ({ cls: e.closest('li').className, txt: e.closest('li').textContent }));
   ok(/\bskip\b/.test(li.cls) && /Skipped/.test(li.txt), 'cilantro stays on the list, marked Skipped');
   ok(await p.evaluate(() => !/Cilantro/.test(__T.groceryText()) && /Garlic|Groceries/.test(__T.groceryText())), 'Send list leaves out the skipped cilantro');
-  // Sam's list: a skipped Sam's item leaves the Sam's list button
+  // Sam's list: moving the skipped cilantro to Sam's doesn't add it to the Sam's list (the week may already have other Sam's items)
+  const samsCount = () => p.evaluate(() => { const e = document.querySelector('[data-act="sendsams"]'); return e ? +e.textContent.replace(/\D/g, '') : 0; });
+  const samsBefore = await samsCount();
   await p.selectOption(`[data-store="i:cilantro"]`, 'sams'); await p.waitForTimeout(150);
-  const sams = await p.$('[data-act="sendsams"]'); const samsN = sams ? +(await sams.textContent()).replace(/\D/g, '') : 0;
-  await p.click('[data-act="storeview"][data-v="all"]').catch(() => {});
-  ok(!sams || samsN === 0 || !(await p.evaluate(() => /Cilantro/.test(document.querySelector('[data-act="sendsams"]').getAttribute('aria-label')))), 'a skipped Sam\'s item is not counted on the Sam\'s list button');
-  ok(!sams, 'with only a skipped item at Sam\'s, there is no Sam\'s list to send');
+  ok(await samsCount() === samsBefore, `a skipped item at Sam's isn't counted on the Sam's list button (${samsBefore} before and after)`);
+  ok(await p.evaluate(() => !/Cilantro/.test(__T.groceryText('sams'))), "the Sam's list text leaves out the skipped cilantro");
   await p.selectOption(`[data-store="i:cilantro"]`, 'walmart'); await p.waitForTimeout(150);
   // dark mode screenshot of the stepper
   await p.click('[data-act="buyreset"][data-key="i:cilantro"]'); await p.waitForTimeout(100);
