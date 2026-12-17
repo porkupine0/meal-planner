@@ -105,14 +105,20 @@ Each recipe is an app recipe object, the same format as `recipes.json`:
 | Grocery and Walmart matching | After the recipe fix pass: run every new ingredient line through the parser and the Walmart matcher (`node tests/grocery.js` prints them). Fix wrong aisles, bad matches (like Oaxaca matching Fiesta blend) and missing products for the non-alcoholic ingredients, by adding parser rules or Walmart defaults in index.html's Walmart sections only. Liquor stays without a Walmart product. | Opus 5.5, medium | `claude/slushies-walmart` |
 | QA | After the coordinator merges everything: use the merged app like the family would, on an emulated iPhone (Playwright device), with the date pinned. Cover planning a week, the Recipe box chips, opening slushies, adding drinks to nights, editing grocery amounts, the Walmart cart link, Change days, dark mode and a reload. Report bugs with steps and screenshots in `docs/qa-dec17.md`; fixes go to the owning chat. | Opus 5.5, medium | `claude/round-qa` |
 
-### Order
-1. **Start:** the coordinator builds `tools/slushies.js` and `tests/slushies.js`. **Machine facts**, **UI** and **Grocery edit** start right away.
-2. **When Machine facts reports:** fix any limits, then start **Writer NA** and **Writer ALC**.
-3. **Reviews:** when both writers are done, start the **Reviewer** (recipes). When UI and Grocery edit are done, start the **Code reviewer**. Send findings back for fix passes.
-4. **After the recipe fixes:** start the **Numbers audit** and **Grocery and Walmart matching**. A second short fix pass if needed.
-5. **Integrate:** the coordinator merges all branches, then runs the merge script, the golden update and every test.
-6. **QA** on the merged branch, then fixes.
+### Order (this is the authority for the run)
+1. **Start, all at once:** the coordinator builds `tools/slushies.js` and `tests/slushies.js`, pushes, then starts **Machine facts**, **UI**, **Grocery edit**, **Writer NA** and **Writer ALC**. The writers don't wait for Machine facts, because the plan's limits are already the safe side of every source. A stricter rule from Machine facts goes into the fix pass.
+2. **Recipe integration branch:** when both writers report, the coordinator creates `claude/slushies-int` from the base, merges both writer branches into it, pushes, and starts the **Reviewer** with `source_revision: claude/slushies-int`.
+3. **Code review:** when UI and Grocery edit report, start the **Code reviewer**. It diffs `claude/slushies-ui` and `claude/grocery-qty` against the base. Send findings back to those chats for a fix pass.
+4. **Recipe fix pass:** send the Reviewer's findings, plus any Machine facts changes, to the writers. When they report, merge their fixes and the **Grocery edit** branch (it carries the garlic parser fix) into `claude/slushies-int`, run `node tools/slushies.js merge` into `recipes.json`, and push. Then start **Numbers audit** and **Grocery and Walmart matching** from `claude/slushies-int`. Walmart matching must start after Grocery edit is merged, since both touch parsing. Run a second short fix pass if needed.
+5. **Integrate:** merge everything into the base branch (UI, Grocery edit, `claude/slushies-int`, Walmart matching), then run the golden update and every test.
+6. **QA** on the merged base branch, then fixes.
 7. Advisor sign-off, archive every finished child chat, and report to the user.
+
+### Keeping the run moving
+- **Every child prompt ends with:** "When done (and after each fix pass), use `send_message` to session `session_01PZsg8qP1QLWADa3hv81YHT` with your branch, what you ran and what passed." Every child prompt also says to follow "Rules for every child chat" in `docs/GROCERY-QTY-PLAN.md`, since each chat starts cold.
+- **Fallback:** the coordinator schedules a `send_later` check-in about every 25 minutes. Each check-in reads `get_session` for every child (look at `status_bucket`), advances the Order, and schedules the next one, until the report goes out.
+- **Models:** pass `opus`, `sonnet`, or `claude-fable-5-2` for the Fable chats. After spawning, check each chat's `list_events` once for a `model_fallback` or an error.
+- **Golden file:** the coordinator accepts only new slushie lines, the garlic lines, and the exact list of existing lines that the Walmart matching chat reports changing (with reasons). Anything else is investigated before `--update`.
 
 A chat that finishes early stays open for fix passes and is archived only after its work is merged and signed off.
 
