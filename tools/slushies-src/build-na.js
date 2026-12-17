@@ -36,7 +36,7 @@ const NUT = {
 const Q = { 0: '', 0.25: '1/4', 0.5: '1/2', 0.75: '3/4' };
 function cups(oz) {
   const q = oz / 8, w = Math.floor(q), f = q - w;
-  if (!(f in Q)) return `${oz * 2} tbsp (${oz} oz)`;
+  if (!(f in Q)) return oz < 8 ? `${oz * 2} tbsp (${oz} oz)` : cups(oz - 1).replace(/ \(\d+ oz\)$/, ` plus 2 tbsp (${oz} oz)`); // 89 oz -> 11 cups plus 2 tbsp
   const s = [w || '', Q[f]].filter(Boolean).join(' ');
   return `${s} ${q > 1 ? 'cups' : 'cup'} (${oz} oz)`;
 }

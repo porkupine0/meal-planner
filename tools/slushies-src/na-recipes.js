@@ -243,7 +243,7 @@ module.exports = ({ x, syr, FILL, CHILL }) => [
   de: 'Deep purple, grapey and just tart enough: the purple slushie, made from 100% grape juice with no added sugar.',
   no: 'No common allergens. No added sugar: all the sweetness is from the grape juice. Grape juice stains, so wipe drips right away.',
   lines: [
-    x(89, 'grape juice', '100% Concord grape juice, such as Welch\'s, chilled (one 64-oz bottle plus about 3 cups)'),
+    x(89, 'grape juice', '100% Concord grape juice, such as Welch\'s, chilled (one 64-oz bottle plus 3 cups and 2 tbsp)'),
     x(3, 'lemon juice', 'fresh lemon juice (about 2 lemons)'),
     'Optional garnish: frozen grapes on a pick',
   ],
