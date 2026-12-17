@@ -432,4 +432,135 @@ add({ id: 'new-5d86b85f63', n: 'Peach Bellini Slush', pour: 8, t: 50, h: 20,
   ],
   garnish: 'Top each glass with a splash of fresh prosecco and add a peach slice or a couple of raspberries (optional).',
 });
+
+// ---------- New: nut, coffee and creamy ----------
+add({ id: 'new-efb2092eb9', n: 'Amaretto Sour Slush', pour: 6, t: 50, h: 20,
+  de: 'Sweet almond amaretto with a big hit of fresh lemon: the sweet-and-sour favorite, frozen.',
+  notes: 'Tree nuts: many amarettos are made with almonds (Disaronno uses apricot kernels); check the bottle if anyone has a nut allergy.',
+  items: [
+    sp(28, 'amaretto', 28, 'amaretto', 'amaretto, such as Disaronno, 56-proof'),
+    sp(8, 'vodka', 40, 'vodka', 'vodka, 80-proof'),
+    lq(14, 'lemon juice', 'lemon juice', 'fresh lemon juice (about 9 lemons)'),
+    lq(12, 'simple syrup', 'simple syrup', SYR(12)),
+    lq(32, 'water', 'water', 'cold water'),
+    'Optional garnish: orange half-wheels and maraschino or Luxardo cherries',
+  ],
+  prep: [
+    'Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.',
+    'Juice the lemons and strain out the seeds.',
+    'Stir the amaretto, vodka, lemon juice, syrup and water together in a large pitcher. Chill until cold.',
+  ],
+  garnish: 'Garnish with an orange half-wheel and a cherry on a pick (optional).',
+});
+
+add({ id: 'new-c91c52a459', n: 'Toasted Almond Slush', pour: 6, t: 40, h: 15,
+  de: 'Amaretto, coffee liqueur and cream, frozen: tastes like a toasted almond ice cream bar.',
+  notes: 'Contains dairy and tree nuts (amaretto; toasted almond garnish). Coffee liqueur has a little caffeine.',
+  items: [
+    sp(16, 'amaretto', 28, 'amaretto', 'amaretto, 56-proof'),
+    sp(16, 'coffee liqueur', 20, 'coffee liqueur', 'coffee liqueur, such as Kahlúa, 40-proof'),
+    sp(8, 'vodka', 40, 'vodka', 'vodka, 80-proof'),
+    lq(20, 'half and half', 'half-and-half', 'cold half-and-half'),
+    lq(26, 'whole milk', 'whole milk', 'cold whole milk'),
+    lq(6, 'simple syrup', 'simple syrup', SYR(6)),
+    'Optional garnish: toasted sliced almonds',
+  ],
+  prep: [
+    'Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.',
+    'Whisk the half-and-half, milk, amaretto, coffee liqueur, vodka and syrup together in a large pitcher. Keep it cold in the fridge until you fill the machine.',
+  ],
+  garnish: 'Sprinkle a few toasted sliced almonds on top (optional).',
+});
+
+add({ id: 'new-eb09a52ae2', n: 'Frozen Grasshopper', pour: 6, t: 30, h: 10,
+  de: 'Crème de menthe, white crème de cacao and cream: the minty-chocolate supper-club dessert drink, frozen pale green.',
+  notes: 'Contains dairy. Crème de menthe proofs vary (some are 30-proof), so check your bottle.',
+  items: [
+    sp(16, 'creme de menthe', 24, 'green crème de menthe', 'green crème de menthe, 48-proof'),
+    sp(16, 'creme de cacao', 24, 'white crème de cacao', 'white crème de cacao, 48-proof'),
+    lq(44, 'whole milk', 'whole milk', 'cold whole milk'),
+    lq(16, 'half and half', 'half-and-half', 'cold half-and-half'),
+    'Optional garnish: shaved dark chocolate and mint leaves',
+  ],
+  prep: [
+    'Whisk the milk, half-and-half, crème de menthe and crème de cacao together in a large pitcher. Keep it cold in the fridge until you fill the machine.',
+  ],
+  garnish: 'Top with shaved dark chocolate and a mint leaf (optional).',
+});
+
+add({ id: 'new-ba34e522a9', n: 'Spiced Rum Eggnog Slush', pour: 6, t: 30, h: 10,
+  de: 'Holiday eggnog spiked with spiced and dark rum, frozen thick and finished with fresh nutmeg.',
+  notes: 'Contains dairy and eggs (eggnog).',
+  items: [
+    sp(20, 'spiced rum', 35, 'spiced rum', 'spiced rum, such as Captain Morgan, 70-proof'),
+    sp(6, 'dark rum', 40, 'dark rum', 'dark rum, 80-proof'),
+    lq(58, 'eggnog', 'eggnog', 'cold store-bought eggnog (most of a half-gallon carton)'),
+    lq(8, 'simple syrup', 'simple syrup', 'simple syrup (2/3 cup sugar dissolved in 2/3 cup hot water, cooled)'),
+    '1/4 tsp ground cinnamon',
+    'Optional garnish: freshly grated nutmeg and cinnamon sticks',
+  ],
+  prep: [
+    'Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.',
+    'Whisk the eggnog, both rums, syrup and cinnamon together in a large pitcher. Keep it cold in the fridge until you fill the machine.',
+  ],
+  garnish: 'Grate fresh nutmeg over each glass and add a cinnamon stick (optional).',
+});
+
+// ---------- New: gin and vodka ----------
+add({ id: 'new-e51045813e', n: 'Blackberry Bramble Slush', pour: 6, t: 60, h: 25,
+  de: 'Gin, fresh lemon and ripe blackberries with a black raspberry liqueur finish: a jammy, tart London classic, frozen.',
+  items: [
+    sp(22, 'gin', 40, 'gin', 'London dry gin, 80-proof'),
+    sp(6, 'raspberry liqueur', 16.5, 'black raspberry liqueur', 'black raspberry liqueur, such as Chambord, 33-proof'),
+    lq(28, 'blackberry puree', 'blackberry purée', 'blackberry purée (about 1 3/4 lb fresh or thawed frozen blackberries, blended and strained)'),
+    lq(12, 'lemon juice', 'lemon juice', 'fresh lemon juice (about 8 lemons)'),
+    lq(18, 'simple syrup', 'simple syrup', SYR(18)),
+    lq(8, 'water', 'water', 'cold water'),
+    'Optional garnish: fresh blackberries and lemon wheels',
+  ],
+  prep: [
+    'Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.',
+    'Blend the blackberries until smooth and press through a fine strainer to remove every seed; measure 3 1/2 cups.',
+    'Stir the gin, liqueur, purée, lemon juice, syrup and water together in a large pitcher. Chill until cold.',
+  ],
+  garnish: 'Garnish with a blackberry and a lemon wheel on a pick (optional).',
+});
+
+add({ id: 'new-493e3aaa18', n: 'Cranberry Mule Slush', pour: 6, t: 60, h: 25,
+  de: 'Vodka, tart cranberry, fresh ginger and lime: a holiday Moscow mule, frozen.',
+  notes: 'The ginger beer is stirred flat before it goes in; the machine can\'t take fizz.',
+  items: [
+    sp(24, 'vodka', 40, 'vodka', 'vodka, 80-proof'),
+    lq(30, 'cranberry juice cocktail', 'cranberry juice cocktail', 'cranberry juice cocktail, chilled'),
+    lq(20, 'ginger beer', 'ginger beer', 'ginger beer (about two 12-oz cans), stirred flat'),
+    lq(8, 'lime juice', 'lime juice', 'fresh lime juice (about 8 limes)'),
+    lq(12, 'simple syrup', 'ginger syrup', 'ginger syrup (1 cup sugar dissolved in 1 cup hot water, simmered 10 minutes with a 3-inch piece of sliced fresh ginger, strained and cooled)'),
+    'Optional garnish: fresh cranberries, lime wheels and rosemary sprigs',
+  ],
+  prep: [
+    'Make the ginger syrup: simmer the sugar, water and sliced ginger for 10 minutes, strain, then chill until cold.',
+    'Stir the ginger beer in a pitcher until it stops fizzing; carbonation can\'t go in the machine.',
+    'Stir in the vodka, cranberry juice, lime juice and ginger syrup. Chill until cold.',
+  ],
+  garnish: 'Garnish with a few fresh cranberries, a lime wheel and a small rosemary sprig (optional).',
+});
+
+add({ id: 'new-d7713bce4e', n: 'Elderflower Cucumber Gin Slush', pour: 6, t: 60, h: 25,
+  de: 'Crisp cucumber, floral elderflower, gin and lime: cool, garden-fresh and dangerously easy to drink.',
+  items: [
+    sp(20, 'gin', 40, 'gin', 'London dry gin, 80-proof'),
+    sp(10, 'elderflower liqueur', 20, 'elderflower liqueur', 'elderflower liqueur, such as St-Germain, 40-proof'),
+    lq(24, 'cucumber juice', 'cucumber juice', 'cucumber juice (about 2 large English cucumbers, blended and strained)'),
+    lq(12, 'lime juice', 'lime juice', 'fresh lime juice (about 12 limes)'),
+    lq(21, 'simple syrup', 'simple syrup', SYR(21)),
+    lq(7, 'water', 'water', 'cold water'),
+    'Optional garnish: cucumber ribbons and mint sprigs',
+  ],
+  prep: [
+    'Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.',
+    'Chop the cucumbers (no need to peel), blend until smooth and press through a fine strainer; measure 3 cups.',
+    'Stir the gin, elderflower liqueur, cucumber juice, lime juice, syrup and water together in a large pitcher. Chill until cold.',
+  ],
+  garnish: 'Garnish with a cucumber ribbon and a mint sprig (optional).',
+});
 };
