@@ -92,6 +92,10 @@ const SUGAR = {
   'melon liqueur': [10.0, 1.08], 'raspberry liqueur': [12.0, 1.10], 'rumchata': [9.0, 1.05], 'sweet vermouth': [4.5, 1.03],
   'dry vermouth': [1.0, 1.00], 'maraschino liqueur': [10.0, 1.08], 'creme de menthe': [11.0, 1.10],
   'banana liqueur': [10.0, 1.08], 'coconut liqueur': [8.0, 1.06], 'passion fruit liqueur': [9.0, 1.07],
+  // added by Writer ALC (Dec 17)
+  'orgeat': [21.0, 1.30],               // almond syrup; Torani/Monin orgeat labels give 19–24 g sugar per 2 Tbsp (1 fl oz)
+  'blood orange juice': [2.7, 1.04],    // 100% blood orange juice label: about 22 g sugar per 8 fl oz
+  'eggnog': [4.8, 1.05],                // store-bought dairy eggnog label: about 19–20 g sugar per 1/2 cup (4 fl oz)
 };
 
 // No brown liquor except rum (user, Dec 16). Allowed: rum of any kind, aged tequila, mezcal, wine, beer,
