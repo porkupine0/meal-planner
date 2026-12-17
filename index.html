@@ -748,6 +748,13 @@ function drinkBuy(name, qty, unit, line){
     const n = amt(new RegExp('about\\s+(\\d+)\\s+(?:large\\s+|medium\\s+|small\\s+)?' + m[1] + 's?\\b', 'i'));
     if (n) return [mk(m[1] === 'blood orange' ? 'blood oranges' : m[1], n, null, L)];
   }
+  // lime or lemon juice by the cup, as in older recipes: buy the fruit, not one of it. "(2 limes)" wins; otherwise about 1 oz a lime, 1.5 oz a lemon.
+  if ((m = name.match(/^(?:squeezed )?(lime|lemon) juice$/)) && qty && !/bottled|concentrate|\breal(?:lemon|lime)\b/i.test(L)) {
+    const said = amt(new RegExp('\\(\\s*(\\d+)\\s+' + m[1] + 's?\\b', 'i'));
+    const oz = unit === 'cup' ? qty * 8 : unit === 'tbsp' ? qty / 2 : unit === 'tsp' ? qty / 6 : unit === 'oz' ? qty : null;
+    const n = said || (oz != null ? Math.max(1, Math.ceil(oz / (m[1] === 'lime' ? 1 : 1.5) - 0.01)) : null);
+    if (n) return [mk(m[1], n, null, L)];
+  }
   // "fresh pink grapefruit juice ... or 100% bottled": bottled is the easy buy
   if (/^(?:pink|ruby red) grapefruit juice$/.test(name) && /bottled/i.test(L)) return [mk('grapefruit juice', qty, unit, L)];
   // fruit purée: the fruit, by weight when the line gives one, else by count
