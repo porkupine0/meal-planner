@@ -77,7 +77,17 @@ Each recipe gets 1–5 on five lines. 5 is best; for **texture**, 5 means low ri
 | ALC-8 | Bushwhacker Slush | 11.3 | 6 oz | 1.13 | 3 | 4 | 3 | 4 | 4 | **fix** |
 | ALC-9 | Frozen Paloma | 8.5 | 8 oz | 1.13 | 4 | 5 | 5 | 4 | 4 | keep |
 | ALC-10 | Frozen Aperol Spritz | 8.8 | 8 oz | 1.17 | 3 | 4 | 3 | 4 | 4 | **fix** |
-<!-- ALC-11..30 rows are added in later commits -->
+| ALC-11 | Lemon Drop Slush | 13.6 | 6 oz | 1.36 | 4 | 5 | 5 | 4 | 4 | **fix** (pour) |
+| ALC-12 | Frozen Negroni | 13.9 | 6 oz | 1.39 | 4 | 5 | 5 | 4 | 5 | **fix** (pour) |
+| ALC-13 | Frozen Hurricane | 15.7 | 5 oz | 1.31 | 4 | 5 | 4 | 5 | 4 | **fix** (pour) |
+| ALC-14 | Frozen Mai Tai | 16.5 | 5 oz | 1.38 | 3 | 4 | 4 | 3 | 4 | **fix** |
+| ALC-15 | Espresso Martini Slush | 16.2 | 5 oz | 1.35 | 4 | 5 | 4 | 4 | 3 | **fix** |
+| ALC-16 | Frozen Long Island Iced Tea | 17.4 | 5 oz | 1.45 | 4 | 4 | 3 | 5 | 3 | **fix** |
+| ALC-17 | Limoncello Basil Slush | 15.3 | 5 oz | 1.28 | 4 | 5 | 5 | 4 | 4 | **fix** (pour) |
+| ALC-18 | Smoky Pineapple Mezcal Slush | 10.2 | 6 oz | 1.02 | 4 | 5 | 5 | 4 | 4 | keep |
+| ALC-19 | Blood Orange Reposado Slush | 10.2 | 6 oz | 1.02 | 4 | 5 | 5 | 4 | 3 | keep |
+| ALC-20 | Horchata Reposado Slush | 10.2 | 6 oz | 1.02 | 4 | 4 | 4 | 4 | 4 | keep |
+<!-- ALC-21..30 rows are added in a later commit -->
 
 ---
 
@@ -398,3 +408,92 @@ Each recipe gets 1–5 on five lines. 5 is best; for **texture**, 5 means low ri
 - **Fix:**
   - Orange juice 7 → 4 oz and add "1/4 cup plus 2 tbsp (3 oz) fresh lemon juice" (new `mix` item, `s: "lemon juice"`). Sugar 14.2% → 14.0%, ABV unchanged at 8.8%.
   - Use the standard flattening step from the set-level findings.
+
+### ALC-11 Lemon Drop Slush: **fix** (pour)
+- **Bal 4:** About 0.8% acid against 15.7% sugar; the sugar rim adds more.
+- **Clar 5:** Lemon drop.
+- **Tex 5:** Clear; 13.6% is fine for Spiked Slush.
+- **Acc 4:** Per 2 oz vodka: 0.67 oz Cointreau, 1.2 oz lemon, 2 oz 1 : 1 syrup. More lemon and syrup than the 2 : 0.75 : 0.75 spec, which is right for a frozen version.
+- **Prac 4:** Fine.
+- **Fix (pour):** a 6 oz glass at 13.6% is 1.36 standard drinks, a third more than the margarita next to it. Change `s` to "About 18 servings (5 oz)" (1.13 std), step 5 to "about 5 oz each", and rescale `nu` to 1 of 18.
+
+### ALC-12 Frozen Negroni: **fix** (pour)
+- **Bal 4:** Low acid (about 0.3%), but a Negroni is about bitterness, and 15.3% sugar keeps Campari from being harsh when frozen.
+- **Clar 5:** Negroni, with orange.
+- **Tex 5:** Clear.
+- **Acc 4:** Equal parts gin, Campari and sweet vermouth: correct. Orange juice and syrup are the usual frozen-Negroni additions.
+- **Prac 5:** Easy.
+- **Rule check:** sweet vermouth is fortified wine, which is allowed.
+- **Fix (pour):** 6 oz at 13.9% is 1.39 standard drinks. Change `s` to "About 18 servings (5 oz)" (1.16 std), the step to "about 5 oz each", and `nu` to 1 of 18.
+
+### ALC-13 Frozen Hurricane: **fix** (pour)
+- **Bal 4:** About 0.8% acid against 13.5% sugar; the lowest sugar of the strong drinks, so the rum is noticeable. Acceptable for a "strong" drink.
+- **Clar 5:** Hurricane: passion fruit, two rums, grenadine.
+- **Tex 4:** 15.7% ABV with 13.5% sugar is fine for Spiked Slush Max.
+- **Acc 5:** Scaled ÷9 it is 2 oz light rum, 2 oz dark rum, 2.7 oz passion fruit, 1.3 oz OJ, 0.9 oz lime, 0.7 oz each grenadine and syrup: within a hair of the modern Pat O'Brien's spec.
+- **Prac 4:** Passion fruit nectar is in the Hispanic aisle.
+- **Fix (pour):** 5 oz at 15.7% is 1.31 standard drinks, even though `no` says the pours are "small on purpose". Change `s` to "About 23 servings (4 oz)" (1.05 std), the step to "about 4 oz each", and `nu` to 1 of 23.
+
+### ALC-14 Frozen Mai Tai: **fix**
+- **Bal 3:** 14 oz orgeat plus 6 oz syrup against only 12 oz lime: almond-sweet and soft where a Mai Tai should be tart.
+- **Clar 4:** Reads as a Mai Tai, but almond comes through louder than lime.
+- **Tex 4:** 16.5% ABV with 15.4% sugar is fine for Spiked Slush Max.
+- **Acc 3:** Trader Vic's spec per 2 oz rum: 1 oz lime, 1/2 oz orange curaçao, 1/4–1/2 oz orgeat, 1/4 oz rock-candy syrup. Scaled to this batch's 32 oz rum, that's 16 oz lime and 4–8 oz orgeat. Here lime is 12 and orgeat is 14, nearly double.
+- **Prac 4:** Fine.
+- **Rule problem:** "Cointreau **or orange curaçao**". Some popular orange curaçaos are built on brandy (Pierre Ferrand Dry Curaçao, the bartender favorite for Mai Tais, is cognac-based), the same reason Grand Marnier is banned. Say Cointreau or triple sec only.
+- **Fix:**
+  - Lime 12 → 16 oz ("2 cups (16 oz) fresh lime juice (about 16 limes)"), orgeat 14 → 10 oz ("1 1/4 cups (10 oz)"), simple syrup 6 → 10 oz ("1 1/4 cups (10 oz)"), water 22 → 18 oz ("2 1/4 cups (18 oz)"). ABV stays 16.5%, sugar 15.4% → 14.8%, volume 92 oz (checked with `calc()`).
+  - Orange line → "3/4 cup (6 oz) Cointreau or another triple sec, 80-proof" (if a cheaper 60-proof triple sec is used, ABV drops a little). Don't write the banned brand names into the recipe: the checker scans `i`, `d`, `no` and `de` for "cognac", "brandy" and "Grand Marnier", so even a warning would fail the test.
+  - Pour: `s` → "About 23 servings (4 oz)" (1.10 std), the step to "about 4 oz each", `nu` to 1 of 23.
+
+### ALC-15 Espresso Martini Slush: **fix**
+- **Bal 4:** 16.1% sugar against coffee bitterness; the pinch of salt is smart.
+- **Clar 5:** Espresso martini, minus the foam (unavoidable in a slush).
+- **Tex 4:** Fine for Spiked Slush Max.
+- **Acc 4:** Per 2 oz vodka: about 1.1 oz Kahlúa, 1.6 oz espresso, 1.2 oz syrup. Sweeter and more coffee than the bar spec (2 : 0.5 : 1 : 0.25), which suits frozen.
+- **Prac 3:** 24 oz of espresso is about 24 double shots. Most families will use cold-brew concentrate, so lead with that.
+- **Caffeine:** `no` says only "has caffeine". 24 oz of espresso is roughly 1,500 mg, about **80 mg per 5 oz glass, like a cup of coffee**, which matters for an after-dinner drink. The NA coffee recipes give a number; this one should too.
+- **Fix:**
+  - Ingredient line → "3 cups (24 oz) cold-brew concentrate (such as Starbucks or Stok), or strong espresso, chilled".
+  - `no` → add "About 80 mg caffeine per 4–5 oz glass, about a cup of coffee."
+  - Pour: `s` → "About 23 servings (4 oz)" (1.08 std), the step to "about 4 oz each", `nu` to 1 of 23.
+
+### ALC-16 Frozen Long Island Iced Tea: **fix**
+- **Bal 4:** About 0.85% acid against 15% sugar: matches the classic's sweet-sour.
+- **Clar 4:** It's a Long Island; flat cola gives the color and a hint of cola. The "no tea in it" note is helpful.
+- **Tex 3:** **Carbonation.** "Stir the cola in a pitcher until it stops fizzing" takes a long time with cola; most people will stop too early. Use the standard flattening step from the set-level findings.
+- **Acc 5:** Exactly the IBA proportions scaled (equal spirits, 0.875 lemon and 1.1 syrup per half ounce of each spirit, cola to top).
+- **Prac 3:** Five bottles to buy, plus flattening.
+- **Fix:** flattening step as in the set-level findings. Pour: 5 oz at 17.4% is **1.45 standard drinks**, the strongest pour in the set. Change `s` to "About 23 servings (4 oz)" (1.16 std), the step to "about 4 oz each", `nu` to 1 of 23.
+
+### ALC-17 Limoncello Basil Slush: **fix** (pour)
+- **Bal 4:** About 0.8% acid against 14.1% sugar.
+- **Clar 5:** Lemon and basil, clean and herbal.
+- **Tex 5:** Clear.
+- **Acc 4:** Amounts add up. Limoncello strength varies (Pallini 26%, Villa Massa 30%); the "different proof changes it" line covers that.
+- **Prac 4:** Fine.
+- **Near-duplicate:** close to ALC-11 Lemon Drop (both vodka and lemon). The basil and limoncello keep it distinct enough; see set-level.
+- **Fix (pour):** 5 oz at 15.3% is 1.28 standard drinks. Change `s` to "About 23 servings (4 oz)" (1.02 std), the step to "about 4 oz each", `nu` to 1 of 23.
+
+### ALC-18 Smoky Pineapple Mezcal Slush: keep
+- **Bal 4:** About 1% acid against 14.4% sugar; pineapple's sweetness carries the smoke.
+- **Clar 5:** Smoky, tropical, bright.
+- **Tex 5:** Clear.
+- **Acc 4:** No fixed spec; amounts add up.
+- **Prac 4:** 20 oz mezcal is most of a bottle and the priciest base here.
+- **Optional:** for families new to mezcal, add "or half mezcal, half blanco tequila for a gentler smoke".
+
+### ALC-19 Blood Orange Reposado Slush: keep
+- **Bal 4:** About 1% acid against 13.8% sugar; on the tart side but still a margarita.
+- **Clar 5:** Blood orange margarita.
+- **Tex 5:** Clear.
+- **Acc 4:** No fixed spec; amounts add up.
+- **Prac 3:** 16 blood oranges, and 100% bottled blood orange juice is hard to find in the US. The season note and regular-OJ fallback help.
+
+### ALC-20 Horchata Reposado Slush: keep
+- **Bal 4:** 17.2% sugar for a creamy dessert drink.
+- **Clar 4:** Cinnamon-vanilla-milk reads as horchata; the rice character comes only from RumChata.
+- **Tex 4:** Dairy at 10.2% ABV; no acid, so no curdling.
+- **Acc 4:** No fixed spec; amounts add up.
+- **Prac 4:** Fine.
+- **Rule check:** RumChata is rum-based (allowed); reposado is aged tequila (allowed).
