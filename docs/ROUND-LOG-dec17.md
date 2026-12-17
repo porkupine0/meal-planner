@@ -26,3 +26,4 @@ All four Opus chats stopped at 11:10 on the account's 5-hour usage limit (it res
 - 13:12: the Fable **Reviewer** failed at once ("Fable 5.2 requires usage credits"); archived it. Restarted the Reviewer on Opus high (session_01PZsg8qJWHfM7k5AzwKGqc9), same brief, pushing every 10 recipes. The Code reviewer will also run on Opus high.
 - 13:14: **Grocery edit** reported done (claude/grocery-qty, a40a185). Coordinator check: grocery-qty-smoke all passed, flex-smoke ok, grocery.js shows 32 changed lines and every one is a garlic-clove line; buy is synced key by key like checked.
 - 13:15: started **Code reviewer** on Opus high (session_01PZsg8oo6wRuisFTH172A6Y), diffing both branches against 8271b69 plus a trial merge of the two.
+- 13:19 check-in: Reviewer and Code reviewer both running, usage allowed. Neither branch pushed yet; nudged the Reviewer (20 recipes done) to push now. Next check-in 13:42 (trig_018NjPznBL1aHsnJgJHaJ79i).
