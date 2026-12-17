@@ -1,6 +1,6 @@
 # Slushies numbers audit (Dec 17, 2026)
 
-**Status: 15 of 60 recipes audited so far.** Independent check of every number a family relies on, on `claude/slushies-int` at `c00d3e4`. No recipe or code file was edited; this document is the only output.
+**Status: 30 of 60 recipes audited so far.** Independent check of every number a family relies on, on `claude/slushies-int` at `c00d3e4`. No recipe or code file was edited; this document is the only output.
 
 ## What was checked and how
 
@@ -31,9 +31,33 @@
 | NA-13 | Orange Creamsicle Milkshake | 92 / 92 | none | 14.4 / 14.36 | 11×8 oz / 11.50, want 8 | 260 vs 257 (+1%); 40 g vs 35 g (+13%) | Milkshake | pass |
 | NA-14 | Concord Grape Slush | 92 / 92 | none | 13.9 / 13.93 | 11×8 oz / 11.50, want 8 | 150 vs 154 (-3%); 38 g vs 36 g (+4%) | Frozen Juice | **flag**: line 0 wording |
 | NA-15 | Root Beer Float Milkshake | 92 / 92 | none | 13.3 / 13.26 | 11×8 oz / 11.50, want 8 | 230 vs 245 (-6%); 34 g vs 32 g (+7%) | Milkshake | pass |
+| NA-16 | Frozen Hot Chocolate | 92 / 92 | none | 17.2 / 17.18 | 11×8 oz / 11.50, want 8 | 335 vs 320 (+5%); 53 g vs 47 g (+12%) | Frappé | note: cocoa not in `mix` |
+| NA-17 | Banana Pudding Milkshake | 92 / 92 | none | 14 / 14.01 | 11×8 oz / 11.50, want 8 | 280 vs 282 (-1%); 42 g vs 36 g (+16%) | Milkshake | pass |
+| NA-18 | Mocha Frappé | 92 / 92 | none | 16.8 / 16.84 | 11×8 oz / 11.50, want 8 | 250 vs 223 (+12%); 51 g vs 45 g (+12%) | Frappé | pass |
+| NA-19 | Vietnamese Coffee Frappé | 92 / 92 | none | 16.3 / 16.30 | 11×8 oz / 11.50, want 8 | 280 vs 265 (+6%); 43 g vs 43 g (-1%) | Frappé | pass |
+| NA-20 | Vanilla Chai Frappé | 92 / 92 | none | 14.8 / 14.77 | 11×8 oz / 11.50, want 8 | 195 vs 204 (-4%); 39 g vs 39 g (+1%) | Frappé | note: vanilla not in `mix` |
+| NA-21 | Cranberry Orange Slush | 92 / 92 | none | 14.6 / 14.61 | 11×8 oz / 11.50, want 8 | 170 vs 160 (+6%); 42 g vs 38 g (+9%) | Slush | pass |
+| NA-22 | Peach Melba Slush | 92 / 92 | none | 15 / 15.01 | 11×8 oz / 11.50, want 8 | 175 vs 184 (-5%); 45 g vs 45 g (+1%) | Slush | pass |
+| NA-23 | Tropical Punch Slush | 92 / 92 | none | 14.1 / 14.06 | 11×8 oz / 11.50, want 8 | 165 vs 156 (+6%); 42 g vs 37 g (+13%) | Slush | pass |
+| NA-24 | Cucumber Melon Slush | 92 / 92 | none | 15.7 / 15.72 | 11×8 oz / 11.50, want 8 | 175 vs 185 (-6%); 45 g vs 45 g (+0%) | Slush | pass |
+| NA-25 | Kiwi Apple Slush | 92 / 92 | none | 15.5 / 15.46 | 11×8 oz / 11.50, want 8 | 190 vs 180 (+6%); 48 g vs 43 g (+11%) | Slush | pass |
+| NA-26 | Blueberry Pomegranate Slush | 92 / 92 | none | 14.9 / 14.91 | 11×8 oz / 11.50, want 8 | 175 vs 170 (+3%); 44 g vs 41 g (+7%) | Slush | pass |
+| NA-27 | Maple Cinnamon Cider Slush | 92 / 92 | none | 14.9 / 14.93 | 11×8 oz / 11.50, want 8 | 175 vs 166 (+6%); 43 g vs 39 g (+9%) | Slush | pass |
+| NA-28 | Ruby Grapefruit Honey Slush | 92 / 92 | none | 15.1 / 15.11 | 11×8 oz / 11.50, want 8 | 175 vs 165 (+6%); 44 g vs 40 g (+11%) | Slush | pass |
+| NA-29 | Hibiscus Raspberry Slush | 92 / 92 | none | 15.5 / 15.48 | 11×8 oz / 11.50, want 8 | 180 vs 177 (+2%); 46 g vs 44 g (+5%) | Slush | pass |
+| NA-30 | Ginger Pear Slush | 92 / 92 | none | 14.9 / 14.89 | 11×8 oz / 11.50, want 8 | 175 vs 164 (+7%); 44 g vs 39 g (+12%) | Slush | note: syrup yield |
 
 ## Flags and notes, with the exact correction
 
 ### NA-14 Concord Grape Slush: flag
 Line `[0]` reads "178 tbsp (89 oz) 100% Concord grape juice … (one 64-oz bottle plus about 3 cups)". 178 tbsp is arithmetically 89 oz but nobody measures grape juice in tablespoons, and "64 oz plus about 3 cups" is 88 oz, not 89. Replace with **"11 1/8 cups (89 oz) 100% Concord grape juice, such as Welch's, chilled (one 64-oz bottle plus 3 1/8 cups)"** and the lemon line with **"3/8 cup (3 oz) fresh lemon juice (about 2 lemons)"**. Totals stay 89 + 3 = 92 oz; `mix` unchanged.
+
+### NA-16 Frozen Hot Chocolate: note
+`i[0]` "1/3 cup unsweetened cocoa powder" and `i[5]` vanilla/salt are in `i` but not in `mix`. They are dry and dissolve into the milk (about 1 oz of volume, under 1 g of sugar), so the 92 oz and 17.2% are unaffected. No change needed. `nu` carbs are +12% over my estimate (cocoa fiber is not counted as sugar); inside the 25% limit.
+
+### NA-20 Vanilla Chai Frappé: note
+`i[3]` "1 tbsp vanilla extract" is 0.5 oz and is not in `mix` or the 92 oz total (batch would be 92.5 oz; sugar unchanged). Harmless; if exactness matters, either drop 1/2 oz of milk or leave as is.
+
+### NA-30 Ginger Pear Slush: note
+`i[1]` "1 1/2 cups (12 oz) ginger syrup (1 cup each of sugar and water, simmered with the ginger…)". 1 cup sugar + 1 cup water makes about 12 oz, but a 10-minute simmer plus the ginger soaking up liquid leaves nearer 10–11 oz. Add to step 1: **"Top up with water to 1 1/2 cups (12 oz) after straining."** (Same wording point applies to ALC-20 cinnamon syrup and ALC-29 ginger syrup.)
 
