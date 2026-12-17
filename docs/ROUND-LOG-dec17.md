@@ -4,11 +4,12 @@
 |---|---|---|---|---|
 | Machine facts | session_01PZsg8nor3ey4a6nzJaHmfc | claude/slushies-facts | 11:04 | done 11:06 (4bcae4e): limits unchanged; all facts from search summaries (official hosts blocked); no hot ingredients; US preset names unconfirmed (ask the user). Sent the hot-ingredient note to both writers. |
 | UI + drink slot | session_01PZsg8mPDSbeyEgCnAvJGYt | claude/slushies-ui | 11:04 | done ae1c296, verified |
-| Grocery edit + garlic | session_01PZsg8qSHqqYm8L5pbqvNj6 | claude/grocery-qty | 11:04 | running |
+| Grocery edit + garlic | session_01PZsg8qSHqqYm8L5pbqvNj6 | claude/grocery-qty | 11:04 | done a40a185, verified (smoke all pass; golden: only the 32 garlic lines) |
 | Writer ALC | session_01PZsg8q8judgXS5myRpv7At | claude/slushies-alc | 11:04 | done 13:02 (f36e204): 30 recipes, 0 errors (coordinator re-ran; hand-checked Frozen Margarita: 960/94 = 10.2%). ABV: 12 under 10%, 13 at 10–15%, 5 Max. Source is alc-recipes.js plus build-alc.js. |
 | Writer NA | session_01PZsg8oiHTgaHzgGECXEqZ4 | claude/slushies-na | 11:04 | done 12:58 (5e0c1bd): 30 recipes, 0 errors (coordinator re-ran the checker; spot-checked Cherry Limeade). Added 5 sugar keys. Waiting for the reviewer. |
 
 | Reviewer (Opus) | session_01PZsg8qJWHfM7k5AzwKGqc9 | claude/slushies-review | 13:12 | running (the Fable try, session_01PZsg8mneM69cdE7DHeNcPH, failed on credits and is archived) |
+| Code reviewer (Opus) | session_01PZsg8oo6wRuisFTH172A6Y | claude/round-code-review | 13:15 | running |
 Base tools commit: 8271b69 (tools/slushies.js, tests/slushies.js, tests/fixtures/alc-example.json).
 Next: Reviewer after both writers report; Code reviewer after UI and Grocery edit report (see the Order in SLUSHIES-PLAN.md).
 
@@ -23,3 +24,5 @@ All four Opus chats stopped at 11:10 on the account's 5-hour usage limit (it res
 - 13:03: started **Reviewer** (session_01PZsg8mneM69cdE7DHeNcPH, Fable 5.2 high, from claude/slushies-int → claude/slushies-review). Resumed **Grocery edit**.
 - 13:10: **UI** reported done (claude/slushies-ui, ae1c296). Coordinator check: drinks-smoke 56 ok / all passed, flex-smoke pass, grocery.js 4467 lines match the golden file, diff read. Waiting for code review.
 - 13:12: the Fable **Reviewer** failed at once ("Fable 5.2 requires usage credits"); archived it. Restarted the Reviewer on Opus high (session_01PZsg8qJWHfM7k5AzwKGqc9), same brief, pushing every 10 recipes. The Code reviewer will also run on Opus high.
+- 13:14: **Grocery edit** reported done (claude/grocery-qty, a40a185). Coordinator check: grocery-qty-smoke all passed, flex-smoke ok, grocery.js shows 32 changed lines and every one is a garlic-clove line; buy is synced key by key like checked.
+- 13:15: started **Code reviewer** on Opus high (session_01PZsg8oo6wRuisFTH172A6Y), diffing both branches against 8271b69 plus a trial merge of the two.
