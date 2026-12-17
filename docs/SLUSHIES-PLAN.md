@@ -99,6 +99,23 @@ Each recipe is an app recipe object, the same format as `recipes.json`:
 | Writer ALC | 30 alcoholic slushies | Opus 5.5, high | `claude/slushies-alc` |
 | Reviewer | Independent chef and mixologist review of both drafts against the rubric, written to `docs/slushies-review.md` | Fable 5.2, high | `claude/slushies-review` |
 | Fix pass | Each writer fixes the reviewer's findings in its own file | same writer chats | same branches |
+| Machine facts | Runs first. Verify the Ninja SLUSHi Max facts above (max and min fill, sugar floor, ABV limits per preset, presets, rules on dairy, pulp, carbonation and caffeine) from SharkNinja pages and manual copies. Write `docs/slushie-machine.md`, saying for each fact whether it came from an opened page or a search summary. If anything differs from this plan, the coordinator updates `tools/slushies.js` limits before the writers start. | Sonnet 5.5, medium | `claude/slushies-facts` |
+| Code reviewer | Independent correctness review of the UI and Grocery edit branches once they're done: sync safety, the cart and Buy counts agreeing, drinks-only nights, alcoholic drinks kept out of other pickers, regressions. Findings go to `docs/code-review-dec17.md`; the coordinator sends them back to the owning chats for fixes. It doesn't edit code. | Fable 5.2, high | `claude/round-code-review` |
+| Numbers audit | After the recipe fix pass: recompute ABV and sugar for every recipe by hand from the `i` lines (not from `mix`), check that `mix` matches `i`, check servings and pour sizes, and sanity-check `nu` calories and carbs per serving against the ingredients (`tools/nutrition.js` estimator). Findings go back to the writers. | Sonnet 5.5, high | `claude/slushies-audit` |
+| Grocery and Walmart matching | After the recipe fix pass: run every new ingredient line through the parser and the Walmart matcher (`node tests/grocery.js` prints them). Fix wrong aisles, bad matches (like Oaxaca matching Fiesta blend) and missing products for the non-alcoholic ingredients, by adding parser rules or Walmart defaults in index.html's Walmart sections only. Liquor stays without a Walmart product. | Opus 5.5, medium | `claude/slushies-walmart` |
+| QA | After the coordinator merges everything: use the merged app like the family would, on an emulated iPhone (Playwright device), with the date pinned. Cover planning a week, the Recipe box chips, opening slushies, adding drinks to nights, editing grocery amounts, the Walmart cart link, Change days, dark mode and a reload. Report bugs with steps and screenshots in `docs/qa-dec17.md`; fixes go to the owning chat. | Opus 5.5, medium | `claude/round-qa` |
+
+### Order
+1. **Start:** the coordinator builds `tools/slushies.js` and `tests/slushies.js`. **Machine facts**, **UI** and **Grocery edit** start right away.
+2. **When Machine facts reports:** fix any limits, then start **Writer NA** and **Writer ALC**.
+3. **Reviews:** when both writers are done, start the **Reviewer** (recipes). When UI and Grocery edit are done, start the **Code reviewer**. Send findings back for fix passes.
+4. **After the recipe fixes:** start the **Numbers audit** and **Grocery and Walmart matching**. A second short fix pass if needed.
+5. **Integrate:** the coordinator merges all branches, then runs the merge script, the golden update and every test.
+6. **QA** on the merged branch, then fixes.
+7. Advisor sign-off, archive every finished child chat, and report to the user.
+
+A chat that finishes early stays open for fix passes and is archived only after its work is merged and signed off.
+
 
 ## Recipe spread (writers aim for this; the reviewer checks it)
 - **Alcoholic (30):**
