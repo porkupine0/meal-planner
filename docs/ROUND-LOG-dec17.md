@@ -3,11 +3,12 @@
 | Chat | Session | Branch | Started (UTC) | Status |
 |---|---|---|---|---|
 | Machine facts | session_01PZsg8nor3ey4a6nzJaHmfc | claude/slushies-facts | 11:04 | done 11:06 (4bcae4e): limits unchanged; all facts from search summaries (official hosts blocked); no hot ingredients; US preset names unconfirmed (ask the user). Sent the hot-ingredient note to both writers. |
-| UI + drink slot | session_01PZsg8mPDSbeyEgCnAvJGYt | claude/slushies-ui | 11:04 | running |
+| UI + drink slot | session_01PZsg8mPDSbeyEgCnAvJGYt | claude/slushies-ui | 11:04 | done ae1c296, verified |
 | Grocery edit + garlic | session_01PZsg8qSHqqYm8L5pbqvNj6 | claude/grocery-qty | 11:04 | running |
 | Writer ALC | session_01PZsg8q8judgXS5myRpv7At | claude/slushies-alc | 11:04 | done 13:02 (f36e204): 30 recipes, 0 errors (coordinator re-ran; hand-checked Frozen Margarita: 960/94 = 10.2%). ABV: 12 under 10%, 13 at 10–15%, 5 Max. Source is alc-recipes.js plus build-alc.js. |
 | Writer NA | session_01PZsg8oiHTgaHzgGECXEqZ4 | claude/slushies-na | 11:04 | done 12:58 (5e0c1bd): 30 recipes, 0 errors (coordinator re-ran the checker; spot-checked Cherry Limeade). Added 5 sugar keys. Waiting for the reviewer. |
 
+| Reviewer (Opus) | session_01PZsg8qJWHfM7k5AzwKGqc9 | claude/slushies-review | 13:12 | running (the Fable try, session_01PZsg8mneM69cdE7DHeNcPH, failed on credits and is archived) |
 Base tools commit: 8271b69 (tools/slushies.js, tests/slushies.js, tests/fixtures/alc-example.json).
 Next: Reviewer after both writers report; Code reviewer after UI and Grocery edit report (see the Order in SLUSHIES-PLAN.md).
 
