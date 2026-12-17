@@ -3454,7 +3454,7 @@ document.addEventListener('click', async e => {
     case 'replan': { if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = 'Tap again to clear this week'; return; } snapshot('Week cleared'); const id = iso(curStart()); const old = S.weeks[id]; delete S.weeks[id]; removeDoc('weeks/' + id); S.drafts[id] = buildDraft(curStart()); if (old) for (const [k,d] of Object.entries(old.days||{})) if (S.drafts[id].days[k]) { S.drafts[id].days[k].cat = d.cat; S.drafts[id].days[k].busy = !!d.busy; } render(); toast('Week cleared', true); return; }
     case 'fill': editWeek(w => { const today = iso(new Date()); for (const k of Object.keys(w.days).sort()) { const d = w.days[k]; if (k >= today && d.cat && !d.rid && !NOCOOK.some(n=>n[0]===d.cat)) d.rid = pick(d.cat, w, k); } }); toast('Open days filled'); return;
     case 'rerollall': { let res; snapshot('Rerolled'); editWeek(w => { res = generateWeek(w, {unlockedOnly: true, keepToday: true}); }); const locked = Object.values(getWeek(curStart()).days).filter(d => d.locked).length; if ((S.fridge.items||[]).length) useUpToast(res, true); else toast(locked ? `Rerolled. ${locked} locked night${locked>1?'s':''} kept.` : 'Rerolled the nights from tomorrow on', true); return; }
-    case 'savepattern': { snapshot('Usual week saved', true); const w = getWeek(curStart()); const p = {}, b = {}; for (const [k,d] of Object.entries(w.days)) { p[parseISO(k).getDay()] = d.cat || ''; if (d.busy) b[parseISO(k).getDay()] = true; } S.settings.pattern = p; S.settings.busy = b; saveSettings(); toast('Saved as your usual week, with busy nights', true); return; }
+    case 'savepattern': { snapshot('Usual week saved', true); const w = getWeek(curStart()); const p = {...(S.settings.pattern || {})}, b = {...(S.settings.busy || {})}; for (const [k,d] of Object.entries(w.days)) { const dw = parseISO(k).getDay(); p[dw] = d.cat || ''; if (d.busy) b[dw] = true; else delete b[dw]; } /* a week with changed days keeps the usual nights it doesn't cover */ S.settings.pattern = p; S.settings.busy = b; saveSettings(); toast('Saved as your usual week, with busy nights', true); return; }
     case 'reroll': { snapshot('Rerolled'); let ok = false; editWeek(w => { const d = w.days[day]; const n = pick(d.cat, w, day, Math.random, d.rid); if (n) { d.rid = n; d.locked = false; delete d.white; ok = true; } }); toast(ok ? `New dinner for ${DOWL[parseISO(day).getDay()]}` : 'No other recipes in this category', ok); return; }
     case 'lock': editWeek(w => { w.days[day].locked = !w.days[day].locked; }); return;
     case 'clear': snapshot('Night cleared'); editWeek(w => { dropLeftoverLink(w, day); const keep = {}; for (const [k] of MEALS) if (w.days[day]?.[k]) keep[k] = w.days[day][k]; if (w.days[day]?.note) keep.note = w.days[day].note; w.days[day] = {cat:'', rid:null, locked:false, side:null, busy: !!w.days[day]?.busy, ...keep}; }); toast('Night cleared', true); return;
@@ -3685,7 +3685,7 @@ if (/[?&]debug\b/.test(location.search)) window.__T = {weekDates, flexOf, flexBo
 boot();
 // ---------- updates (GitHub Pages) ----------
 // Home-screen apps keep running an old copy, so check for a newer version when the app is opened or brought back.
-const APP_VERSION = '2026-12-17.2';
+const APP_VERSION = '2026-12-17.3';
 let updateShown = false;
 let lastCheck = 0;
 async function checkForUpdate(){

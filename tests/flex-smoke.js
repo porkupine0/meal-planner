@@ -33,7 +33,13 @@ let failed = 0; const ok = (c, m) => { if (!c) { failed++; console.log('FAIL', m
   const u = await info();
   ok(u.nights.length === 7 && !u.flex && u.days[last] && u.days[last].rid === lastRid, 'Undo puts the night and its dinner back');
   ok(!u.nextSaved || !u.nextDays[last], 'Undo takes it out of next week');
-  // the holiday case: drop Wed and Thu (the last two nights)
+  // the holiday case: drop Wed and Thu (the last two nights); next week's grocery list must gain them
+  const nextTotal = () => p.evaluate(() => { __T.S.weekOffset++; const t = __T.groceryModel().total; __T.S.weekOffset--; return t; });
+  await p.click('[data-act="wk"][data-n="1"]'); await p.waitForTimeout(200);
+  if (await p.$('[data-act="generate"]')) { await p.click('[data-act="generate"]'); await p.waitForTimeout(300); }
+  await p.click('[data-act="wk"][data-n="-1"]'); await p.waitForTimeout(200);
+  if (!(await p.$('.flex-panel'))) { await p.click('[data-act="flexopen"]'); await p.waitForTimeout(200); }
+  const nt0 = await nextTotal();
   await p.click(`[data-act="flex"][data-b="${a.N}"][data-d="-1"]`); await p.waitForTimeout(250);
   await p.click(`[data-act="flex"][data-b="${a.N}"][data-d="-1"]`); await p.waitForTimeout(250);
   const c2 = await info();
@@ -41,6 +47,12 @@ let failed = 0; const ok = (c, m) => { if (!c) { failed++; console.log('FAIL', m
   const wed = a.nights[5], wedRid = a.days[wed].rid;
   ok(!!wedRid && c2.nextSaved && c2.nextDays[wed] && c2.nextDays[wed].rid === wedRid, 'a planned dinner moves with its night');
   ok(c2.total < a.total, 'this week\'s grocery list got smaller');
+  ok(await nextTotal() > nt0, 'next week\'s grocery list gained the moved dinner');
+  // "Save as my usual week" on a 5-night week keeps Wed and Thu in the usual week
+  const pat0 = await p.evaluate(() => JSON.stringify(__T.S.settings.pattern));
+  await p.evaluate(() => document.querySelector('[data-act="savepattern"]').click()); await p.waitForTimeout(200);
+  const pat1 = await p.evaluate(() => __T.S.settings.pattern);
+  ok(pat1[3] === JSON.parse(pat0)[3] && pat1[4] === JSON.parse(pat0)[4] && Object.keys(pat1).length === 7, 'Save as usual week keeps the nights this week doesn\'t cover');
   // on next week, "Drop" the first night gives it back
   await p.click('[data-act="wk"][data-n="1"]'); await p.waitForTimeout(300);
   const n1 = await info();
