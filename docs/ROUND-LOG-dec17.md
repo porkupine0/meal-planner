@@ -2,7 +2,7 @@
 
 | Chat | Session | Branch | Started (UTC) | Status |
 |---|---|---|---|---|
-| Machine facts | session_01PZsg8nor3ey4a6nzJaHmfc | claude/slushies-facts | 11:04 | running |
+| Machine facts | session_01PZsg8nor3ey4a6nzJaHmfc | claude/slushies-facts | 11:04 | done 11:06 (4bcae4e): limits unchanged; all facts from search summaries (official hosts blocked); no hot ingredients; US preset names unconfirmed (ask the user). Sent the hot-ingredient note to both writers. |
 | UI + drink slot | session_01PZsg8mPDSbeyEgCnAvJGYt | claude/slushies-ui | 11:04 | running |
 | Grocery edit + garlic | session_01PZsg8qSHqqYm8L5pbqvNj6 | claude/grocery-qty | 11:04 | running |
 | Writer ALC | session_01PZsg8q8judgXS5myRpv7At | claude/slushies-alc | 11:04 | running |
@@ -10,3 +10,5 @@
 
 Base tools commit: 8271b69 (tools/slushies.js, tests/slushies.js, tests/fixtures/alc-example.json).
 Next: Reviewer after both writers report; Code reviewer after UI and Grocery edit report (see the Order in SLUSHIES-PLAN.md).
+
+Note: the child chats have no send_message tool, so they can't report back. The send_later check-ins (get_session) drive the run.
