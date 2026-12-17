@@ -7,11 +7,13 @@ Not fixed yet, from the bug sweep:
 - Tests: `tests/meals-smoke.js` fails on the last night of a week (the app opens next week, then the week-start step sends it back to this week, so the night it planned isn't on screen). `tests/sync/h.js` defaults to `fbmock2.js`, which isn't in the repo; run the sync tests with `MOCKFILE=fbmock2f.js`. The `meal-vs-reroll` sync scenario crashes on start (seen Dec 17).
 - Change days: there's no one-tap "back to the usual week"; undo it with the opposite Add / Drop. Changing the week start day clears all changed days.
 
+Garlic: "1 garlic bulb" (or "garlic bulbs") is still its own "Garlic bulb" line that skips the garlic pantry setting; only "N garlic cloves" was fixed (Dec 17). Garlic in cloves never adds bulbs: any number of cloves is 1 bulb in the cart (change it with − / + if you need more).
+
 Walmart: about 130 names have no default on purpose (alcohol, fish, starters, non-product names) or have no confirmed product (hummus, French onion dip, ground veal, protein powder).
 
 From the four-week test (not fixed yet):
 - "Use up first" items now stop steering the plan after a week (and say so), but never leave the list until you remove them.
-- Milk and sandwich bread are doubled in the Walmart cart for 5 or more eaters, but the grocery list and Sam's list still show one; other staples don't scale.
+- Milk and sandwich bread are doubled for 5 or more eaters (the list shows Buy 2, and the cart, Send list and Sam's list agree), but not when a recipe that week also needs milk or bread: the staple joins that line and follows the recipe amount. Other staples don't scale.
 - With the white-sauce swap on, cook mode's steps still say "spread the pizza sauce" while the banner says making it white.
 - Lettuce lines don't always merge (iceberg and romaine).
 
