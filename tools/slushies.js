@@ -62,7 +62,7 @@ const SUGAR = {
   'coconut water': [1.0, 1.02], 'watermelon juice': [1.9, 1.02],
   'apple cider': [3.3, 1.05],            // fresh unfiltered cider; typical labels 26–28 g sugar per 8 fl oz
   // fruit blended into a purée (unsweetened)
-  'strawberry puree': [2.2, 1.03], 'raspberry puree': [1.4, 1.04], 'blueberry puree': [3.0, 1.05],
+  'strawberry puree': [1.5, 1.03], 'raspberry puree': [1.4, 1.04], 'blueberry puree': [3.0, 1.05],
   'blackberry puree': [1.5, 1.04], 'mango puree': [4.3, 1.05], 'peach puree': [2.6, 1.04],
   'pineapple puree': [3.1, 1.04], 'banana puree': [3.7, 1.05], 'cherry puree': [3.9, 1.05],
   'watermelon puree': [1.9, 1.02], 'kiwi puree': [2.7, 1.04], 'cantaloupe puree': [2.4, 1.03],
@@ -76,7 +76,7 @@ const SUGAR = {
   'hibiscus infusion': [0, 1.0],         // dried hibiscus (flor de jamaica) steeped in water, unsweetened; no sugar
   'chai concentrate': [3.5, 1.04],       // Tazo Classic label: 8 fl oz = 25 g sugar (3.1 g/oz); Oregon Chai runs ~4.5 g/oz; middle value
   'whole milk': [1.5, 1.03], '2% milk': [1.5, 1.03], 'half and half': [1.2, 1.02], 'heavy cream': [0.4, 1.00],
-  'coconut milk': [0.4, 1.00], 'oat milk': [0.9, 1.03], 'almond milk': [0.9, 1.01], 'vanilla ice cream': [6.5, 0.85],
+  'coconut milk': [0.4, 1.00], 'oat milk': [0.9, 1.03], 'almond milk': [0.9, 1.01], 'vanilla ice cream': [5.3, 0.85],
   'chocolate milk': [3.0, 1.05], 'plain yogurt': [1.7, 1.05], 'vanilla yogurt': [3.6, 1.05],
   // spirits, wines and beers (sugar only; ABV comes from the mix item)
   'vodka': [0, 0.95], 'gin': [0, 0.95], 'tequila': [0, 0.95], 'mezcal': [0, 0.95],
@@ -100,7 +100,7 @@ const SUGAR = {
 
 // No brown liquor except rum (user, Dec 16). Allowed: rum of any kind, aged tequila, mezcal, wine, beer,
 // coffee and nut liqueurs. Not allowed: whiskey family, brandy family, and liqueurs built on them.
-const BANNED = /\b(whiske?y|bourbon|rye whiske?y|scotch|brandy|cognac|armagnac|calvados|applejack|pisco|baileys|irish cream|grand marnier|fireball|southern comfort|drambuie|b&b|benedictine and brandy|frangelico cream|kahlua and cream liqueur)\b/i;
+const BANNED = /\b(whiske?y|bourbon|rye whiske?y|scotch|brandy|cognac|armagnac|calvados|applejack|pisco|baileys|irish cream|grand marnier|fireball|southern comfort|drambuie|chambord|tuaca|mandarine napol[eé]on|pierre ferrand|b&b|benedictine and brandy|frangelico cream|kahlua and cream liqueur)\b/i;
 const CAFFEINE = /\b(coffee|espresso|cold brew|black tea|green tea|matcha|chai|earl grey|sweet tea|iced tea|tea bags?)\b/i;
 
 const r1 = x => Math.round(x * 10) / 10;
