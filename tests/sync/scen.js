@@ -177,4 +177,28 @@ SC['flex-both'] = async ({ A, B, R }) => {
   for (const P of [A, B]) { const g = await P.ev(() => __T.S.settings.weekFlex || {}); if (g['2026-11-20'] !== -1 || g['2026-11-27'] !== -1) lost.push(P.name + ' sees ' + JSON.stringify(g)); }
   return { lost };
 };
+// Specialty drinks: A adds drink 1 and B adds drink 2 to the same night at the same moment. dr1 and dr2 are separate fields, so both survive.
+// (B's picker is opened for dr2 directly: on screen, "Add another drink" shows once B's phone has seen a first drink.)
+const drinkSetup = async (A, B, R) => {
+  await go(A, 'settings'); await click(A, '[data-meal-slot="d"]'); await H.quiesce(R, 600); await go(A, 'plan'); await go(B, 'plan');
+  const w0 = clone(week(R)); return { w0, d: shuffle(Object.keys(w0.days).filter(d => w0.days[d].rid && !w0.days[d].locked && d > '2026-11-13'))[0] };
+};
+const addDrink = (P, d, slot, text) => async () => {
+  await P.ev(([d, slot]) => { const e = document.querySelector(`[data-act="meal"][data-day="${d}"]`); if (!e) throw new Error('no drink button'); e.dataset.slot = slot; e.click(); }, [d, slot]);
+  await P.ev(t => { document.querySelector('#meal-text').value = t; document.querySelector('[data-act="mealtext"]:not([data-text])').click(); }, text);
+};
+SC['drink-both'] = async ({ A, B, R }) => {
+  const { d } = await drinkSetup(A, B, R); if (!d) return { lost: [], skip: 'no future night' };
+  await par(addDrink(A, d, 'dr1', 'Lemonade'), addDrink(B, d, 'dr2', 'Iced tea'), 300); await H.quiesce(R);
+  const day = week(R).days[d], lost = []; if (day.dr1?.t !== 'Lemonade') lost.push('dr1 ' + d); if (day.dr2?.t !== 'Iced tea') lost.push('dr2 ' + d);
+  if (R.store['app/settings'].mealD !== true) lost.push('mealD');
+  for (const P of [A, B]) if (await P.ev(d => document.querySelectorAll(`[data-act="unmeal"][data-day="${d}"]`).length, d) !== 2) lost.push(P.name + ' does not show both drinks');
+  return { lost };
+};
+// A adds a drink while B rerolls that night's dinner: the drink and the new dinner both stay.
+SC['drink-vs-reroll'] = async ({ A, B, R }) => {
+  const { w0, d } = await drinkSetup(A, B, R); if (!d) return { lost: [], skip: 'no future night' };
+  await par(addDrink(A, d, 'dr1', 'Lemonade'), () => click(B, `[data-act="reroll"][data-day="${d}"]`), 300); await H.quiesce(R);
+  const day = week(R).days[d], lost = []; if (day.dr1?.t !== 'Lemonade') lost.push('drink ' + d); if (day.rid === w0.days[d].rid) lost.push('reroll ' + d); return { lost };
+};
 module.exports = { SC, PROFILES, WID };
