@@ -66,11 +66,35 @@ Each recipe is an app recipe object, the same format as `recipes.json`:
 - Add the new fields to the data-shape notes in the README.
 - Check at 390 px. Bump `APP_VERSION`. Run all tests.
 
+## Specialty drink slot (UI chat; the user asked on Dec 16)
+**User's answer: an optional switch; when it's on, each night's card can hold a specialty drink, plus one more ("+ Add another drink"), so up to two drinks per night.** Build it on the breakfast/lunch slot pattern (`MEALS`, `mealOn`, `daySlots`, `mealLines`, `case 'meal'`).
+- **Data:**
+  - `day.dr1` and `day.dr2`, each `{t, r, s}` like `b` and `l`. Use two fields, not an array: `writeWeek` sends each changed field of a night separately, so two phones adding drinks to the same night both keep theirs.
+  - Add `mealD: false` to `DEFAULT_SETTINGS`, with a Settings switch next to the breakfast and lunch switches.
+  - Show "+ Add another drink" only after drink 1 is filled. Cap it at two.
+- **Traps:**
+  - **`mealOn`** is `k === 'b' ? 'mealB' : 'mealL'`, so a new key would follow the lunch switch. Change it to an explicit key-to-setting map.
+  - **Hard-coded `d.b || d.l` checks** would lose a night that has only drinks. Write one helper, `hasPlan(d)`, from the slot keys and use it in `migrateWeekStart` (a drinks-only week must survive a week-start change) and in `has()` inside `flexBoundary` (Change days must carry a drinks-only night). Grep for any other `.b ||` or `d.l` checks.
+  - **Picker:** for a drink slot, show only `k === 'drink'` recipes, slushies included. **Alcoholic slushies are allowed here and nowhere else** (not in the side, breakfast or lunch pickers). The slot line shows the ABV chip. A drink can also be typed as free text, like other slots.
+  - **Keep drinks when the dinner changes:** Clear night, Reroll, Fill and Start this week over keep drinks the same way they keep `b` and `l`.
+  - **Groceries:** `famScale` returns 1 for non-mains, so a slushie counts as one machine batch, and the batch selector works like the other slots. Check that `slotMeals`, the grocery heading and the shared menu (Send this week's menu) read sensibly with drinks.
+  - **Fuel Log:** check what the `fuel` handler does with a drink slot key. If it doesn't work cleanly, hide the button for drinks.
+- **Tests:**
+  - `tests/drinks-smoke.js` at 390 px, with the date pinned by `page.clock.setFixedTime` (the run lands on the last night of a week, which breaks unpinned tests). Check that:
+    - the switch is off by default
+    - two drinks can be added and a third can't
+    - the drink's ingredients appear on the list
+    - Clear and Reroll keep the drinks
+    - Change days moves a drinks-only night
+    - a reload keeps everything
+  - Sync scenario `drink-both`: two phones add `dr1` and `dr2` on the same night at the same moment, and both drinks survive.
+- **README:** the switch and the slot. **Report note:** liquor shows on the grocery list but has no default Walmart product (on purpose), so it's bought separately.
+
 ## Chats (models and effort chosen for quality first)
 | Chat | Task | Model / effort | Branch |
 |---|---|---|---|
 | Coordinator (this session) | Build `tools/slushies.js` and `tests/slushies.js` first, push, spawn the chats, verify, merge the drafts, run the final checks | Opus 5.5 | `claude/eloquent-hypatia-efg8oz` |
-| UI | App changes above | Opus 5.5, medium | `claude/slushies-ui` |
+| UI | App changes above **and the specialty drink slot below** | Opus 5.5, high | `claude/slushies-ui` |
 | Writer NA | 30 non-alcoholic slushies, including ≥ 6 kid twins of alcoholic recipes (coordinate names through the plan list below) | Opus 5.5, high | `claude/slushies-na` |
 | Writer ALC | 30 alcoholic slushies | Opus 5.5, high | `claude/slushies-alc` |
 | Reviewer | Independent chef and mixologist review of both drafts against the rubric, written to `docs/slushies-review.md` | Fable 5.2, high | `claude/slushies-review` |
