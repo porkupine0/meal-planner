@@ -41,7 +41,7 @@
   "cream of mushroom soup | 1 can | Pantry & Canned | Great Value Cream of Mushroom Soup, 10.5 oz"
  ],
  "1 (12 ounce) bottle miller beer": [
-  "miller beer | 1 bottle | Pantry & Canned | "
+  "miller beer | 1 bottle | Beer, Wine & Spirits | "
  ],
  "1 (12 ounce) package whole-wheat English muffins, split and cut into 1-inch pieces": [
   "whole-wheat english muffins | 1 package | Bakery | Great Value English Muffins, 6 ct"
@@ -217,6 +217,67 @@
  "1 1/2 cup chopped romaine": [
   "romaine | 1.5 cup | Produce | Fresh Romaine Hearts, 3 ct"
  ],
+ "1 1/2 cups (12 oz) agave syrup (1 cup agave nectar stirred with 1/2 cup warm water)": [
+  "agave nectar | 1 cup | Sauces & Condiments | "
+ ],
+ "1 1/2 cups (12 oz) agave syrup (1 cup agave nectar whisked with half as much warm water, cooled)": [
+  "agave nectar | 1 cup | Sauces & Condiments | "
+ ],
+ "1 1/2 cups (12 oz) canned full-fat coconut milk, shaken well": [
+  "canned full-fat coconut milk | 1.5 cup | Dairy & Refrigerated | Great Value Coconut Milk, 13.5 fl oz"
+ ],
+ "1 1/2 cups (12 oz) cherry syrup, such as Torani": [
+  "cherry syrup | 1.5 cup | Sauces & Condiments | "
+ ],
+ "1 1/2 cups (12 oz) cinnamon syrup (1 cup sugar dissolved in 1 cup hot water with 3 cinnamon sticks, simmered 5 minutes, strained and cooled)": [
+  "sugar | 1 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb",
+  "cinnamon sticks | 3 | Spices & Baking | "
+ ],
+ "1 1/2 cups (12 oz) coffee liqueur, such as Kahlúa, 40-proof": [
+  "coffee liqueur | 1.5 cup | Beer, Wine & Spirits | "
+ ],
+ "1 1/2 cups (12 oz) cold water": [
+  "water | 1.5 cup | Pantry & Canned | "
+ ],
+ "1 1/2 cups (12 oz) cream of coconut, such as Coco López (stir the can well before measuring)": [
+  "cream of coconut | 1.5 cup | Pantry & Canned | "
+ ],
+ "1 1/2 cups (12 oz) cucumber juice (about 1 1/2 English cucumbers, blended and strained)": [
+  "english cucumbers | 1.5 | Produce | Fresh Long English Cucumber, each"
+ ],
+ "1 1/2 cups (12 oz) fresh lemon juice (about 8 lemons)": [
+  "lemon | 8 | Produce | Fresh Lemon, each"
+ ],
+ "1 1/2 cups (12 oz) fresh lime juice (about 12 limes)": [
+  "lime | 12 | Produce | Fresh Lime, each"
+ ],
+ "1 1/2 cups (12 oz) ginger syrup (1 cup each of sugar and water, simmered with the ginger, strained and cooled)": [
+  "sugar | 1 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "1 1/2 cups (12 oz) half and half": [
+  "half and half | 1.5 cup | Dairy & Refrigerated | Great Value Half & Half, 32 oz"
+ ],
+ "1 1/2 cups (12 oz) orange juice, chilled": [
+  "orange juice | 1.5 cup | Pantry & Canned | Great Value 100% Orange Juice, No Pulp, 52 fl oz"
+ ],
+ "1 1/2 cups (12 oz) passion fruit nectar, such as Goya maracuyá (or more guava nectar)": [
+  "passion fruit nectar | 1.5 cup | Pantry & Canned | "
+ ],
+ "1 1/2 cups (12 oz) raspberry purée (about 1 lb fresh or thawed frozen raspberries, blended and strained of seeds)": [
+  "raspberries | 1 lb | Produce | "
+ ],
+ "1 1/2 cups (12 oz) simple syrup (1 cup sugar dissolved in the same amount of hot water, cooled)": [
+  "sugar | 1 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "1 1/2 cups (12 oz) simple syrup (about 1 cup each of sugar and water, dissolved and cooled)": [
+  "sugar | 1 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "1 1/2 cups (12 oz) vodka, 80-proof": [
+  "vodka | 1.5 cup | Beer, Wine & Spirits | "
+ ],
+ "1 1/2 cups (12 oz) whole milk, very cold": [
+  "milk | 1.5 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
+ ],
  "1 1/2 cups / 150g shredded cheese of choice (melting kind)": [
   "cheese of choice | 1.5 cup | Dairy & Refrigerated | Great Value Finely Shredded Sharp Cheddar, 8 oz"
  ],
@@ -312,6 +373,9 @@
  ],
  "1 1/2 cups plain Greek yogurt": [
   "plain greek yogurt | 1.5 cup | Dairy & Refrigerated | Great Value Plain Nonfat Greek Yogurt, 32 oz"
+ ],
+ "1 1/2 cups plus 2 tbsp (13 oz) fresh orange juice (about 5 oranges), strained": [
+  "orange | 5 | Produce | Fresh Navel Orange, each"
  ],
  "1 1/2 cups powdered sugar": [
   "powdered sugar | 1.5 cup | Spices & Baking | Great Value Powdered Sugar, 2 lb"
@@ -506,13 +570,16 @@
   "tater tots | 1.5 lb | Frozen | Great Value Seasoned Shredded Potatoes (Taters), 32 oz"
  ],
  "1 1/2 ounces Nolet’s silver dry gin": [
-  "nolet’s silver dry gin | 1.5 oz | Pantry & Canned | "
+  "nolet’s silver dry gin | 1.5 oz | Beer, Wine & Spirits | "
  ],
  "1 1/2 oz. Parmesan, finely grated (about 3/4 c.), plus more for serving": [
   "parmesan | 1.5 oz | Dairy & Refrigerated | Great Value Grated Parmesan, 8 oz"
  ],
  "1 1/2 oz. Parmesan, finely grated (about 3/4 cup), divided": [
   "parmesan | 1.5 oz | Dairy & Refrigerated | Great Value Grated Parmesan, 8 oz"
+ ],
+ "1 1/2 packed cups fresh mint leaves, divided": [
+  "mint leaves | 1.5 cup | Produce | Fresh Mint, 0.5 oz"
  ],
  "1 1/2 pounds skirt steak": [
   "skirt steak | 1.5 lb | Meat & Deli | Beef Inside Skirt Steak, about 1.5 lb tray"
@@ -583,6 +650,30 @@
  "1 1/4 c. shredded mozzarella, divided": [
   "mozzarella | 1.25 cup | Dairy & Refrigerated | Great Value Shredded Mozzarella, 16 oz"
  ],
+ "1 1/4 cups (10 oz) cold water": [
+  "water | 1.25 cup | Pantry & Canned | "
+ ],
+ "1 1/4 cups (10 oz) dark Jamaican rum, 80-proof": [
+  "dark jamaican rum | 1.25 cup | Beer, Wine & Spirits | "
+ ],
+ "1 1/4 cups (10 oz) dark crème de cacao, 48-proof": [
+  "dark crème de cacao | 1.25 cup | Beer, Wine & Spirits | "
+ ],
+ "1 1/4 cups (10 oz) elderflower liqueur, such as St-Germain, 40-proof": [
+  "elderflower liqueur | 1.25 cup | Beer, Wine & Spirits | "
+ ],
+ "1 1/4 cups (10 oz) fresh lime juice (about 10 limes)": [
+  "lime | 10 | Produce | Fresh Lime, each"
+ ],
+ "1 1/4 cups (10 oz) frozen orange juice concentrate, thawed (not diluted)": [
+  "frozen orange juice concentrate | 1.25 cup | Frozen | "
+ ],
+ "1 1/4 cups (10 oz) orgeat (almond syrup), such as Torani or Monin": [
+  "orgeat | 1.25 cup | Pantry & Canned | "
+ ],
+ "1 1/4 cups (10 oz) simple syrup (1 cup sugar dissolved in 1 cup hot water, cooled; makes about 1 1/2 cups, use 1 1/4 cups and save the rest)": [
+  "sugar | 1 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
  "1 1/4 cups (5 oz.) shredded Parmesan cheese": [
   "parmesan cheese | 1.25 cup | Dairy & Refrigerated | Great Value Grated Parmesan, 8 oz"
  ],
@@ -643,6 +734,37 @@
  ],
  "1 28-ounce can whole peeled San Marzano tomatoes, crushed by hand": [
   "canned whole tomatoes | 1 can | Pantry & Canned | Great Value Petite Diced Tomatoes, 14.5 oz"
+ ],
+ "1 3/4 cups (14 oz) cold water": [
+  "water | 1.75 cup | Pantry & Canned | "
+ ],
+ "1 3/4 cups (14 oz) cream of coconut, such as Coco López (stir the can well before measuring)": [
+  "cream of coconut | 1.75 cup | Pantry & Canned | "
+ ],
+ "1 3/4 cups (14 oz) cream of coconut, such as Coco López, stirred smooth": [
+  "cream of coconut | 1.75 cup | Pantry & Canned | "
+ ],
+ "1 3/4 cups (14 oz) dark rum, 80-proof": [
+  "dark rum | 1.75 cup | Beer, Wine & Spirits | "
+ ],
+ "1 3/4 cups (14 oz) fresh lemon juice (about 9 lemons)": [
+  "lemon | 9 | Produce | Fresh Lemon, each"
+ ],
+ "1 3/4 cups (14 oz) fresh lemon juice (about 9 lemons; zest 2 of them first for the syrup)": [
+  "lemon | 9 | Produce | Fresh Lemon, each"
+ ],
+ "1 3/4 cups (14 oz) fresh lime juice (about 14 limes)": [
+  "lime | 14 | Produce | Fresh Lime, each"
+ ],
+ "1 3/4 cups (14 oz) ginger syrup (1 1/4 cups sugar dissolved in 1 1/4 cups hot water, simmered 10 minutes with a 3-inch piece of sliced fresh ginger, strained and cooled; measure 1 3/4 cups)": [
+  "sugar | 1.25 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb",
+  "ginger | 1 | Produce | Fresh Ginger Root (about ¼ lb)"
+ ],
+ "1 3/4 cups (14 oz) orange juice": [
+  "orange juice | 1.75 cup | Pantry & Canned | Great Value 100% Orange Juice, No Pulp, 52 fl oz"
+ ],
+ "1 3/4 cups (14 oz) simple syrup (about 1 1/4 cups each of sugar and water, dissolved and cooled)": [
+  "sugar | 1.25 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
  ],
  "1 3/4 cups (250 grams) Unbleached Bread Flour": [
   "unbleached bread flour | 1.75 cup | Bakery | Great Value Unbleached Bread Flour, 5 lb"
@@ -735,7 +857,7 @@
   "black vinegar | 1 tbsp | Sauces & Condiments | "
  ],
  "1 Tablespoon Lime Juice": [
-  "lime juice | 1 tbsp | Pantry & Canned | Fresh Lime, each"
+  "lime | 1 | Produce | Fresh Lime, each"
  ],
  "1 Tablespoon Low Sodium Soy Sauce**": [],
  "1 Tablespoon Olive Oil": [
@@ -1084,7 +1206,7 @@
   "frozen peas | 1 cup | Frozen | Great Value Frozen Sweet Peas, 12 oz"
  ],
  "1 c. half-and-half, divided": [
-  "half-and-half | 1 cup | Pantry & Canned | Great Value Half & Half, 32 oz"
+  "half-and-half | 1 cup | Dairy & Refrigerated | Great Value Half & Half, 32 oz"
  ],
  "1 c. heavy cream": [
   "heavy cream | 1 cup | Dairy & Refrigerated | Great Value Heavy Whipping Cream, 16 oz"
@@ -1294,6 +1416,42 @@
  "1 cup (185 g) uncooked white jasmine rice": [
   "white jasmine rice | 1 cup | Pasta, Rice & Grains | Great Value Jasmine Rice, 2 lb"
  ],
+ "1 cup (8 oz) Cointreau (orange liqueur), 80-proof": [
+  "cointreau | 1 cup | Beer, Wine & Spirits | "
+ ],
+ "1 cup (8 oz) blanco tequila, 80-proof": [
+  "blanco tequila | 1 cup | Beer, Wine & Spirits | "
+ ],
+ "1 cup (8 oz) cold water": [
+  "water | 1 cup | Pantry & Canned | "
+ ],
+ "1 cup (8 oz) fresh lemon juice (about 5 lemons)": [
+  "lemon | 5 | Produce | Fresh Lemon, each"
+ ],
+ "1 cup (8 oz) fresh lime juice (about 8 limes)": [
+  "lime | 8 | Produce | Fresh Lime, each"
+ ],
+ "1 cup (8 oz) frozen limeade concentrate, thawed (not diluted)": [
+  "frozen limeade concentrate | 1 cup | Frozen | "
+ ],
+ "1 cup (8 oz) gin, 80-proof": [
+  "gin | 1 cup | Beer, Wine & Spirits | "
+ ],
+ "1 cup (8 oz) orange juice": [
+  "orange juice | 1 cup | Pantry & Canned | Great Value 100% Orange Juice, No Pulp, 52 fl oz"
+ ],
+ "1 cup (8 oz) simple syrup (2/3 cup sugar dissolved in 2/3 cup hot water, cooled)": [
+  "sugar | 0.667 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "1 cup (8 oz) simple syrup (about 3/4 cup each of sugar and water, dissolved and cooled)": [
+  "sugar | 0.75 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "1 cup (8 oz) vodka, 80-proof": [
+  "vodka | 1 cup | Beer, Wine & Spirits | "
+ ],
+ "1 cup (8 oz) white rum, 80-proof": [
+  "white rum | 1 cup | Beer, Wine & Spirits | "
+ ],
  "1 cup / 250 ml beef stock": [
   "beef stock | 1 cup | Pantry & Canned | Great Value Beef Broth, 32 oz"
  ],
@@ -1343,7 +1501,7 @@
   "black olives | 1 cup | Pantry & Canned | Great Value Sliced Black Olives, 2.25 oz"
  ],
  "1 cup blueberries": [
-  "blueberries | 1 cup | Pantry & Canned | Fresh Blueberries, 1 pint"
+  "blueberries | 1 cup | Produce | Fresh Blueberries, 1 pint"
  ],
  "1 cup broccoli florets": [
   "broccoli florets | 1 cup | Produce | Fresh Broccoli Crowns, each"
@@ -1490,7 +1648,7 @@
   "dry ditalini pasta | 1 cup | Pasta, Rice & Grains | Great Value Elbow Macaroni, 16 oz"
  ],
  "1 cup dry white wine": [
-  "dry white wine | 1 cup | Pantry & Canned | "
+  "dry white wine | 1 cup | Beer, Wine & Spirits | "
  ],
  "1 cup feta cheese, crumbled": [
   "feta cheese | 1 cup | Dairy & Refrigerated | President Crumbled Feta, 6 oz"
@@ -1589,7 +1747,7 @@
   "half and half | 1 cup | Dairy & Refrigerated | Great Value Half & Half, 32 oz"
  ],
  "1 cup half-and-half": [
-  "half-and-half | 1 cup | Pantry & Canned | Great Value Half & Half, 32 oz"
+  "half-and-half | 1 cup | Dairy & Refrigerated | Great Value Half & Half, 32 oz"
  ],
  "1 cup halved cherry tomatoes": [
   "cherry tomatoes | 1 cup | Produce | Fresh Grape Tomatoes, 10 oz"
@@ -1698,6 +1856,10 @@
  ],
  "1 cup plain breadcrumbs": [
   "plain breadcrumbs | 1 cup | Spices & Baking | Great Value Plain Panko Bread Crumbs, 8 oz"
+ ],
+ "1 cup plus 2 tbsp (9 oz) basil syrup (3/4 cup sugar dissolved in 3/4 cup hot water, steeped with 1 packed cup basil leaves, strained and cooled)": [
+  "sugar | 0.75 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb",
+  "basil leaves | 1 cup | Produce | Fresh Basil, 0.5 oz clamshell"
  ],
  "1 cup pomegranate seeds": [
   "pomegranate seeds | 1 cup | Pantry & Canned | POM Wonderful Pomegranate Arils, 8 oz"
@@ -1859,10 +2021,10 @@
   "red salsa | 1 cup | Sauces & Condiments | Great Value Thick & Chunky Salsa, Medium, 16 oz"
  ],
  "1 cup strawberries, diced": [
-  "strawberries | 1 cup | Pantry & Canned | Fresh Strawberries, 1 lb"
+  "strawberries | 1 cup | Produce | Fresh Strawberries, 1 lb"
  ],
  "1 cup strawberries, sliced": [
-  "strawberries | 1 cup | Pantry & Canned | Fresh Strawberries, 1 lb"
+  "strawberries | 1 cup | Produce | Fresh Strawberries, 1 lb"
  ],
  "1 cup sugar": [
   "sugar | 1 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
@@ -1895,7 +2057,7 @@
   "water | 1 cup | Pantry & Canned | "
  ],
  "1 cup white wine —optional (or ¼ cup rice wine vinegar, ¾ cup water)": [
-  "white wine — | 1 cup | Pantry & Canned | "
+  "white wine — | 1 cup | Beer, Wine & Spirits | "
  ],
  "1 cup whole milk": [
   "milk | 1 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
@@ -1931,22 +2093,22 @@
   "garlic bulb | 1 | Produce | Fresh Garlic Bulb, each"
  ],
  "1 garlic clove finely minced or grated": [
-  "garlic clove | 1 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 1 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "1 garlic clove, finely chopped": [
-  "garlic clove | 1 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 1 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "1 garlic clove, finely grated": [
-  "garlic clove | 1 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 1 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "1 garlic clove, grated": [
-  "garlic clove | 1 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 1 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "1 garlic clove, grated or smashed to a paste": [
-  "garlic clove | 1 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 1 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "1 garlic clove, minced": [
-  "garlic clove | 1 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 1 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "1 green bell pepper, chopped": [
   "green bell pepper | 1 | Produce | Fresh Green Bell Pepper, each"
@@ -2300,7 +2462,7 @@
   "ravioli | 1 lb | Dairy & Refrigerated | Great Value Cheese Ravioli, 25 oz (frozen)"
  ],
  "1 lb strawberries, diced": [
-  "strawberries | 1 lb | Pantry & Canned | Fresh Strawberries, 1 lb"
+  "strawberries | 1 lb | Produce | Fresh Strawberries, 1 lb"
  ],
  "1 lb sweet ground Italian sausage": [
   "italian sausage | 1 lb | Meat & Deli | Marketside Mild Ground Italian Sausage, 1 lb"
@@ -2342,7 +2504,7 @@
   "ham | 1 lb | Meat & Deli | Great Value Thin Sliced Honey Ham, 16 oz"
  ],
  "1 lb. fresh blueberries (about 3 c.), divided": [
-  "blueberries | 1 lb | Pantry & Canned | Fresh Blueberries, 1 pint"
+  "blueberries | 1 lb | Produce | Fresh Blueberries, 1 pint"
  ],
  "1 lb. frozen mini dumplings": [
   "frozen mini dumplings | 1 lb | Frozen | Bibigo Pork & Vegetable Dumplings, 6.59 oz (frozen)"
@@ -2747,7 +2909,7 @@
   "chicken stock | 1 quart | Pantry & Canned | Great Value Chicken Broth, 32 oz"
  ],
  "1 quart half-and-half": [
-  "half-and-half | 1 quart | Pantry & Canned | Great Value Half & Half, 32 oz"
+  "half-and-half | 1 quart | Dairy & Refrigerated | Great Value Half & Half, 32 oz"
  ],
  "1 quart high quality heavy cream I used Kalona Organic": [
   "heavy cream | 1 quart | Dairy & Refrigerated | Great Value Heavy Whipping Cream, 16 oz"
@@ -2891,16 +3053,16 @@
   "greek yogurt | 1 | Dairy & Refrigerated | Great Value Plain Nonfat Greek Yogurt, 32 oz"
  ],
  "1 small garlic clove": [
-  "garlic clove | 1 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 1 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "1 small garlic clove, finely chopped": [
-  "garlic clove | 1 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 1 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "1 small garlic clove, finely grated or minced": [
-  "garlic clove | 1 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 1 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "1 small garlic clove, microplaned": [
-  "garlic clove | 1 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 1 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "1 small handful Fresh Dill, minced": [
   "dill | 1 | Produce | Fresh Dill, 0.5 oz clamshell"
@@ -3098,10 +3260,10 @@
   "kosher salt | 1 tbsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "1 tablespoon lemon juice": [
-  "lemon juice | 1 tbsp | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "1 tablespoon lime juice": [
-  "lime juice | 1 tbsp | Pantry & Canned | Fresh Lime, each"
+  "lime | 1 | Produce | Fresh Lime, each"
  ],
  "1 tablespoon minced fresh garlic": [
   "garlic | 1 tbsp | Produce | Fresh Garlic Bulb, each"
@@ -3164,7 +3326,7 @@
   "thyme | 1 tbsp | Produce | Fresh Thyme, 0.5 oz clamshell"
  ],
  "1 tbsp (15 g) lemon juice": [
-  "lemon juice | 1 tbsp | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "1 tbsp (15 g) minced garlic": [
   "garlic | 1 tbsp | Produce | Fresh Garlic Bulb, each"
@@ -3296,16 +3458,16 @@
   "kosher salt | 1 tbsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "1 tbsp lemon juice": [
-  "lemon juice | 1 tbsp | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "1 tbsp lemon juice or white balsamic vinegar": [
   "lemon juice vinegar | 1 tbsp | Sauces & Condiments | "
  ],
  "1 tbsp lime juice": [
-  "lime juice | 1 tbsp | Pantry & Canned | Fresh Lime, each"
+  "lime | 1 | Produce | Fresh Lime, each"
  ],
  "1 tbsp lime juice (~1 small lime)": [
-  "lime juice | 1 tbsp | Pantry & Canned | Fresh Lime, each"
+  "lime | 1 | Produce | Fresh Lime, each"
  ],
  "1 tbsp liquid smoke": [
   "liquid smoke | 1 tbsp | Pantry & Canned | Wright's Hickory Liquid Smoke, 3.5 fl oz"
@@ -3393,6 +3555,9 @@
  ],
  "1 tbsp tomato paste": [
   "tomato paste | 1 tbsp | Pantry & Canned | Great Value Tomato Paste, 6 oz"
+ ],
+ "1 tbsp vanilla extract": [
+  "vanilla extract | 1 tbsp | Spices & Baking | Great Value Pure Vanilla Extract, 2 fl oz"
  ],
  "1 tbsp vegetable oil": [
   "vegetable oil | 1 tbsp | Sauces & Condiments | Great Value Vegetable Oil, 48 fl oz"
@@ -3710,13 +3875,13 @@
   "kosher salt | 1 tsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "1 tsp lemon juice": [
-  "lemon juice | 1 tsp | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "1 tsp lemon zest": [
   "lemon | 1 tsp | Produce | Fresh Lemon, each"
  ],
  "1 tsp lime juice": [
-  "lime juice | 1 tsp | Pantry & Canned | Fresh Lime, each"
+  "lime | 1 | Produce | Fresh Lime, each"
  ],
  "1 tsp mexican oregano": [
   "mexican oregano | 1 tsp | Spices & Baking | Dried Mexican Oregano Whole Leaves, 8 oz"
@@ -3773,6 +3938,9 @@
   "taco seasoning | 1 tsp | Spices & Baking | Great Value Original Taco Seasoning, 1 oz"
  ],
  "1 tsp vanilla extract": [
+  "vanilla extract | 1 tsp | Spices & Baking | Great Value Pure Vanilla Extract, 2 fl oz"
+ ],
+ "1 tsp vanilla extract and a pinch of salt": [
   "vanilla extract | 1 tsp | Spices & Baking | Great Value Pure Vanilla Extract, 2 fl oz"
  ],
  "1 tsp vegetable oil": [
@@ -4028,7 +4196,7 @@
   "flank steak | 1.25 lb | Meat & Deli | Choice Angus Flank Steak, about 1.5 lb tray"
  ],
  "1.5 cups half-and-half": [
-  "half-and-half | 1.5 cup | Pantry & Canned | Great Value Half & Half, 32 oz"
+  "half-and-half | 1.5 cup | Dairy & Refrigerated | Great Value Half & Half, 32 oz"
  ],
  "1.5 cups shredded pepper jack cheese": [
   "pepper jack cheese | 1.5 cup | Dairy & Refrigerated | Great Value Shredded Monterey Jack, 8 oz"
@@ -4061,7 +4229,7 @@
   "kosher salt | 1.5 tbsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "1.5 tbsp lemon juice": [
-  "lemon juice | 1.5 tbsp | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "1.5 tbsp vinegar, mixed with 1/3 cup of water": [
   "vinegar | 1.5 tbsp | Sauces & Condiments | "
@@ -4097,7 +4265,7 @@
   "canola oil | 0.5 cup | Sauces & Condiments | Great Value Canola Oil, 48 fl oz"
  ],
  "1/2 c. dry white wine": [
-  "dry white wine | 0.5 cup | Pantry & Canned | "
+  "dry white wine | 0.5 cup | Beer, Wine & Spirits | "
  ],
  "1/2 c. fresh basil leaves, torn": [
   "basil leaves | 0.5 cup | Produce | Fresh Basil, 0.5 oz clamshell"
@@ -4128,6 +4296,24 @@
  ],
  "1/2 cup (136g) Sugar Free Orange Marmalade": [
   "sugar free orange marmalade | 0.5 cup | Produce | Smucker's Sugar Free Orange Marmalade, 12.75 oz"
+ ],
+ "1/2 cup (4 oz) Cointreau (orange liqueur), 80-proof": [
+  "cointreau | 0.5 cup | Beer, Wine & Spirits | "
+ ],
+ "1/2 cup (4 oz) cold water": [
+  "water | 0.5 cup | Pantry & Canned | "
+ ],
+ "1/2 cup (4 oz) fresh lemon juice (about 3 lemons)": [
+  "lemon | 3 | Produce | Fresh Lemon, each"
+ ],
+ "1/2 cup (4 oz) fresh lime juice (about 4 limes)": [
+  "lime | 4 | Produce | Fresh Lime, each"
+ ],
+ "1/2 cup (4 oz) orange juice, chilled": [
+  "orange juice | 0.5 cup | Pantry & Canned | Great Value 100% Orange Juice, No Pulp, 52 fl oz"
+ ],
+ "1/2 cup (4 oz) sweetened condensed milk": [
+  "sweetened condensed milk | 0.5 cup | Dairy & Refrigerated | Great Value Sweetened Condensed Milk, 14 oz"
  ],
  "1/2 cup Alfredo sauce": [
   "alfredo sauce | 0.5 cup | Sauces & Condiments | Great Value Alfredo Pasta Sauce, 16 oz"
@@ -4163,13 +4349,13 @@
   "beef broth | 0.5 cup | Pantry & Canned | Great Value Beef Broth, 32 oz"
  ],
  "1/2 cup beer": [
-  "beer | 0.5 cup | Pantry & Canned | "
+  "beer | 0.5 cup | Beer, Wine & Spirits | "
  ],
  "1/2 cup black beans": [
   "black beans | 0.5 cup | Pantry & Canned | Great Value Black Beans, 15 oz can"
  ],
  "1/2 cup blueberries": [
-  "blueberries | 0.5 cup | Pantry & Canned | Fresh Blueberries, 1 pint"
+  "blueberries | 0.5 cup | Produce | Fresh Blueberries, 1 pint"
  ],
  "1/2 cup brown sugar": [
   "brown sugar | 0.5 cup | Spices & Baking | Great Value Light Brown Sugar, 32 oz"
@@ -4265,10 +4451,10 @@
   "dried cranberries | 0.5 cup | Spices & Baking | Great Value Sweetened Dried Cranberries, 24 oz"
  ],
  "1/2 cup dry red wine": [
-  "dry red wine | 0.5 cup | Pantry & Canned | "
+  "dry red wine | 0.5 cup | Beer, Wine & Spirits | "
  ],
  "1/2 cup dry white wine": [
-  "dry white wine | 0.5 cup | Pantry & Canned | "
+  "dry white wine | 0.5 cup | Beer, Wine & Spirits | "
  ],
  "1/2 cup evaporated milk": [
   "evaporated milk | 0.5 cup | Dairy & Refrigerated | "
@@ -4289,7 +4475,7 @@
   "cilantro leaves | 0.5 cup | Produce | Fresh Cilantro, 1 bunch"
  ],
  "1/2 cup fresh lime juice": [
-  "lime juice | 0.5 cup | Pantry & Canned | Fresh Lime, each"
+  "lime | 4 | Produce | Fresh Lime, each"
  ],
  "1/2 cup fresh orange juice": [
   "orange juice | 0.5 cup | Pantry & Canned | Great Value 100% Orange Juice, No Pulp, 52 fl oz"
@@ -4313,7 +4499,7 @@
   "frozen cut green beans | 0.5 cup | Frozen | Marketside Fresh Green Beans, 12 oz"
  ],
  "1/2 cup full-bodied red wine": [
-  "full-bodied red wine | 0.5 cup | Pantry & Canned | "
+  "full-bodied red wine | 0.5 cup | Beer, Wine & Spirits | "
  ],
  "1/2 cup goat cheese (2 ounces)": [
   "goat cheese | 0.5 cup | Dairy & Refrigerated | Roth Plain Chèvre Goat Cheese Log, 4 oz"
@@ -4343,7 +4529,7 @@
   "half and half | 0.5 cup | Dairy & Refrigerated | Great Value Half & Half, 32 oz"
  ],
  "1/2 cup half-and-half": [
-  "half-and-half | 0.5 cup | Pantry & Canned | Great Value Half & Half, 32 oz"
+  "half-and-half | 0.5 cup | Dairy & Refrigerated | Great Value Half & Half, 32 oz"
  ],
  "1/2 cup heavy cream": [
   "heavy cream | 0.5 cup | Dairy & Refrigerated | Great Value Heavy Whipping Cream, 16 oz"
@@ -4424,7 +4610,7 @@
   "peanut butter | 0.5 cup | Pantry & Canned | Great Value Creamy Peanut Butter (No Stir), 16 oz"
  ],
  "1/2 cup pepper jelly": [
-  "pepper jelly | 0.5 cup | Produce | Braswell's Hot Jalapeno Pepper Jelly, 10.5 oz"
+  "pepper jelly | 0.5 cup | Sauces & Condiments | Braswell's Hot Jalapeno Pepper Jelly, 10.5 oz"
  ],
  "1/2 cup pineapple juice": [
   "pineapple juice | 0.5 cup | Pantry & Canned | Dole 100% Pineapple Juice, 46 fl oz"
@@ -4443,6 +4629,12 @@
  ],
  "1/2 cup plus 2 tablespoons (150 milliliters) extra-virgin olive oil": [
   "extra-virgin olive oil | 0.5 cup | Sauces & Condiments | Great Value Extra Virgin Olive Oil, 17 fl oz"
+ ],
+ "1/2 cup plus 2 tbsp (5 oz) cold water": [
+  "water | 0.5 cup | Pantry & Canned | "
+ ],
+ "1/2 cup plus 2 tbsp (5 oz) fresh lemon juice (about 3 lemons)": [
+  "lemon | 3 | Produce | Fresh Lemon, each"
  ],
  "1/2 cup poppyseed dressing": [
   "poppyseed dressing | 0.5 cup | Sauces & Condiments | Great Value Creamy Poppyseed Dressing, 16 oz"
@@ -4742,7 +4934,7 @@
   "kosher salt | 0.5 tsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "1/2 teaspoon lemon juice": [
-  "lemon juice | 0.5 tsp | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "1/2 teaspoon minced garlic": [
   "garlic | 0.5 tsp | Produce | Fresh Garlic Bulb, each"
@@ -4973,7 +5165,7 @@
   "dried cranberries | 0.333 cup | Spices & Baking | Great Value Sweetened Dried Cranberries, 24 oz"
  ],
  "1/3 cup dry white wine": [
-  "dry white wine | 0.333 cup | Pantry & Canned | "
+  "dry white wine | 0.333 cup | Beer, Wine & Spirits | "
  ],
  "1/3 cup extra-virgin olive oil": [
   "extra-virgin olive oil | 0.333 cup | Sauces & Condiments | Great Value Extra Virgin Olive Oil, 17 fl oz"
@@ -5036,7 +5228,7 @@
   "plain greek yogurt | 0.333 cup | Dairy & Refrigerated | Great Value Plain Nonfat Greek Yogurt, 32 oz"
  ],
  "1/3 cup prosecco (for deglazing- optional)": [
-  "prosecco | 0.333 cup | Pantry & Canned | "
+  "prosecco | 0.333 cup | Beer, Wine & Spirits | "
  ],
  "1/3 cup ranch dressing": [
   "ranch dressing | 0.333 cup | Sauces & Condiments | Great Value Classic Ranch Dressing, 16 oz"
@@ -5093,7 +5285,7 @@
   "parsley | 0.25 cup | Produce | Fresh Curly Parsley, 1 bunch"
  ],
  "1/4 c. dry white wine, low-sodium vegetable broth, or water": [
-  "dry white wine | 0.25 cup | Pantry & Canned | "
+  "dry white wine | 0.25 cup | Beer, Wine & Spirits | "
  ],
  "1/4 c. freshly chopped basil, plus more for garnish": [
   "basil | 0.25 cup | Produce | Fresh Basil, 0.5 oz clamshell"
@@ -5109,6 +5301,12 @@
  ],
  "1/4 c. maple syrup, plus more for drizzling": [
   "maple syrup | 0.25 cup | Sauces & Condiments | Great Value Original Syrup, 24 fl oz"
+ ],
+ "1/4 cup (2 oz) cold water": [
+  "water | 0.25 cup | Pantry & Canned | "
+ ],
+ "1/4 cup (2 oz) fresh lemon juice (about 1 lemon)": [
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "1/4 cup (40 grams) Whole Wheat Flour": [
   "wheat flour | 0.25 cup | Spices & Baking | Great Value Whole Wheat Flour, 5 lb"
@@ -5144,7 +5342,7 @@
   "basil pesto | 0.25 cup | Produce | Great Value Traditional Basil Pesto, 6.7 oz"
  ],
  "1/4 cup bourbon (or apple juice)": [
-  "bourbon | 0.25 cup | Pantry & Canned | "
+  "bourbon | 0.25 cup | Beer, Wine & Spirits | "
  ],
  "1/4 cup breadcrumbs": [
   "breadcrumbs | 0.25 cup | Spices & Baking | Great Value Plain Panko Bread Crumbs, 8 oz"
@@ -5255,7 +5453,7 @@
   "cilantro | 0.25 cup | Produce | Fresh Cilantro, 1 bunch"
  ],
  "1/4 cup fresh lime juice": [
-  "lime juice | 0.25 cup | Pantry & Canned | Fresh Lime, each"
+  "lime | 2 | Produce | Fresh Lime, each"
  ],
  "1/4 cup freshly chopped cilantro, for garnish": [
   "cilantro | 0.25 cup | Produce | Fresh Cilantro, 1 bunch"
@@ -5264,7 +5462,7 @@
   "parmesan | 0.25 cup | Dairy & Refrigerated | Great Value Grated Parmesan, 8 oz"
  ],
  "1/4 cup freshly squeezed lime juice (2 limes)": [
-  "squeezed lime juice | 0.25 cup | Pantry & Canned | Fresh Lime, each"
+  "lime | 2 | Produce | Fresh Lime, each"
  ],
  "1/4 cup good olive oil": [
   "olive oil | 0.25 cup | Sauces & Condiments | Great Value Extra Virgin Olive Oil, 17 fl oz"
@@ -5353,6 +5551,9 @@
  "1/4 cup plus 2 tablespoons good olive oil": [
   "olive oil | 0.25 cup | Sauces & Condiments | Great Value Extra Virgin Olive Oil, 17 fl oz"
  ],
+ "1/4 cup plus 2 tbsp (3 oz) fresh lemon juice (about 2 lemons)": [
+  "lemon | 2 | Produce | Fresh Lemon, each"
+ ],
  "1/4 cup queso": [
   "queso | 0.25 cup | Dairy & Refrigerated | Great Value Queso Blanco Cheese Dip, 15 oz"
  ],
@@ -5363,7 +5564,7 @@
   "red onion | 0.25 cup | Produce | Fresh Whole Red Onion, each"
  ],
  "1/4 cup red wine": [
-  "red wine | 0.25 cup | Pantry & Canned | "
+  "red wine | 0.25 cup | Beer, Wine & Spirits | "
  ],
  "1/4 cup reduced-sodium soy sauce": [
   "reduced-sodium soy sauce | 0.25 cup | Sauces & Condiments | Great Value Less Sodium Soy Sauce, 15 fl oz"
@@ -5515,6 +5716,9 @@
  "1/4 tsp black pepper": [
   "black pepper | 0.25 tsp | Spices & Baking | Great Value Ground Black Pepper, 6 oz"
  ],
+ "1/4 tsp fine salt": [
+  "fine salt | 0.25 tsp | Spices & Baking | "
+ ],
  "1/4 tsp garlic powder": [
   "garlic powder | 0.25 tsp | Spices & Baking | Great Value Garlic Powder, 3.4 oz"
  ],
@@ -5586,6 +5790,9 @@
  ],
  "1/8 tsp salt": [
   "salt | 0.125 tsp | Spices & Baking | Great Value Iodized Salt, 26 oz"
+ ],
+ "10 1/2 cups (84 oz) fresh apple cider, or 100% apple juice when cider isn't in season, mulled and cooled (see step 1; start with about 11 cups)": [
+  "apple cider | 10.5 cup | Produce | Great Value 100% Apple Juice, 64 fl oz"
  ],
  "10 flour tortillas (8-inch)": [
   "flour tortillas | 10 | Bakery | Great Value Medium Flour Tortillas, 16 oz, 10 ct"
@@ -5664,6 +5871,9 @@
  ],
  "10½ ounces goat cheese, at room temperature": [
   "goat cheese | 10.5 oz | Dairy & Refrigerated | Roth Plain Chèvre Goat Cheese Log, 4 oz"
+ ],
+ "11 cups plus 2 tbsp (89 oz) 100% Concord grape juice, such as Welch's, chilled (one 64-oz bottle plus 3 cups and 2 tbsp)": [
+  "concord grape juice | 11 cup | Pantry & Canned | "
  ],
  "11 grams ripe sourdough starter": [
   "ripe sourdough starter | 11 g | Bakery | "
@@ -5771,7 +5981,7 @@
   "mozzarella cheese | 12 oz | Dairy & Refrigerated | Great Value Shredded Mozzarella, 16 oz"
  ],
  "12 ounces gluten-free lager or amber-style beer": [
-  "gluten-free lager | 12 oz | Pantry & Canned | "
+  "gluten-free lager | 12 oz | Beer, Wine & Spirits | "
  ],
  "12 ounces ground sausage": [
   "ground sausage | 12 oz | Meat & Deli | Marketside Mild Ground Italian Sausage, 1 lb"
@@ -5975,7 +6185,7 @@
   "milk | 15 g | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
  ],
  "15 ice cream sandwiches": [
-  "ice cream sandwiches | 15 | Pantry & Canned | Great Value Vanilla Ice Cream Sandwiches, 12 ct"
+  "ice cream sandwiches | 15 | Frozen | Great Value Vanilla Ice Cream Sandwiches, 12 ct"
  ],
  "15 oz can Black Beans, drained and rinsed": [
   "black beans | 15 oz | Pantry & Canned | Great Value Black Beans, 15 oz can"
@@ -6035,7 +6245,7 @@
   "ham | 16 oz | Meat & Deli | Great Value Boneless Smoked Ham Steaks, 2 pk, 14 oz"
  ],
  "16 oz. strawberries, stemmed, halved, sliced, divided": [
-  "strawberries | 16 oz | Pantry & Canned | Fresh Strawberries, 1 lb"
+  "strawberries | 16 oz | Produce | Fresh Strawberries, 1 lb"
  ],
  "16 oz. whole milk ricotta": [
   "ricotta | 16 oz | Dairy & Refrigerated | Great Value Whole Milk Ricotta, 15 oz"
@@ -6137,7 +6347,7 @@
   "parsley | 2 tbsp | Produce | Fresh Curly Parsley, 1 bunch"
  ],
  "1–2 tbsp lime juice (start with 1)": [
-  "lime juice | 2 tbsp | Pantry & Canned | Fresh Lime, each"
+  "lime | 1 | Produce | Fresh Lime, each"
  ],
  "1–2 tsp apple cider vinegar": [
   "apple cider vinegar | 2 tsp | Produce | Great Value Apple Cider Vinegar, 32 fl oz"
@@ -6196,6 +6406,45 @@
  "2 1/2 c. low-sodium chicken broth": [
   "low-sodium chicken broth | 2.5 cup | Pantry & Canned | Great Value Chicken Broth, 32 oz"
  ],
+ "2 1/2 cups (20 oz) London dry gin, 80-proof": [
+  "london dry gin | 2.5 cup | Beer, Wine & Spirits | "
+ ],
+ "2 1/2 cups (20 oz) banana purée (about 5 ripe, spotty medium bananas, blended until completely smooth)": [
+  "bananas | 5 | Produce | Fresh Banana, each (bunch of 6)"
+ ],
+ "2 1/2 cups (20 oz) blanco tequila, 80-proof": [
+  "blanco tequila | 2.5 cup | Beer, Wine & Spirits | "
+ ],
+ "2 1/2 cups (20 oz) cola, flattened first (see the steps)": [
+  "cola | 2.5 cup | Pantry & Canned | "
+ ],
+ "2 1/2 cups (20 oz) cold half-and-half": [
+  "half-and-half | 2.5 cup | Dairy & Refrigerated | Great Value Half & Half, 32 oz"
+ ],
+ "2 1/2 cups (20 oz) cold water": [
+  "water | 2.5 cup | Pantry & Canned | "
+ ],
+ "2 1/2 cups (20 oz) fresh orange juice (about 7 oranges), strained": [
+  "orange | 7 | Produce | Fresh Navel Orange, each"
+ ],
+ "2 1/2 cups (20 oz) ginger beer, flattened first (open two 12-oz cans, flatten, then measure 2 1/2 cups; save the rest)": [
+  "ginger beer | 2.5 cup | Pantry & Canned | "
+ ],
+ "2 1/2 cups (20 oz) mezcal (espadín), 80-proof (or half mezcal, half blanco tequila for a gentler smoke)": [
+  "mezcal | 2.5 cup | Beer, Wine & Spirits | "
+ ],
+ "2 1/2 cups (20 oz) reposado tequila, 80-proof": [
+  "reposado tequila | 2.5 cup | Beer, Wine & Spirits | "
+ ],
+ "2 1/2 cups (20 oz) simple syrup (about 1 3/4 cups each of sugar and water, dissolved and cooled)": [
+  "sugar | 1.75 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "2 1/2 cups (20 oz) spiced rum, such as Captain Morgan, 70-proof": [
+  "spiced rum | 2.5 cup | Beer, Wine & Spirits | "
+ ],
+ "2 1/2 cups (20 oz) sweetened condensed milk (about two 14-oz cans)": [
+  "sweetened condensed milk | 2.5 cup | Dairy & Refrigerated | Great Value Sweetened Condensed Milk, 14 oz"
+ ],
  "2 1/2 cups 2% milk": [
   "milk | 2.5 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
  ],
@@ -6213,6 +6462,14 @@
  ],
  "2 1/2 cups milk": [
   "milk | 2.5 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
+ ],
+ "2 1/2 cups plus 2 tbsp (21 oz) cinnamon-orange syrup (1 3/4 cups sugar dissolved in 1 3/4 cups hot water with 1 cinnamon stick and 2 strips orange peel, strained and cooled)": [
+  "sugar | 1.75 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb",
+  "cinnamon sticks | 1 | Spices & Baking | ",
+  "orange | 1 | Produce | Fresh Navel Orange, each"
+ ],
+ "2 1/2 cups plus 2 tbsp (21 oz) simple syrup (1 3/4 cups sugar dissolved in the same amount of hot water, cooled)": [
+  "sugar | 1.75 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
  ],
  "2 1/2 cups shredded Monterey Jack cheese": [
   "monterey jack cheese | 2.5 cup | Dairy & Refrigerated | Great Value Shredded Monterey Jack, 8 oz"
@@ -6250,6 +6507,51 @@
  "2 1/2 tsp. kosher salt, divided, plus more": [
   "kosher salt | 2.5 tsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
+ "2 1/4 cups (18 oz) agave syrup (1 1/2 cups agave nectar whisked with half as much warm water, cooled)": [
+  "agave nectar | 1.5 cup | Sauces & Condiments | "
+ ],
+ "2 1/4 cups (18 oz) blanco tequila, 80-proof": [
+  "blanco tequila | 2.25 cup | Beer, Wine & Spirits | "
+ ],
+ "2 1/4 cups (18 oz) cold water": [
+  "water | 2.25 cup | Pantry & Canned | "
+ ],
+ "2 1/4 cups (18 oz) cream of coconut, such as Coco López (stir the can well before measuring)": [
+  "cream of coconut | 2.25 cup | Pantry & Canned | "
+ ],
+ "2 1/4 cups (18 oz) cream of coconut, such as Coco López, stirred smooth": [
+  "cream of coconut | 2.25 cup | Pantry & Canned | "
+ ],
+ "2 1/4 cups (18 oz) dark rum, 80-proof": [
+  "dark rum | 2.25 cup | Beer, Wine & Spirits | "
+ ],
+ "2 1/4 cups (18 oz) honey syrup (1 1/8 cups honey stirred with 1 1/8 cups warm water)": [
+  "honey | 1.125 cup | Sauces & Condiments | Great Value Clover Honey, 12 oz"
+ ],
+ "2 1/4 cups (18 oz) light (white) rum, 80-proof": [
+  "light rum | 2.25 cup | Beer, Wine & Spirits | "
+ ],
+ "2 1/4 cups (18 oz) navy-style dark rum, such as Pusser's, 84-proof (or any dark or gold rum; an 80-proof one lowers the ABV a little)": [
+  "navy-style dark rum | 2.25 cup | Beer, Wine & Spirits | "
+ ],
+ "2 1/4 cups (18 oz) reposado tequila, 80-proof": [
+  "reposado tequila | 2.25 cup | Beer, Wine & Spirits | "
+ ],
+ "2 1/4 cups (18 oz) simple syrup (1 1/2 cups sugar dissolved in the same amount of hot water, cooled)": [
+  "sugar | 1.5 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "2 1/4 cups (18 oz) simple syrup (about 1 1/2 cups each of sugar and water, dissolved and cooled)": [
+  "sugar | 1.5 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "2 1/4 cups (18 oz) strawberry purée (about 1 lb fresh or thawed frozen strawberries, hulled, blended and strained)": [
+  "strawberries | 1 lb | Produce | Fresh Strawberries, 1 lb"
+ ],
+ "2 1/4 cups (18 oz) white rum, 80-proof": [
+  "white rum | 2.25 cup | Beer, Wine & Spirits | "
+ ],
+ "2 1/4 cups (18 oz) whole milk, very cold": [
+  "milk | 2.25 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
+ ],
  "2 1/4 cups all-purpose flour": [
   "all-purpose flour | 2.25 cup | Spices & Baking | Great Value All-Purpose Flour, 5 lb"
  ],
@@ -6261,6 +6563,15 @@
  ],
  "2 14.5 oz cans low-sodium chicken broth": [
   "low-sodium chicken broth | 2 can | Pantry & Canned | Great Value Chicken Broth, 32 oz"
+ ],
+ "2 3/4 cups (22 oz) London dry gin, 80-proof": [
+  "london dry gin | 2.75 cup | Beer, Wine & Spirits | "
+ ],
+ "2 3/4 cups (22 oz) aged gold rum, such as Appleton Signature, 80-proof": [
+  "aged gold rum | 2.75 cup | Beer, Wine & Spirits | "
+ ],
+ "2 3/4 cups (22 oz) simple syrup (about 1 3/4 cups each of sugar and water, dissolved and cooled)": [
+  "sugar | 1.75 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
  ],
  "2 3/4 cups all-purpose flour": [
   "all-purpose flour | 2.75 cup | Spices & Baking | Great Value All-Purpose Flour, 5 lb"
@@ -6323,7 +6634,7 @@
   "chili garlic sauce | 2 tbsp | Sauces & Condiments | Huy Fong Chili Garlic Sauce, 8 oz"
  ],
  "2 Tablespoons (30g) Lemon Juice": [
-  "lemon juice | 2 tbsp | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "2 Tablespoons Avocado Oil, divided": [
   "avocado oil | 2 tbsp | Produce | Great Value Refined Avocado Oil, 25.5 fl oz"
@@ -6593,7 +6904,7 @@
   "chicken cutlets | 2 | Meat & Deli | Freshness Guaranteed Thin-Sliced Chicken Breasts"
  ],
  "2 chopped garlic cloves": [
-  "garlic cloves | 2 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 2 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "2 cloves garlic": [
   "garlic | 2 clove | Produce | Fresh Garlic Bulb, each"
@@ -6639,6 +6950,72 @@
  ],
  "2 cup heavy cream": [
   "heavy cream | 2 cup | Dairy & Refrigerated | Great Value Heavy Whipping Cream, 16 oz"
+ ],
+ "2 cups (16 oz) Campari, 48-proof": [
+  "campari | 2 cup | Beer, Wine & Spirits | "
+ ],
+ "2 cups (16 oz) London dry gin, 80-proof": [
+  "london dry gin | 2 cup | Beer, Wine & Spirits | "
+ ],
+ "2 cups (16 oz) RumChata (cinnamon cream liqueur), 27.5-proof": [
+  "rumchata | 2 cup | Beer, Wine & Spirits | "
+ ],
+ "2 cups (16 oz) amaretto, 56-proof": [
+  "amaretto | 2 cup | Beer, Wine & Spirits | "
+ ],
+ "2 cups (16 oz) blanco tequila, 80-proof": [
+  "blanco tequila | 2 cup | Beer, Wine & Spirits | "
+ ],
+ "2 cups (16 oz) blue raspberry syrup, such as Torani": [
+  "blue raspberry syrup | 2 cup | Sauces & Condiments | "
+ ],
+ "2 cups (16 oz) cherry purée (about 1 1/4 lb frozen dark sweet cherries, thawed, blended and strained)": [
+  "frozen cherries | 1.25 lb | Frozen | "
+ ],
+ "2 cups (16 oz) chocolate syrup, such as Hershey's": [
+  "chocolate syrup | 2 cup | Snacks & Nuts | "
+ ],
+ "2 cups (16 oz) coffee liqueur, such as Kahlúa, 40-proof": [
+  "coffee liqueur | 2 cup | Beer, Wine & Spirits | "
+ ],
+ "2 cups (16 oz) cold half-and-half": [
+  "half-and-half | 2 cup | Dairy & Refrigerated | Great Value Half & Half, 32 oz"
+ ],
+ "2 cups (16 oz) cold water": [
+  "water | 2 cup | Pantry & Canned | "
+ ],
+ "2 cups (16 oz) fresh lime juice (about 16 limes; save a few spent halves for garnish)": [
+  "lime | 16 | Produce | Fresh Lime, each"
+ ],
+ "2 cups (16 oz) green crème de menthe, 48-proof": [
+  "green crème de menthe | 2 cup | Beer, Wine & Spirits | "
+ ],
+ "2 cups (16 oz) guava nectar": [
+  "guava nectar | 2 cup | Pantry & Canned | "
+ ],
+ "2 cups (16 oz) orange juice": [
+  "orange juice | 2 cup | Pantry & Canned | Great Value 100% Orange Juice, No Pulp, 52 fl oz"
+ ],
+ "2 cups (16 oz) peach nectar": [
+  "peach nectar | 2 cup | Pantry & Canned | "
+ ],
+ "2 cups (16 oz) raspberry purée (about 1 1/4 lb fresh or thawed frozen raspberries, blended and strained of seeds)": [
+  "raspberries | 1.25 lb | Produce | "
+ ],
+ "2 cups (16 oz) simple syrup (1 1/3 cups sugar dissolved in 1 1/3 cups hot water, cooled)": [
+  "sugar | 1.333 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "2 cups (16 oz) simple syrup (about 1 1/4 cups each of sugar and water, dissolved and cooled)": [
+  "sugar | 1.25 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "2 cups (16 oz) sweet vermouth, 16% ABV": [
+  "sweet vermouth | 2 cup | Beer, Wine & Spirits | "
+ ],
+ "2 cups (16 oz) white crème de cacao, 48-proof": [
+  "white crème de cacao | 2 cup | Beer, Wine & Spirits | "
+ ],
+ "2 cups (16 oz) white rum, 80-proof": [
+  "white rum | 2 cup | Beer, Wine & Spirits | "
  ],
  "2 cups (280g) Cooked Jasmine Rice": [
   "jasmine rice | 2 cup | Pasta, Rice & Grains | Great Value Jasmine Rice, 2 lb"
@@ -7002,10 +7379,10 @@
   "stock | 2 cup | Pantry & Canned | Great Value Chicken Broth, 32 oz"
  ],
  "2 cups strawberries, quartered": [
-  "strawberries | 2 cup | Pantry & Canned | Fresh Strawberries, 1 lb"
+  "strawberries | 2 cup | Produce | Fresh Strawberries, 1 lb"
  ],
  "2 cups strawberries, sliced": [
-  "strawberries | 2 cup | Pantry & Canned | Fresh Strawberries, 1 lb"
+  "strawberries | 2 cup | Produce | Fresh Strawberries, 1 lb"
  ],
  "2 cups thinly sliced green cabbage": [
   "green cabbage | 2 cup | Produce | Fresh Green Cabbage, each"
@@ -7059,22 +7436,22 @@
   "eggs | 2 | Dairy & Refrigerated | Great Value Large White Eggs, 12 ct"
  ],
  "2 garlic cloves": [
-  "garlic cloves | 2 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 2 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "2 garlic cloves - minced": [
-  "garlic cloves | 2 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 2 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "2 garlic cloves minced": [
-  "garlic cloves | 2 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 2 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "2 garlic cloves, mashed": [
-  "garlic cloves | 2 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 2 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "2 garlic cloves, minced": [
-  "garlic cloves | 2 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 2 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "2 garlic cloves, sliced thin": [
-  "garlic cloves | 2 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 2 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "2 green bell peppers, sliced": [
   "green bell peppers | 2 | Produce | Fresh Green Bell Pepper, each"
@@ -7344,7 +7721,7 @@
   "carrots | 2 | Produce | Fresh Baby Peeled Carrots, 1 lb bag"
  ],
  "2 medium garlic cloves, minced": [
-  "garlic cloves | 2 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 2 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "2 medium green bell peppers, stemmed, seeded and cut into 1/4-inch strips": [
   "green bell peppers | 2 | Produce | Fresh Green Bell Pepper, each"
@@ -7614,22 +7991,22 @@
   "flour | 2 tbsp | Spices & Baking | Great Value All-Purpose Flour, 5 lb"
  ],
  "2 tablespoons fresh lemon juice": [
-  "lemon juice | 2 tbsp | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "2 tablespoons fresh lemon juice (from 1 large lemon)": [
-  "lemon juice | 2 tbsp | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "2 tablespoons fresh lemon juice (from 1 lemon), divided": [
-  "lemon juice | 2 tbsp | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "2 tablespoons fresh lime juice": [
-  "lime juice | 2 tbsp | Pantry & Canned | Fresh Lime, each"
+  "lime | 1 | Produce | Fresh Lime, each"
  ],
  "2 tablespoons fresh mint leaves, minced": [
   "mint leaves | 2 tbsp | Produce | Fresh Mint, 0.5 oz"
  ],
  "2 tablespoons freshly squeezed lime juice": [
-  "squeezed lime juice | 2 tbsp | Pantry & Canned | Fresh Lime, each"
+  "lime | 1 | Produce | Fresh Lime, each"
  ],
  "2 tablespoons granulated sugar": [
   "granulated sugar | 2 tbsp | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
@@ -7821,7 +8198,7 @@
   "cilantro | 2 tbsp | Produce | Fresh Cilantro, 1 bunch"
  ],
  "2 tbsp fresh lime juice (to taste)": [
-  "lime juice | 2 tbsp | Pantry & Canned | Fresh Lime, each"
+  "lime | 1 | Produce | Fresh Lime, each"
  ],
  "2 tbsp garlic powder": [
   "garlic powder | 2 tbsp | Spices & Baking | Great Value Garlic Powder, 3.4 oz"
@@ -7857,7 +8234,7 @@
   "kosher salt | 2 tbsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "2 tbsp lime juice": [
-  "lime juice | 2 tbsp | Pantry & Canned | Fresh Lime, each"
+  "lime | 1 | Produce | Fresh Lime, each"
  ],
  "2 tbsp low-sodium soy sauce": [
   "low-sodium soy sauce | 2 tbsp | Sauces & Condiments | Great Value Less Sodium Soy Sauce, 15 fl oz"
@@ -8097,7 +8474,7 @@
   "kosher salt | 2 tsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "2 tsp lemon juice": [
-  "lemon juice | 2 tsp | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "2 tsp lemon pepper seasoning": [
   "lemon pepper seasoning | 2 tsp | Spices & Baking | Great Value Lemon & Pepper Seasoning, 4.25 oz"
@@ -8211,10 +8588,10 @@
   "hoagie buns | 4 | Bakery | Martin's Hoagie Rolls, 6 ct"
  ],
  "2-4 garlic cloves, minced": [
-  "garlic cloves | 4 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 4 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "2-4 tablespoons fresh lemon juice": [
-  "lemon juice | 4 tbsp | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 2 | Produce | Fresh Lemon, each"
  ],
  "2-6 tbsp buttermilk or milk": [
   "buttermilk | 6 tbsp | Dairy & Refrigerated | Great Value 1% Low Fat Cultured Buttermilk, 32 fl oz"
@@ -8241,7 +8618,7 @@
   "extra-virgin olive oil | 0.667 cup | Sauces & Condiments | Great Value Extra Virgin Olive Oil, 17 fl oz"
  ],
  "2/3 cup half-and-half": [
-  "half-and-half | 0.667 cup | Pantry & Canned | Great Value Half & Half, 32 oz"
+  "half-and-half | 0.667 cup | Dairy & Refrigerated | Great Value Half & Half, 32 oz"
  ],
  "2/3 cup honey BBQ sauce": [
   "honey bbq sauce | 0.667 cup | Sauces & Condiments | Great Value Original BBQ Sauce, 18 oz"
@@ -8354,14 +8731,50 @@
  "3 1/2 c. Cool Whip, divided": [
   "cool whip | 3.5 cup | Pantry & Canned | Great Value Whipped Topping, 8 oz (frozen)"
  ],
+ "3 1/2 cups (28 oz) amaretto, such as Disaronno, 56-proof": [
+  "amaretto | 3.5 cup | Beer, Wine & Spirits | "
+ ],
+ "3 1/2 cups (28 oz) blackberry purée (about 1 3/4 lb fresh or thawed frozen blackberries, blended and strained)": [
+  "blackberries | 1.75 lb | Produce | Fresh Organic Blackberries, 6 oz"
+ ],
+ "3 1/2 cups (28 oz) cranberry juice cocktail, chilled": [
+  "cranberry juice cocktail | 3.5 cup | Pantry & Canned | "
+ ],
+ "3 1/2 cups (28 oz) orange juice": [
+  "orange juice | 3.5 cup | Pantry & Canned | Great Value 100% Orange Juice, No Pulp, 52 fl oz"
+ ],
+ "3 1/2 cups (28 oz) peach purée (about 2 lb ripe or thawed frozen peaches, peeled, blended and strained)": [
+  "peaches | 2 lb | Produce | "
+ ],
+ "3 1/2 cups (28 oz) simple syrup (about 2 1/4 cups each of sugar and water, dissolved and cooled)": [
+  "sugar | 2.25 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "3 1/2 cups (28 oz) vanilla ice cream, softened until stirrable (measure it soft, not hard-scooped)": [
+  "vanilla ice cream | 3.5 cup | Frozen | Great Value Vanilla Ice Cream, 1 gal"
+ ],
  "3 1/2 cups chicken broth": [
   "chicken broth | 3.5 cup | Pantry & Canned | Great Value Chicken Broth, 32 oz"
  ],
  "3 1/2 cups shredded rotisserie chicken": [
   "rotisserie chicken | 3.5 cup | Meat & Deli | Freshness Guaranteed Rotisserie Chicken (chilled)"
  ],
+ "3 1/4 cups (26 oz) cold whole milk": [
+  "milk | 3.25 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
+ ],
+ "3 1/4 cups (26 oz) mint simple syrup (about 2 1/4 cups each of sugar and water, dissolved, steeped with 1 cup of the mint, strained and cooled)": [
+  "sugar | 2.25 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "3 1/4 cups (26 oz) simple syrup (about 2 1/4 cups each of sugar and water, dissolved and cooled)": [
+  "sugar | 2.25 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "3 1/4 cups plus 2 tbsp (27 oz) basil water (cold water blended with 1/2 packed cup basil leaves, then strained)": [
+  "basil leaves | 0.5 cup | Produce | Fresh Basil, 0.5 oz clamshell"
+ ],
  "3 15-ounce cans white hominy, rinsed": [
   "white hominy | 3 can | Pantry & Canned | Great Value White Hominy, 15.5 oz"
+ ],
+ "3 3/4 cups (30 oz) vodka, 80-proof": [
+  "vodka | 3.75 cup | Beer, Wine & Spirits | "
  ],
  "3 C (410g) Bread Flour": [
   "bread flour | 3 cup | Bakery | Great Value Unbleached Bread Flour, 5 lb"
@@ -8456,6 +8869,10 @@
  "3 chicken breasts (this is about 525 g / 18.5 oz), chopped into bite-size chunks": [
   "chicken breasts | 3 | Meat & Deli | Great Value Boneless Skinless Chicken Breasts, 5 lb (frozen)"
  ],
+ "3 cinnamon sticks and 4 whole cloves": [
+  "cinnamon sticks | 3 | Spices & Baking | ",
+  "cloves | 4 | Pantry & Canned | Great Value Ground Cloves, 2 oz"
+ ],
  "3 cloves chopped garlic": [
   "garlic | 3 clove | Produce | Fresh Garlic Bulb, each"
  ],
@@ -8492,6 +8909,44 @@
  "3 cloves of garlic peeled and crushed": [
   "garlic | 3 clove | Produce | Fresh Garlic Bulb, each"
  ],
+ "3 cups (24 oz) blueberry purée (about 1 3/4 lb fresh or thawed frozen blueberries, blended and strained)": [
+  "blueberries | 1.75 lb | Produce | Fresh Blueberries, 1 pint"
+ ],
+ "3 cups (24 oz) cold water": [
+  "water | 3 cup | Pantry & Canned | "
+ ],
+ "3 cups (24 oz) cold-brew concentrate (such as Starbucks or Stok), or strong espresso, chilled": [
+  "cold-brew concentrate | 3 cup | Pantry & Canned | "
+ ],
+ "3 cups (24 oz) cucumber juice (about 2 large English cucumbers, blended and strained)": [
+  "english cucumbers | 2 | Produce | Fresh Long English Cucumber, each"
+ ],
+ "3 cups (24 oz) frozen lemonade concentrate, thawed (two 12-oz cans)": [
+  "frozen lemonade concentrate | 3 cup | Frozen | "
+ ],
+ "3 cups (24 oz) kiwi purée (about 12 kiwis, halved and scooped out with a spoon, pulsed and strained of seeds)": [
+  "kiwis | 12 | Produce | Fresh Kiwi Fruit, each"
+ ],
+ "3 cups (24 oz) lemon syrup (2 cups sugar dissolved in 2 cups hot water with the zest of 2 lemons, strained and cooled)": [
+  "sugar | 2 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb",
+  "lemon | 2 | Produce | Fresh Lemon, each"
+ ],
+ "3 cups (24 oz) lemon-zest syrup (2 cups each of sugar and water, dissolved, steeped with the zest, strained and cooled)": [
+  "sugar | 2 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "3 cups (24 oz) mint syrup (2 cups sugar dissolved in 2 cups hot water, steeped with 2 packed cups mint leaves, strained and cooled; 3 cups of mint in all is about 3 bunches)": [
+  "sugar | 2 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb",
+  "mint leaves | 2 cup | Produce | Fresh Mint, 0.5 oz"
+ ],
+ "3 cups (24 oz) passion fruit nectar, such as Goya or Ceres, chilled": [
+  "passion fruit nectar | 3 cup | Pantry & Canned | "
+ ],
+ "3 cups (24 oz) vodka, 80-proof": [
+  "vodka | 3 cup | Beer, Wine & Spirits | "
+ ],
+ "3 cups (24 oz) whole milk, very cold": [
+  "milk | 3 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
+ ],
  "3 cups (340g) Cooked Cauliflower Rice": [
   "cauliflower rice | 3 cup | Produce | Great Value Riced Cauliflower, 12 oz (frozen)"
  ],
@@ -8526,7 +8981,7 @@
   "bite-size cauliflower florets | 3 cup | Produce | Fresh Cauliflower, each"
  ],
  "3 cups blueberries, fresh or frozen": [
-  "blueberries | 3 cup | Pantry & Canned | Fresh Blueberries, 1 pint"
+  "blueberries | 3 cup | Produce | Fresh Blueberries, 1 pint"
  ],
  "3 cups broccoli florets": [
   "broccoli florets | 3 cup | Produce | Fresh Broccoli Crowns, each"
@@ -8615,6 +9070,9 @@
  "3 cups plain Greek yogurt": [
   "plain greek yogurt | 3 cup | Dairy & Refrigerated | Great Value Plain Nonfat Greek Yogurt, 32 oz"
  ],
+ "3 cups plus 2 tbsp (25 oz) Aperol, 22-proof (one 750 ml bottle)": [
+  "aperol | 3 cup | Beer, Wine & Spirits | "
+ ],
  "3 cups rotisserie chicken": [
   "rotisserie chicken | 3 cup | Meat & Deli | Freshness Guaranteed Rotisserie Chicken (chilled)"
  ],
@@ -8661,7 +9119,7 @@
   "marinara sauce | 3 cup | Sauces & Condiments | Great Value Marinara Pasta Sauce, 24 oz"
  ],
  "3 cups strawberries, halved": [
-  "strawberries | 3 cup | Pantry & Canned | Fresh Strawberries, 1 lb"
+  "strawberries | 3 cup | Produce | Fresh Strawberries, 1 lb"
  ],
  "3 cups water": [
   "water | 3 cup | Pantry & Canned | "
@@ -8676,19 +9134,19 @@
   "eggs | 3 | Dairy & Refrigerated | Great Value Large White Eggs, 12 ct"
  ],
  "3 garlic cloves": [
-  "garlic cloves | 3 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 3 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "3 garlic cloves, crushed": [
-  "garlic cloves | 3 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 3 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "3 garlic cloves, finely chopped": [
-  "garlic cloves | 3 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 3 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "3 garlic cloves, minced": [
-  "garlic cloves | 3 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 3 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "3 garlic cloves. finely chopped": [
-  "garlic cloves | 3 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 3 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "3 green onions, sliced": [
   "green onions | 3 | Produce | Fresh Green Onions, 1 bunch"
@@ -8853,7 +9311,7 @@
   "celery | 3 stalk | Produce | Fresh Celery, 1 stalk"
  ],
  "3 tablespoons (45 milliliters) fresh lemon juice": [
-  "lemon juice | 3 tbsp | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "3 tablespoons all-purpose flour": [
   "all-purpose flour | 3 tbsp | Spices & Baking | Great Value All-Purpose Flour, 5 lb"
@@ -8880,7 +9338,7 @@
   "extra-virgin olive oil | 3 tbsp | Sauces & Condiments | Great Value Extra Virgin Olive Oil, 17 fl oz"
  ],
  "3 tablespoons fresh lime juice": [
-  "lime juice | 3 tbsp | Pantry & Canned | Fresh Lime, each"
+  "lime | 2 | Produce | Fresh Lime, each"
  ],
  "3 tablespoons good olive oil": [
   "olive oil | 3 tbsp | Sauces & Condiments | Great Value Extra Virgin Olive Oil, 17 fl oz"
@@ -9053,6 +9511,45 @@
  "3/4 c. milk": [
   "milk | 0.75 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
  ],
+ "3/4 cup (6 oz) Cointreau (orange liqueur), 80-proof": [
+  "cointreau | 0.75 cup | Beer, Wine & Spirits | "
+ ],
+ "3/4 cup (6 oz) Cointreau or another triple sec, 80-proof": [
+  "cointreau | 0.75 cup | Beer, Wine & Spirits | "
+ ],
+ "3/4 cup (6 oz) blackberry liqueur (crème de mûre, such as Giffard), 32-proof, or a raspberry liqueur such as DeKuyper Razzmatazz": [
+  "blackberry liqueur | 0.75 cup | Beer, Wine & Spirits | "
+ ],
+ "3/4 cup (6 oz) cold water": [
+  "water | 0.75 cup | Pantry & Canned | "
+ ],
+ "3/4 cup (6 oz) dark rum, 80-proof": [
+  "dark rum | 0.75 cup | Beer, Wine & Spirits | "
+ ],
+ "3/4 cup (6 oz) fresh lemon juice (about 4 lemons)": [
+  "lemon | 4 | Produce | Fresh Lemon, each"
+ ],
+ "3/4 cup (6 oz) fresh lime juice (about 6 limes)": [
+  "lime | 6 | Produce | Fresh Lime, each"
+ ],
+ "3/4 cup (6 oz) grenadine": [
+  "grenadine | 0.75 cup | Pantry & Canned | "
+ ],
+ "3/4 cup (6 oz) peach schnapps, 30-proof": [
+  "peach schnapps | 0.75 cup | Beer, Wine & Spirits | "
+ ],
+ "3/4 cup (6 oz) pure maple syrup": [
+  "pure maple syrup | 0.75 cup | Sauces & Condiments | Great Value Pure Maple Syrup, 12.5 fl oz"
+ ],
+ "3/4 cup (6 oz) simple syrup (1/2 cup sugar dissolved in the same amount of hot water, cooled)": [
+  "sugar | 0.5 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "3/4 cup (6 oz) simple syrup (about 1/2 cup each of sugar and water, dissolved and cooled)": [
+  "sugar | 0.5 cup | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
+ ],
+ "3/4 cup (6 oz) vodka, 80-proof": [
+  "vodka | 0.75 cup | Beer, Wine & Spirits | "
+ ],
  "3/4 cup + 1 tablespoon (180 grams) Water 105-110 Fahrenheit (41 Celsius) **See note on Hydration & *refrigerator proof": [
   "water | 0.75 cup | Pantry & Canned | "
  ],
@@ -9096,7 +9593,7 @@
   "ditalini pasta | 0.75 cup | Pasta, Rice & Grains | Great Value Elbow Macaroni, 16 oz"
  ],
  "3/4 cup dry Marsala wine": [
-  "dry marsala wine | 0.75 cup | Pantry & Canned | "
+  "dry marsala wine | 0.75 cup | Beer, Wine & Spirits | "
  ],
  "3/4 cup franks red hot": [
   "franks red hot | 0.75 cup | Pantry & Canned | Frank's RedHot Original, 12 fl oz"
@@ -9146,6 +9643,9 @@
  "3/4 cup plain Greek yogurt": [
   "plain greek yogurt | 0.75 cup | Dairy & Refrigerated | Great Value Plain Nonfat Greek Yogurt, 32 oz"
  ],
+ "3/4 cup plus 2 tbsp (7 oz) cold water": [
+  "water | 0.75 cup | Pantry & Canned | "
+ ],
  "3/4 cup ranch dressing": [
   "ranch dressing | 0.75 cup | Sauces & Condiments | Great Value Classic Ranch Dressing, 16 oz"
  ],
@@ -9183,7 +9683,7 @@
   "chicken sausage | 0.75 lb | Meat & Deli | Aidells Chicken & Apple Smoked Chicken Sausage, 12 oz"
  ],
  "3/4 ounce lemon juice, freshly squeezed": [
-  "lemon juice | 0.75 oz | Pantry & Canned | Fresh Lemon, each"
+  "lemon | 1 | Produce | Fresh Lemon, each"
  ],
  "3/4 ounce simple syrup": [
   "simple syrup | 0.75 oz | Sauces & Condiments | "
@@ -9257,8 +9757,32 @@
  "4 - 6 cups chicken broth": [
   "chicken broth | 6 cup | Pantry & Canned | Great Value Chicken Broth, 32 oz"
  ],
+ "4 1/2 cups (36 oz) cold brew coffee, ready-to-drink strength (not concentrate)": [
+  "cold brew coffee | 4.5 cup | Pantry & Canned | "
+ ],
+ "4 1/2 cups (36 oz) mango purée (about 2 1/4 lb fresh or thawed frozen mango chunks, blended and strained)": [
+  "mangoes | 4 | Produce | Fresh Mango, each"
+ ],
+ "4 1/2 cups (36 oz) mango purée (about 4 large ripe mangoes or 2 1/4 lb thawed frozen mango chunks, blended and strained)": [
+  "mangoes | 4 | Produce | Fresh Mango, each"
+ ],
+ "4 1/2 cups (36 oz) orange juice, very cold": [
+  "orange juice | 4.5 cup | Pantry & Canned | Great Value 100% Orange Juice, No Pulp, 52 fl oz"
+ ],
+ "4 1/2 cups (36 oz) peach purée (about 2 1/4 lb fresh or thawed frozen peach slices, blended and strained)": [
+  "peaches | 2.25 lb | Produce | "
+ ],
  "4 10-inch flour tortillas": [
   "flour tortillas | 4 | Bakery | Great Value Medium Flour Tortillas, 16 oz, 10 ct"
+ ],
+ "4 3/4 cups (38 oz) mint water (cold water blended with 1 packed cup mint leaves, then strained)": [
+  "mint leaves | 1 cup | Produce | Fresh Mint, 0.5 oz"
+ ],
+ "4 3/4 cups (38 oz) whole milk (or oat milk), very cold": [
+  "milk | 4.75 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
+ ],
+ "4 3/4 cups (38 oz) whole milk, very cold": [
+  "milk | 4.75 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
  ],
  "4 Chicken Loins or Breasts": [
   "chicken loins | 4 | Meat & Deli | Great Value Boneless Skinless Chicken Breasts, 5 lb (frozen)"
@@ -9270,7 +9794,7 @@
   "everything bagels | 4 | Bakery | Thomas' Plain Bagels, 6 ct"
  ],
  "4 Garlic Cloves minced": [
-  "garlic cloves | 4 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 4 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "4 T finely chopped red onion (more or less to taste)": [
   "red onion | 4 | Produce | Fresh Whole Red Onion, each"
@@ -9410,6 +9934,27 @@
  "4 cups (1/2-inch diced) russet potatoes (peeled russet potatoes)": [
   "russet potatoes | 4 cup | Produce | Fresh Idaho Russet Potatoes, 5 lb bag"
  ],
+ "4 cups (32 oz) 100% pineapple juice": [
+  "pineapple juice | 4 cup | Pantry & Canned | Dole 100% Pineapple Juice, 46 fl oz"
+ ],
+ "4 cups (32 oz) 100% pomegranate juice, such as POM": [
+  "pomegranate juice | 4 cup | Pantry & Canned | POM Wonderful 100% Pomegranate Juice, 48 fl oz"
+ ],
+ "4 cups (32 oz) cold water": [
+  "water | 4 cup | Pantry & Canned | "
+ ],
+ "4 cups (32 oz) limoncello, 60-proof": [
+  "limoncello | 4 cup | Beer, Wine & Spirits | "
+ ],
+ "4 cups (32 oz) strawberry purée (about 2 lb fresh or thawed frozen strawberries, hulled, blended and strained)": [
+  "strawberries | 2 lb | Produce | Fresh Strawberries, 1 lb"
+ ],
+ "4 cups (32 oz) vanilla ice cream, softened until stirrable (measure it soft, not hard-scooped)": [
+  "vanilla ice cream | 4 cup | Frozen | Great Value Vanilla Ice Cream, 1 gal"
+ ],
+ "4 cups (32 oz) whole milk, very cold": [
+  "milk | 4 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
+ ],
  "4 cups baby spinach": [
   "baby spinach | 4 cup | Produce | Marketside Fresh Spinach, 10 oz"
  ],
@@ -9510,10 +10055,10 @@
   "frozen burger patties | 4 | Frozen | Great Value Beef Burgers 85/15, 12 ct (frozen)"
  ],
  "4 garlic cloves, coarsely chopped": [
-  "garlic cloves | 4 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 4 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "4 garlic cloves, finely chopped": [
-  "garlic cloves | 4 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 4 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "4 green bell peppers, halved and seeded": [
   "green bell peppers | 4 | Produce | Fresh Green Bell Pepper, each"
@@ -9891,7 +10436,7 @@
   "jalapeno peppers | 5 | Produce | Fresh Jalapeño Peppers, 8 oz"
  ],
  "4-6 fresh, small garlic clove": [
-  "garlic clove | 6 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 6 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "4-6 tablespoons Butter": [
   "butter | 6 tbsp | Dairy & Refrigerated | Great Value Salted Butter, 16 oz (4 sticks)"
@@ -9924,6 +10469,39 @@
  "4–6 oz goat cheese, crumbled": [
   "goat cheese | 6 oz | Dairy & Refrigerated | Roth Plain Chèvre Goat Cheese Log, 4 oz"
  ],
+ "5 1/2 cups (44 oz) 100% pineapple juice, chilled": [
+  "pineapple juice | 5.5 cup | Pantry & Canned | Dole 100% Pineapple Juice, 46 fl oz"
+ ],
+ "5 1/2 cups (44 oz) cold water": [
+  "water | 5.5 cup | Pantry & Canned | "
+ ],
+ "5 1/2 cups (44 oz) cold whole milk": [
+  "milk | 5.5 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
+ ],
+ "5 1/2 cups (44 oz) fresh blood orange juice (about 16 blood oranges) or 100% bottled": [
+  "blood oranges | 16 | Produce | "
+ ],
+ "5 1/2 cups (44 oz) fresh pink grapefruit juice (about 6 large grapefruit) or 100% bottled": [
+  "grapefruit juice | 5.5 cup | Pantry & Canned | Great Value Ruby Red Grapefruit 100% Juice, 64 fl oz"
+ ],
+ "5 1/2 cups (44 oz) strawberry purée (about 2 3/4 lb fresh or thawed frozen strawberries, hulled, blended and strained)": [
+  "strawberries | 2.75 lb | Produce | Fresh Strawberries, 1 lb"
+ ],
+ "5 1/2 cups (44 oz) strong brewed black tea (8 black tea bags steeped in 5 1/2 cups just-boiled water for 5 minutes, cooled)": [
+  "black tea bags | 8 | Pantry & Canned | "
+ ],
+ "5 1/2 cups (44 oz) unsweetened pineapple juice, chilled": [
+  "unsweetened pineapple juice | 5.5 cup | Pantry & Canned | Dole 100% Pineapple Juice, 46 fl oz"
+ ],
+ "5 1/4 cups (42 oz) cold whole milk": [
+  "milk | 5.25 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
+ ],
+ "5 1/4 cups (42 oz) prosecco, 11% ABV (about 1 2/3 bottles), flattened first (see the steps)": [
+  "prosecco | 5.25 cup | Beer, Wine & Spirits | "
+ ],
+ "5 3/4 cups (46 oz) cold water": [
+  "water | 5.75 cup | Pantry & Canned | "
+ ],
  "5 Tbsp unsalted butter, softened": [
   "unsalted butter | 5 tbsp | Dairy & Refrigerated | Great Value Salted Butter, 16 oz (4 sticks)"
  ],
@@ -9938,6 +10516,24 @@
  ],
  "5 cloves garlic, peeled": [
   "garlic | 5 clove | Produce | Fresh Garlic Bulb, each"
+ ],
+ "5 cups (40 oz) chai tea concentrate, such as Tazo or Oregon Chai": [
+  "chai tea concentrate | 5 cup | Pantry & Canned | "
+ ],
+ "5 cups (40 oz) clear (filtered) apple juice": [
+  "clear apple juice | 5 cup | Pantry & Canned | Great Value 100% Apple Juice, 64 fl oz"
+ ],
+ "5 cups (40 oz) cold water": [
+  "water | 5 cup | Pantry & Canned | "
+ ],
+ "5 cups (40 oz) cranberry juice cocktail": [
+  "cranberry juice cocktail | 5 cup | Pantry & Canned | "
+ ],
+ "5 cups (40 oz) hibiscus infusion (1 cup dried hibiscus flowers, sold as flor de jamaica, steeped in 5 1/2 cups just-boiled water for 15 minutes, strained and cooled)": [
+  "dried hibiscus flowers | 1 cup | Spices & Baking | "
+ ],
+ "5 cups (40 oz) strawberry purée (about 2 1/2 lb fresh or thawed frozen strawberries, hulled, blended and strained)": [
+  "strawberries | 2.5 lb | Produce | Fresh Strawberries, 1 lb"
  ],
  "5 cups broccoli florets": [
   "broccoli florets | 5 cup | Produce | Fresh Broccoli Crowns, each"
@@ -10039,6 +10635,24 @@
  "6 - 8 large soft flour tortillas or round wraps (~25cm/10”+) (Note 1)": [
   "soft flour tortillas | 8 | Bakery | Great Value Medium Flour Tortillas, 16 oz, 10 ct"
  ],
+ "6 1/4 cups (50 oz) cold water": [
+  "water | 6.25 cup | Pantry & Canned | "
+ ],
+ "6 1/4 cups (50 oz) dry rosé wine, 12% ABV (two 750 ml bottles, less a splash; a bold, fruity one works best)": [
+  "dry rosé wine | 6.25 cup | Beer, Wine & Spirits | "
+ ],
+ "6 1/4 cups (50 oz) fruity dry red wine, 13% ABV, such as garnacha or tempranillo (two 750 ml bottles, less a splash)": [
+  "fruity dry red wine | 6.25 cup | Beer, Wine & Spirits | "
+ ],
+ "6 1/4 cups (50 oz) prosecco, 11% ABV (two 750 ml bottles, less a splash), flattened first (see the steps)": [
+  "prosecco | 6.25 cup | Beer, Wine & Spirits | "
+ ],
+ "6 3/4 cups (54 oz) cold water": [
+  "water | 6.75 cup | Pantry & Canned | "
+ ],
+ "6 3/4 cups (54 oz) unsweetened pineapple juice, chilled": [
+  "unsweetened pineapple juice | 6.75 cup | Pantry & Canned | Dole 100% Pineapple Juice, 46 fl oz"
+ ],
  "6 Tablespoons unsalted butter (divided use)": [
   "unsalted butter | 6 tbsp | Dairy & Refrigerated | Great Value Salted Butter, 16 oz (4 sticks)"
  ],
@@ -10084,6 +10698,21 @@
  "6 cloves garlic, smashed": [
   "garlic | 6 clove | Produce | Fresh Garlic Bulb, each"
  ],
+ "6 cups (48 oz) 100% pineapple juice, chilled": [
+  "pineapple juice | 6 cup | Pantry & Canned | Dole 100% Pineapple Juice, 46 fl oz"
+ ],
+ "6 cups (48 oz) honeydew purée (one ripe 5–6 lb honeydew, peeled, seeded, blended and strained)": [
+  "honeydew melon | 1 | Produce | "
+ ],
+ "6 cups (48 oz) root beer, flattened (one 2-liter bottle, with some left fizzy for the tops; see step 1)": [
+  "root beer | 6 cup | Pantry & Canned | "
+ ],
+ "6 cups (48 oz) strong brewed dark-roast coffee (Vietnamese-style, or a coffee-and-chicory blend), cooled": [
+  "ground coffee |  | Pantry & Canned | "
+ ],
+ "6 cups (48 oz) unsweetened pineapple juice, chilled": [
+  "unsweetened pineapple juice | 6 cup | Pantry & Canned | Dole 100% Pineapple Juice, 46 fl oz"
+ ],
  "6 cups baby spinach": [
   "baby spinach | 6 cup | Produce | Marketside Fresh Spinach, 10 oz"
  ],
@@ -10127,13 +10756,13 @@
   "flour tortillas | 6 | Bakery | Great Value Medium Flour Tortillas, 16 oz, 10 ct"
  ],
  "6 garlic cloves": [
-  "garlic cloves | 6 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 6 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "6 garlic cloves, minced": [
-  "garlic cloves | 6 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 6 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "6 garlic cloves, thinly sliced": [
-  "garlic cloves | 6 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 6 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "6 green onions, sliced": [
   "green onions | 6 | Produce | Fresh Green Onions, 1 bunch"
@@ -10163,7 +10792,7 @@
   "flour tortillas | 6 | Bakery | Great Value Medium Flour Tortillas, 16 oz, 10 ct"
  ],
  "6 large garlic cloves, chopped/minced": [
-  "garlic cloves | 6 | Produce | Fresh Garlic Bulb, each"
+  "garlic | 6 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "6 large onions": [
   "onions | 6 | Produce | Fresh Whole Yellow Onion, each"
@@ -10254,7 +10883,7 @@
   "jell-o orange flavor gelatin | 6 oz | Produce | Fresh Navel Orange, each"
  ],
  "6 oz. blackberries": [
-  "blackberries | 6 oz | Pantry & Canned | Fresh Organic Blackberries, 6 oz"
+  "blackberries | 6 oz | Produce | Fresh Organic Blackberries, 6 oz"
  ],
  "6 oz. extra-sharp yellow cheddar, grated, divided": [
   "extra-sharp yellow cheddar | 6 oz | Dairy & Refrigerated | Great Value Finely Shredded Sharp Cheddar, 8 oz"
@@ -10319,6 +10948,9 @@
  "6 tablespoons unsalted butter, divided": [
   "unsalted butter | 6 tbsp | Dairy & Refrigerated | Great Value Salted Butter, 16 oz (4 sticks)"
  ],
+ "6 tbsp (3 oz) fresh lemon juice (about 2 lemons)": [
+  "lemon | 2 | Produce | Fresh Lemon, each"
+ ],
  "6 tbsp butter": [
   "butter | 6 tbsp | Dairy & Refrigerated | Great Value Salted Butter, 16 oz (4 sticks)"
  ],
@@ -10335,7 +10967,7 @@
   "wraps | 6 | Pantry & Canned | Great Value Medium Flour Tortillas, 16 oz, 10 ct"
  ],
  "60 ml (1/4 cup) white wine optional – you can replace it with water or stock": [
-  "white wine | 60 ml | Pantry & Canned | "
+  "white wine | 60 ml | Beer, Wine & Spirits | "
  ],
  "600 g granulated sugar 3 cups": [
   "granulated sugar | 600 g | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
@@ -10366,6 +10998,24 @@
  ],
  "6–8 hoagie rolls or sub buns": [
   "hoagie rolls buns | 8 | Bakery | Martin's Hoagie Rolls, 6 ct"
+ ],
+ "7 1/2 cups (60 oz) Belgian-style wheat beer, 5% ABV, such as Blue Moon (five 12-oz bottles), flattened first (see the steps)": [
+  "belgian-style wheat beer | 7.5 cup | Beer, Wine & Spirits | "
+ ],
+ "7 1/2 cups (60 oz) cold water": [
+  "water | 7.5 cup | Pantry & Canned | "
+ ],
+ "7 1/2 cups (60 oz) pear nectar": [
+  "pear nectar | 7.5 cup | Pantry & Canned | "
+ ],
+ "7 1/2 cups (60 oz) ruby red grapefruit juice (fresh from about 8 grapefruits, or bottled 100% juice, not 'juice cocktail')": [
+  "grapefruit juice | 7.5 cup | Pantry & Canned | Great Value Ruby Red Grapefruit 100% Juice, 64 fl oz"
+ ],
+ "7 1/2 cups (60 oz) whole milk, divided": [
+  "milk | 7.5 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
+ ],
+ "7 1/4 cups (58 oz) cold store-bought dairy eggnog, non-alcoholic (from the dairy case, not the liquor aisle; most of a half-gallon)": [
+  "eggnog | 7.25 cup | Dairy & Refrigerated | "
  ],
  "7 Tbsp real mayonnaise (Duke’s preferred)": [
   "real mayonnaise | 7 tbsp | Sauces & Condiments | Great Value Mayonnaise, 30 fl oz"
@@ -10412,6 +11062,9 @@
  "8 corn tostadas": [
   "corn tostadas | 8 | Bakery | Mission Baked Tostadas, 22 ct"
  ],
+ "8 cups (64 oz) watermelon purée (about 5 lb cubed seedless watermelon, from a 7–8 lb melon, blended and strained)": [
+  "seedless watermelon | 1 | Produce | "
+ ],
  "8 cups beef broth": [
   "beef broth | 8 cup | Pantry & Canned | Great Value Beef Broth, 32 oz"
  ],
@@ -10455,7 +11108,7 @@
   "flour tortillas | 8 | Bakery | Great Value Medium Flour Tortillas, 16 oz, 10 ct"
  ],
  "8 large strawberries, chopped": [
-  "strawberries | 8 | Pantry & Canned | Fresh Strawberries, 1 lb"
+  "strawberries | 8 | Produce | Fresh Strawberries, 1 lb"
  ],
  "8 lasagna noodles, broken into pieces": [
   "lasagna noodles | 8 | Pasta, Rice & Grains | Great Value Lasagna Noodles, 16 oz"
@@ -11093,6 +11746,9 @@
  "Freshly cracked black pepper, to taste": [
   "cracked black pepper |  | Spices & Baking | Great Value Ground Black Pepper, 6 oz"
  ],
+ "Freshly grated (or ground) nutmeg for the top": [
+  "nutmeg |  | Spices & Baking | Great Value Ground Nutmeg, 1.5 oz"
+ ],
  "Freshly ground black pepper": [
   "ground black pepper |  | Spices & Baking | Great Value Ground Black Pepper, 6 oz"
  ],
@@ -11373,6 +12029,9 @@
  "One 28-ounce can fire-roasted diced tomatoes": [
   "canned diced tomatoes | 1 can | Pantry & Canned | Great Value Petite Diced Tomatoes, 14.5 oz"
  ],
+ "One 3-inch piece fresh ginger, thinly sliced": [
+  "ginger | 1 | Produce | Fresh Ginger Root (about ¼ lb)"
+ ],
  "One 4-ounce wedge Parmigiano-Reggiano cheese": [
   "wedge parmigiano-reggiano cheese | 1 | Dairy & Refrigerated | Great Value Grated Parmesan, 8 oz"
  ],
@@ -11401,7 +12060,60 @@
  "Optional Toppings:": [],
  "Optional but elite: ¼ tsp Marmite or 1 tsp very finely grated Parmesan": [],
  "Optional but excellent: ¼ tsp ground allspice or five-spice": [],
+ "Optional garnish: Tajín or chile-lime salt for the rims, and lime wheels": [],
+ "Optional garnish: Tajín or chile-lime salt for the rims, and pineapple wedges": [],
+ "Optional garnish: a drizzle of condensed milk": [],
+ "Optional garnish: basil leaves and lemon wheels": [],
+ "Optional garnish: blood orange wheels": [],
+ "Optional garnish: chocolate syrup for the glasses and freshly grated nutmeg": [],
  "Optional garnish: chopped fresh parsley or chives": [],
+ "Optional garnish: cinnamon sticks and thin apple slices": [],
+ "Optional garnish: cucumber ribbons and mint sprigs": [],
+ "Optional garnish: cucumber ribbons, mint sprigs or small melon balls": [],
+ "Optional garnish: diced apple, orange slices and berries": [],
+ "Optional garnish: fresh blackberries and lemon wheels": [],
+ "Optional garnish: fresh blueberries and pomegranate seeds": [],
+ "Optional garnish: fresh cranberries, lime wheels and rosemary sprigs": [],
+ "Optional garnish: fresh raspberries and peach slices": [],
+ "Optional garnish: freshly grated nutmeg and cinnamon sticks": [],
+ "Optional garnish: freshly grated nutmeg and orange wedges": [],
+ "Optional garnish: frozen grapes on a pick": [],
+ "Optional garnish: grapefruit wedges or a small rosemary sprig": [],
+ "Optional garnish: ground cinnamon and cinnamon sticks": [],
+ "Optional garnish: kiwi slices and thin apple slices": [],
+ "Optional garnish: lemon wheels": [],
+ "Optional garnish: lemon wheels and sliced strawberries": [],
+ "Optional garnish: lemon wheels or a few fresh raspberries": [],
+ "Optional garnish: lime wheels and coarse salt for the rims": [],
+ "Optional garnish: lime wheels and fresh raspberries": [],
+ "Optional garnish: lime wheels and halved strawberries": [],
+ "Optional garnish: lime wheels and whole strawberries": [],
+ "Optional garnish: mint sprigs and small watermelon wedges": [],
+ "Optional garnish: mint sprigs and spent lime shells": [],
+ "Optional garnish: orange half-wheels and maraschino or Luxardo cherries": [],
+ "Optional garnish: orange or lemon wheels": [],
+ "Optional garnish: orange peels or half-wheels": [],
+ "Optional garnish: orange wheels and a few fresh cranberries": [],
+ "Optional garnish: orange wheels and maraschino cherries": [],
+ "Optional garnish: orange wheels, pineapple wedges and cherries": [],
+ "Optional garnish: pineapple wedges and maraschino cherries": [],
+ "Optional garnish: pineapple wedges and orange wheels": [],
+ "Optional garnish: shaved dark chocolate and mint leaves": [],
+ "Optional garnish: strawberry halves or lemon twists": [],
+ "Optional garnish: sugar for the rims and lemon twists": [],
+ "Optional garnish: thin pear slices or a piece of candied ginger": [],
+ "Optional garnish: toasted sliced almonds": [],
+ "Optional garnish: whipped cream and a chocolate-syrup drizzle": [],
+ "Optional garnish: whipped cream and a pinch of cinnamon": [],
+ "Optional garnish: whipped cream and orange zest": [],
+ "Optional garnish: whipped cream, chocolate shavings or mini marshmallows": [],
+ "Optional garnish: whole coffee beans": [],
+ "Optional to finish: a splash of fresh cola and lemon wedges": [],
+ "Optional to finish: a splash of fresh prosecco, peach slices and a few raspberries": [],
+ "Optional to finish: club soda and mint sprigs": [],
+ "Optional to finish: club soda or more prosecco, orange half-wheels and green olives": [],
+ "Optional to finish: grapefruit soda, grapefruit wedges and coarse salt for the rims": [],
+ "Optional topping: crushed vanilla wafers, whipped cream and banana slices": [],
  "Optional: 1 1/2 cups cottage cheese": [
   "cottage cheese | 1.5 cup | Dairy & Refrigerated | Great Value Small Curd Cottage Cheese 4%, 24 oz"
  ],
@@ -11430,7 +12142,7 @@
   "black beans | 1 can | Pantry & Canned | Great Value Black Beans, 15 oz can"
  ],
  "Optional: 1 container (48 oz) vanilla ice cream, for serving": [
-  "vanilla ice cream | 1 container | Spices & Baking | Great Value Vanilla Ice Cream, 1 gal"
+  "vanilla ice cream | 1 container | Frozen | Great Value Vanilla Ice Cream, 1 gal"
  ],
  "Optional: 1 cup cherry tomatoes, halved": [
   "cherry tomatoes | 1 cup | Produce | Fresh Grape Tomatoes, 10 oz"
@@ -11445,7 +12157,10 @@
   "rotisserie chicken | 1 cup | Meat & Deli | Freshness Guaranteed Rotisserie Chicken (chilled)"
  ],
  "Optional: 1 cup sliced strawberries, for serving": [
-  "strawberries | 1 cup | Pantry & Canned | Fresh Strawberries, 1 lb"
+  "strawberries | 1 cup | Produce | Fresh Strawberries, 1 lb"
+ ],
+ "Optional: 1 jalapeño, sliced, to steep in the agave syrup for a little heat": [
+  "jalapeño | 1 | Produce | Fresh Jalapeño Peppers, 8 oz"
  ],
  "Optional: 1 large egg": [
   "egg | 1 | Dairy & Refrigerated | Great Value Large White Eggs, 12 ct"
@@ -11681,8 +12396,17 @@
  "Optional: Chopped tomatoes and avocados": [
   "tomatoes and avocados |  | Produce | Fresh Hass Avocado, each"
  ],
+ "Optional: Tajín or chili-lime seasoning for the rims, and lime wheels": [
+  "tajín seasoning |  | Spices & Baking | "
+ ],
  "Optional: chili flakes for extra heat": [
   "chili flakes |  | Pantry & Canned | Great Value Crushed Red Pepper, 1.75 oz"
+ ],
+ "Optional: club soda to top each glass, lime wheels and mint sprigs": [
+  "club soda |  | Pantry & Canned | "
+ ],
+ "Optional: coarse salt or Tajín for the rims, and lime wheels": [
+  "coarse salt |  | Spices & Baking | "
  ],
  "Optional: crushed red pepper flakes for heat": [
   "red pepper flakes |  | Spices & Baking | Great Value Crushed Red Pepper, 1.75 oz"
@@ -11693,11 +12417,17 @@
  "Optional: lemon zest for adults": [
   "lemon |  | Produce | Fresh Lemon, each"
  ],
+ "Optional: maraschino cherries, lime wheels, and a splash of lemon-lime soda on top": [
+  "maraschino cherries |  | Pantry & Canned | "
+ ],
  "Optional: splash of lemon juice or zest (¼ tsp – subtle)": [
   "lemon juice |  | Pantry & Canned | Fresh Lemon, each"
  ],
  "Optional: toasted sesame seeds or crushed pistachios": [
   "toasted sesame seeds |  | Spices & Baking | Great Value Sesame Seeds, 2.2 oz"
+ ],
+ "Optional: whipped cream, maraschino cherries, and a splash of fizzy root beer for the top": [
+  "whipped cream |  | Dairy & Refrigerated | Great Value Whipped Topping, 8 oz (frozen)"
  ],
  "Optional: ¼ cup chopped fresh parsley, chives, or cilantro": [
   "parsley | 0.25 cup | Produce | Fresh Curly Parsley, 1 bunch"
@@ -12056,6 +12786,17 @@
  "Zest of 1 orange (no juice — keeps things savory)": [
   "orange | 1 | Produce | Fresh Navel Orange, each"
  ],
+ "Zest of 1 orange and 2 limes": [
+  "orange | 1 | Produce | Fresh Navel Orange, each",
+  "lime | 2 | Produce | Fresh Lime, each"
+ ],
+ "Zest of 2 oranges, plus 1 cinnamon stick (optional)": [
+  "orange | 2 | Produce | Fresh Navel Orange, each",
+  "cinnamon sticks | 1 | Spices & Baking | "
+ ],
+ "Zest of 3 lemons": [
+  "lemon | 3 | Produce | Fresh Lemon, each"
+ ],
  "a drizzle": [
   "drizzle |  | Pantry & Canned | "
  ],
@@ -12366,10 +13107,10 @@
   "all-purpose flour | 0.25 cup | Spices & Baking | Great Value All-Purpose Flour, 5 lb"
  ],
  "¼ cup blueberries": [
-  "blueberries | 0.25 cup | Pantry & Canned | Fresh Blueberries, 1 pint"
+  "blueberries | 0.25 cup | Produce | Fresh Blueberries, 1 pint"
  ],
  "¼ cup bourbon": [
-  "bourbon | 0.25 cup | Pantry & Canned | "
+  "bourbon | 0.25 cup | Beer, Wine & Spirits | "
  ],
  "¼ cup butter, melted": [
   "butter | 0.25 cup | Dairy & Refrigerated | Great Value Salted Butter, 16 oz (4 sticks)"
@@ -12444,7 +13185,7 @@
   "pure maple syrup | 0.25 cup | Sauces & Condiments | Great Value Pure Maple Syrup, 12.5 fl oz"
  ],
  "¼ cup quartered strawberries": [
-  "quartered strawberries | 0.25 cup | Pantry & Canned | Fresh Strawberries, 1 lb"
+  "quartered strawberries | 0.25 cup | Produce | Fresh Strawberries, 1 lb"
  ],
  "¼ cup red onion, chopped": [
   "red onion | 0.25 cup | Produce | Fresh Whole Red Onion, each"
@@ -12768,7 +13509,7 @@
   "whipped cream cheese | 0.5 cup | Dairy & Refrigerated | Great Value Cream Cheese Brick, 8 oz"
  ],
  "½ cup white wine": [
-  "white wine | 0.5 cup | Pantry & Canned | "
+  "white wine | 0.5 cup | Beer, Wine & Spirits | "
  ],
  "½ medium onion diced": [
   "onion | 0.5 | Produce | Fresh Whole Yellow Onion, each"
@@ -13031,7 +13772,7 @@
   "honey | 0.333 cup | Sauces & Condiments | Great Value Clover Honey, 12 oz"
  ],
  "⅓ cup lime juice": [
-  "lime juice | 0.333 cup | Pantry & Canned | Fresh Lime, each"
+  "lime | 3 | Produce | Fresh Lime, each"
  ],
  "⅓ cup low-sodium chicken broth": [
   "low-sodium chicken broth | 0.333 cup | Pantry & Canned | Great Value Chicken Broth, 32 oz"
