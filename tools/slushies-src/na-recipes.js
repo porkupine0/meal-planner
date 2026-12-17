@@ -541,7 +541,7 @@ module.exports = ({ x, syr, FILL, CHILL }) => [
     'Optional garnish: thin pear slices or a piece of candied ginger',
   ],
   d: [
-    'Make the ginger syrup: simmer the sugar, water and sliced ginger for 10 minutes, then let it steep off the heat for 20 minutes. Strain and cool.',
+    'Make the ginger syrup: simmer the sugar, water and sliced ginger for 10 minutes, then let it steep off the heat for 20 minutes. Strain and cool, then measure 1 1/2 cups (12 oz), topping up with water if it cooked down.',
     'Stir the ginger syrup, pear nectar, lemon juice and water together in a pitcher (about 11 1/2 cups, 92 oz). ' + CHILL,
     FILL + ' Run the Slush preset.',
     'Dispense into glasses and garnish with a pear slice or candied ginger.',

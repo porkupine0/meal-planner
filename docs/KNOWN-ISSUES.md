@@ -47,3 +47,9 @@ Iron week:
 - Iron is estimated mostly from ingredients; the source nutrition text lists iron on only about 27 recipes.
 - The Claude recipe creator, "What can I make tonight?" and the breakfast and lunch picks are not iron-aware.
 - The iron-rich guess can misread some dishes the same way the protein guess does.
+
+Groceries and slushies (Dec 17):
+- Blueberries by the pound buy one "Fresh Blueberries, 1 pint" (the product label has no size), so 1 3/4 lb puts 1 pint in the cart. Raise it with + in Check products.
+- About 50 slushie ingredients have no Walmart product yet (cream of coconut, agave nectar, nectars, cola, ginger beer, syrups, cold brew, dried hibiscus and others). They show under "Not sent" with a Search link. walmart.com was blocked from the cloud container, so no product IDs could be added.
+- The recipe window opened from a drink at ½× (or any batch) shows the full-batch amounts; the grocery list does scale. 1½× and 2× are more than one machine fill (the machine holds one batch).
+- Sugar % on the alcoholic slushies uses a sugar table that differs from some labels (coffee liqueur, grenadine, RumChata, elderflower liqueur): stored sugar can be off by up to about 2 points. No ABV, preset or pour changes.
