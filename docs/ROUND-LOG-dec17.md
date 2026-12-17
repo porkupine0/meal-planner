@@ -6,7 +6,7 @@
 | UI + drink slot | session_01PZsg8mPDSbeyEgCnAvJGYt | claude/slushies-ui | 11:04 | running |
 | Grocery edit + garlic | session_01PZsg8qSHqqYm8L5pbqvNj6 | claude/grocery-qty | 11:04 | running |
 | Writer ALC | session_01PZsg8q8judgXS5myRpv7At | claude/slushies-alc | 11:04 | running |
-| Writer NA | session_01PZsg8oiHTgaHzgGECXEqZ4 | claude/slushies-na | 11:04 | running |
+| Writer NA | session_01PZsg8oiHTgaHzgGECXEqZ4 | claude/slushies-na | 11:04 | done 12:58 (5e0c1bd): 30 recipes, 0 errors (coordinator re-ran the checker; spot-checked Cherry Limeade). Added 5 sugar keys. Waiting for the reviewer. |
 
 Base tools commit: 8271b69 (tools/slushies.js, tests/slushies.js, tests/fixtures/alc-example.json).
 Next: Reviewer after both writers report; Code reviewer after UI and Grocery edit report (see the Order in SLUSHIES-PLAN.md).
@@ -17,3 +17,4 @@ The child chats can message the coordinator (the facts chat did), but the check-
 All four Opus chats stopped at 11:10 on the account's 5-hour usage limit (it reset at 11:40). Nothing had been pushed. This check-in arrived late, at 12:58.
 - 12:58: resumed **Writer ALC** and **Writer NA** only, telling them to push every 5 recipes.
 - UI and Grocery edit wait until the writers are well along, so a parallel burst doesn't hit the limit again. Resume them with a "continue, push often" message.
+- 12:59: resumed **UI**. Grocery edit is next, once the ALC writer is well along or done.
