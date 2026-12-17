@@ -87,7 +87,18 @@ Each recipe gets 1–5 on five lines. 5 is best; for **texture**, 5 means low ri
 | ALC-18 | Smoky Pineapple Mezcal Slush | 10.2 | 6 oz | 1.02 | 4 | 5 | 5 | 4 | 4 | keep |
 | ALC-19 | Blood Orange Reposado Slush | 10.2 | 6 oz | 1.02 | 4 | 5 | 5 | 4 | 3 | keep |
 | ALC-20 | Horchata Reposado Slush | 10.2 | 6 oz | 1.02 | 4 | 4 | 4 | 4 | 4 | keep |
-<!-- ALC-21..30 rows are added in a later commit -->
+| ALC-21 | Lemon Shandy Slush | 5.7 | 8 oz | 0.76 | 4 | 4 | 3 | 4 | 3 | **fix** |
+| ALC-22 | Red Sangria Slush | 9.5 | 8 oz | 1.27 | 4 | 5 | 4 | 4 | 4 | **fix** (pour) |
+| ALC-23 | Peach Bellini Slush | 6.1 | 8 oz | 0.81 | 4 | 5 | 3 | 4 | 4 | **fix** |
+| ALC-24 | Amaretto Sour Slush | 11.7 | 6 oz | 1.17 | 4 | 5 | 5 | 4 | 5 | keep |
+| ALC-25 | Toasted Almond Slush | 11.8 | 6 oz | 1.18 | 4 | 5 | 4 | 5 | 5 | keep |
+| ALC-26 | Frozen Grasshopper | 8.3 | 6 oz | 0.83 | 4 | 5 | 4 | 4 | 5 | keep |
+| ALC-27 | Spiced Rum Eggnog Slush | 10.2 | 6 oz | 1.02 | 4 | 5 | 3 | 4 | 3 | **fix** |
+| ALC-28 | Blackberry Bramble Slush | 10.4 | 6 oz | 1.04 | 4 | 5 | 5 | 4 | 4 | **fix** (rule) |
+| ALC-29 | Cranberry Mule Slush | 10.2 | 6 oz | 1.02 | 4 | 5 | 3 | 4 | 3 | **fix** |
+| ALC-30 | Elderflower Cucumber Gin Slush | 10.6 | 6 oz | 1.06 | 4 | 5 | 5 | 4 | 4 | keep |
+
+**Alcoholic totals: 15 keep, 15 fix, 0 replace.** Most alcoholic fixes are small: eight are pour sizes, five are the flattening step, and only ALC-8, ALC-10 and ALC-14 change the balance.
 
 ---
 
@@ -497,3 +508,197 @@ Each recipe gets 1–5 on five lines. 5 is best; for **texture**, 5 means low ri
 - **Acc 4:** No fixed spec; amounts add up.
 - **Prac 4:** Fine.
 - **Rule check:** RumChata is rum-based (allowed); reposado is aged tequila (allowed).
+
+### ALC-21 Lemon Shandy Slush: **fix**
+- **Bal 4:** About 1% acid against 14.6% sugar, with beer bitterness. Lemonade-forward, which is what a shandy slush should be.
+- **Clar 4:** Shandy (radler). All the water comes from the beer, so the lemonade is about 1.5× normal strength; it will taste more like lemonade than beer.
+- **Tex 3:** **Carbonation.** "Stir it gently for a few minutes until the foam and fizz die down" won't flatten 60 oz of beer, and stirring cold beer in a pitcher foams over.
+- **Acc 4:** Fine; the vodka splash keeps a lighter beer above 2.8%, though with a 5% beer the batch would be 3.4% without it.
+- **Prac 3:** Flattening five bottles is a chore.
+- **Fix:** use the standard flattening step from the set-level findings ("Pour the beer slowly down the side of a large bowl …").
+
+### ALC-22 Red Sangria Slush: **fix** (pour)
+- **Bal 4:** About 0.7% acid against 14.8% sugar.
+- **Clar 5:** Sangria. Replacing the traditional brandy with Cointreau respects the family rule and fits the flavor.
+- **Tex 4:** The "soft, fruity red" tip is exactly right: tannic wines turn harsh when frozen.
+- **Acc 4:** Fine.
+- **Prac 4:** Fine.
+- **Fix (pour):** 8 oz at 9.5% is 1.27 standard drinks, while every other 8 oz pour is under 9%. Change `s` to "About 15 servings (6 oz)" (0.95 std), the step to "about 6 oz each", `nu` to 1 of 15.
+
+### ALC-23 Peach Bellini Slush: **fix**
+- **Bal 4:** Low acid (about 0.5%) against 13.4% sugar. A Bellini isn't sour, so it's fine; the lemon is there to keep the peach from browning.
+- **Clar 5:** Bellini.
+- **Tex 3:** **Carbonation**: same "stir gently until the bubbles die down" step as ALC-10. 13.4% sugar with 6.1% ABV is also on the icy side.
+- **Acc 4:** Prosecco : peach is about 1.6 : 1, more peach than Harry's Bar's 2 : 1, which suits a slush.
+- **Prac 4:** Leaves a quarter bottle of prosecco to top the glasses, a nice touch.
+- **Fix:** use the standard flattening step. Optional: lemon 1 → 2 oz, syrup 15 → 16 oz, prosecco 44 → 42 oz (sugar 13.4% → 14.0%, ABV 6.1% → 5.9%).
+
+### ALC-24 Amaretto Sour Slush: keep
+- **Bal 4:** About 0.8% acid against 15.5% sugar.
+- **Clar 5:** Amaretto sour.
+- **Tex 5:** Clear.
+- **Acc 4:** The modern Morgenthaler spec uses cask-proof bourbon for backbone. Swapping it for vodka respects the family rule and keeps the structure (amaretto : spirit : lemon about 1.5 : 0.4 : 0.75). Good thinking.
+- **Prac 5:** Easy.
+- **Allergen note:** the `no` line handles the almond/apricot-kernel question well.
+
+### ALC-25 Toasted Almond Slush: keep
+- **Bal 4:** 16.6% sugar, creamy dessert level.
+- **Clar 5:** Toasted almond.
+- **Tex 4:** Dairy with no acid at 11.8% ABV; fine.
+- **Acc 5:** Equal amaretto and Kahlúa with cream (plus vodka, the "roasted toasted almond" variant): correct.
+- **Prac 5:** Easy.
+
+### ALC-26 Frozen Grasshopper: keep
+- **Bal 4:** 15.3% sugar; minty-sweet.
+- **Clar 5:** Grasshopper, pale green.
+- **Tex 4:** Dairy, no acid; 8.3% ABV.
+- **Acc 4:** The classic is 1 : 1 : 1 with cream; here the dairy is doubled and is mostly milk, which suits the machine. The supper-club frozen version uses ice cream, so this is in the family.
+- **Prac 5:** Two liqueurs and dairy.
+- **Note:** the 30-proof crème de menthe warning is good; at 30-proof the batch is about 6.8% ABV, still in range.
+
+### ALC-27 Spiced Rum Eggnog Slush: **fix**
+- **Bal 4:** 14.7% sugar; store eggnog plus syrup restores the sweetness the rum dilutes.
+- **Clar 5:** Rum eggnog.
+- **Tex 3:** Store eggnog is thick (gums, about 8% fat); with 10.2% ABV it may freeze heavy and dispense slowly. Fine on Spiked Slush, but it's the thickest base in the set.
+- **Acc 4:** Rum eggnog is a recognized classic; amounts add up.
+- **Prac 3:** Store eggnog is only on shelves from about November to early January. More important, "store-bought eggnog" can also mean the **pre-spiked bottles** sold next to the liquor (several are whiskey-based, which breaks the family rule and the ABV math).
+- **Fix:** ingredient line → "7 1/4 cups (58 oz) cold store-bought dairy eggnog, non-alcoholic (from the dairy case, not the liquor aisle; most of a half-gallon)". Add to `no`: "Eggnog is in stores from about November to early January."
+
+### ALC-28 Blackberry Bramble Slush: **fix** (rule)
+- **Bal 4:** About 1.05% acid against 14.1% sugar; tart and jammy as promised.
+- **Clar 5:** Blackberry-gin bramble.
+- **Tex 5:** Strained.
+- **Acc 4:** Gin : lemon is about 1.8 : 1 against Dick Bradsell's 2 : 1. The purée stands in for the crème de mûre drizzle. Good.
+- **Prac 4:** Fine.
+- **Rule problem:** **Chambord is made with cognac** (its maker describes it as black raspberries and blackberries with XO cognac and vanilla). The family rule bans liqueurs built on brandy or cognac. The checker passed it only because "Chambord" isn't in `BANNED`.
+- **Fix:**
+  - Liqueur line → "3/4 cup (6 oz) blackberry liqueur (crème de mûre, such as Giffard) or raspberry liqueur (such as DeKuyper Razzmatazz), about 32- to 33-proof". Update the `mix` ABV to the stated proof (16–16.5%; the ABV moves by less than 0.1).
+  - Don't write "Chambord" or "blackberry brandy" anywhere in the recipe; the second is a brandy-based product and the checker would reject the word anyway.
+  - Optional: simple syrup 18 → 20 oz, water 8 → 6 oz (sugar 14.1% → 15.2%) if the family finds it too tart.
+
+### ALC-29 Cranberry Mule Slush: **fix**
+- **Bal 4:** About 0.8% acid against 13.1% sugar, the lowest sugar among the 10%-ABV drinks; on the tart, slightly icy side.
+- **Clar 5:** Cranberry mule, with real ginger.
+- **Tex 3:** **Carbonation**: "Stir the ginger beer in a pitcher until it stops fizzing" has the same problem as the others.
+- **Acc 4:** Fine; a mule's ginger beer is here, flattened, and the ginger syrup restores the bite.
+- **Prac 3:** Ginger syrup plus flattening.
+- **Fix:** use the standard flattening step. Also ginger syrup 12 → 14 oz and cranberry juice cocktail 30 → 28 oz (sugar 13.1% → 14.0%, ABV unchanged at 10.2%, checked with `calc()`).
+
+### ALC-30 Elderflower Cucumber Gin Slush: keep
+- **Bal 4:** About 0.75% acid against 14.1% sugar.
+- **Clar 5:** Cucumber, elderflower and gin; clean and floral.
+- **Tex 5:** Strained.
+- **Acc 4:** No fixed spec; amounts add up.
+- **Prac 4:** St-Germain is pricey; any elderflower liqueur works.
+
+---
+
+## Set-level findings
+
+### 1. Spread targets: all met
+
+**Non-alcoholic**
+
+| Target | Found | Result |
+|---|---|---|
+| About 8 classics | 8: cherry limeade, blue raspberry, lemonade, watermelon, Arnold Palmer, virgin piña colada, strawberry lemonade, creamsicle | met |
+| At least 6 kid twins | 6, names match the plan's table | met |
+| At least 4 creamy frappés or milkshakes | 7 (NA-13, 15, 16, 17, 18, 19, 20) | met |
+| At least 3 coffee or tea, labeled caffeine | 4 (Arnold Palmer, Mocha, Vietnamese, Chai), all say "caffeine" | met |
+
+**Alcoholic**
+
+| Target | Found | Result |
+|---|---|---|
+| About 12 listed classics | All 12 present | met |
+| At least 8 sweet/fruity | About 10 (daiquiri, colada, mango marg, painkiller, frosé, hurricane, bellini, sangria, mezcal pineapple, blood orange) | met |
+| At least 8 tart/citrus | About 11 (margarita, mojito, paloma, lemon drop, limoncello, amaretto sour, bramble, mule, elderflower, mai tai, shandy) | met |
+| At least 4 creamy | 6 (colada, bushwhacker, horchata, toasted almond, grasshopper, eggnog) | met |
+| At least 3 coffee or nut | 5 (bushwhacker, espresso martini, toasted almond, amaretto sour, mai tai) | met |
+| At least 3 wine/prosecco/beer | 5 (frosé, Aperol spritz, shandy, sangria, bellini) | met |
+| At least 2 mezcal or aged tequila | 3 (mezcal pineapple, blood orange reposado, horchata reposado) | met |
+| At least 8 under 10% ABV | 12 | met |
+| At least 8 at 10–15% | 13 | met |
+| At least 4 Spiked Slush Max | 5 | met |
+
+**Soft note:** the plan asked for "about 18 new ones". Only about 8 are new creations (limoncello basil, mezcal pineapple, blood orange reposado, horchata reposado, eggnog, bramble slush, cranberry mule, elderflower cucumber). The other 10 non-listed recipes are established cocktails (Hurricane, Mai Tai, Espresso Martini, Long Island, Amaretto Sour, Toasted Almond, Grasshopper, Bellini, Sangria, Shandy). That's a reasonable reading of "new to the catalog", and these are crowd-pleasers, so I don't recommend changing it; just flagging it in case the user meant original recipes.
+
+### 2. Near-duplicates
+
+- **NA-2 Strawberry Lime vs NA-12 Strawberry Lemonade.** Both are strawberry plus citrus plus syrup. Keep both (one is a twin, one is a listed classic). To set them apart, make NA-12 the lemony one: use the lemon-zest syrup method from NA-9 for its 24 oz syrup.
+- **NA-1 Virgin Piña Colada vs NA-6 Pineapple Orange Coconut** (and ALC-3 vs ALC-6). Both pairs are pineapple plus cream of coconut, but all four are fixed by the plan (two classics and their twins). The orange and nutmeg are enough difference; no change.
+- **ALC-11 Lemon Drop vs ALC-17 Limoncello Basil.** Both are vodka and lemon. Basil and limoncello make the second herbal and candied-lemon; acceptable.
+- **Tequila-and-lime cluster:** margarita, mango margarita, blood orange reposado, paloma and mezcal pineapple are five lime-and-agave drinks out of 30. Each has its own fruit, so I'd keep them, but no more should be added.
+- Six alcoholic recipes land at exactly 10.2% ABV. That's not a problem, just a sign they were tuned to the same target.
+
+### 3. No-brown-liquor rule
+
+- **Violation: ALC-28 uses Chambord, which is made with cognac.** Fix given above.
+- **Loophole: ALC-14 says "Cointreau or orange curaçao".** Some curaçaos, including the one most often recommended for Mai Tais, are cognac-based. Fix given above.
+- **Loophole: ALC-27 "store-bought eggnog"** could be read as a pre-spiked bottle (several are whiskey-based). Fix given above.
+- **Checker gap (for the coordinator; I didn't touch code):** `BANNED` in `tools/slushies.js` doesn't include `chambord`, so the test passed it. Consider adding `chambord`. Also note that `BANNED` scans `i`, `d`, `no` and `de`, so writers can't name a banned bottle even as a warning ("not Grand Marnier"); they should phrase substitutions positively ("Cointreau or triple sec only").
+- **Checked and fine:** all rums (white, gold, dark, navy, spiced, RumChata), reposado and mezcal, Kahlúa (rum-based), Cointreau and triple sec, amaretto, crème de cacao, crème de menthe, peach schnapps, Aperol, Campari, sweet vermouth (fortified wine), limoncello, elderflower liqueur. Sangria correctly drops its traditional brandy for Cointreau, and the Amaretto Sour correctly swaps bourbon for vodka.
+
+### 4. Allergens and caffeine
+
+- **Covered well:** coconut (all six coconut recipes), dairy, tree nuts (Mai Tai orgeat, Amaretto Sour, Toasted Almond), eggs (eggnog), wheat/gluten (shandy, wafer topping), honey under age 1, kiwi sensitivity, grapefruit with medications (NA-28), caffeine-free root beer brands.
+- **Gaps:**
+  - ALC-9 Paloma: add the grapefruit-medication line NA-28 has.
+  - ALC-15 Espresso Martini: give a caffeine number (about 80 mg per glass); it's the most caffeinated drink in either file.
+  - NA-19 Vietnamese: update to about 100 mg after the brewing fix.
+  - NA-20 Chai: "about 25–45 mg depending on the brand".
+  - Food dyes: only Blue Raspberry mentions coloring. Grenadine, maraschino cherries, green crème de menthe and blue syrup all use dyes (Red 40, Blue 1, Yellow 5). Optional, one short line each, if anyone in the family avoids dyes.
+- **For the UI chat:** non-alcoholic slushies can appear in the side, breakfast and lunch pickers, which kids may browse. "Arnold Palmer" and "Vanilla Chai" don't sound caffeinated. A small "caffeine" chip on cards (driven by the same `CAFFEINE` regex the tool already uses) would prevent a surprise.
+
+### 5. Kid twins taste like their grown-up versions
+
+All six pairs pass. ALC-2/NA-2 (daiquiri) and ALC-4/NA-4 (mojito) are almost ingredient-for-ingredient, with rum swapped for water. Mango and Painkiller replace the orange liqueur or rum with OJ and water and keep the same fruit, citrus and garnish. The piña colada kid version adds coconut milk and is a bit creamier; the No-Rita adds limeade concentrate for the "margarita mix" taste. Both read as the same drink. The rims and garnishes match across pairs, which kids will notice.
+
+### 6. Pour sizes against ABV
+
+Most recipes pour about one standard drink (0.93–1.18). Eight pour more:
+
+| Recipe | ABV | Now | Std now | Change to | Std after | Servings after |
+|---|---|---|---|---|---|---|
+| ALC-16 Long Island | 17.4 | 5 oz | 1.45 | 4 oz | 1.16 | 23 |
+| ALC-12 Negroni | 13.9 | 6 oz | 1.39 | 5 oz | 1.16 | 18 |
+| ALC-14 Mai Tai | 16.5 | 5 oz | 1.38 | 4 oz | 1.10 | 23 |
+| ALC-11 Lemon Drop | 13.6 | 6 oz | 1.36 | 5 oz | 1.13 | 18 |
+| ALC-15 Espresso Martini | 16.2 | 5 oz | 1.35 | 4 oz | 1.08 | 23 |
+| ALC-13 Hurricane | 15.7 | 5 oz | 1.31 | 4 oz | 1.05 | 23 |
+| ALC-17 Limoncello Basil | 15.3 | 5 oz | 1.28 | 4 oz | 1.02 | 23 |
+| ALC-22 Red Sangria | 9.5 | 8 oz | 1.27 | 6 oz | 0.95 | 15 |
+
+**Rule of thumb for the writers:** under 9% → 8 oz; 9–12% → 6 oz; 12–15% → 5 oz; over 15% → 4 oz. Each change touches `s`, the "about N oz each" step and the `nu` serving count. The `no` line on the strong ones ("the pours are small on purpose") is true only after this change.
+
+### 7. Carbonation: one standard flattening step
+
+The plan's rule is that carbonation goes in flat. NA-15 Root Beer Float does this properly (whisk, then an hour in the fridge until no bubbles rise). Five alcoholic recipes only "stir gently until the bubbles die down": **ALC-10 (prosecco), ALC-16 (cola), ALC-21 (beer), ALC-23 (prosecco), ALC-29 (ginger beer).** Use this wording in all six:
+
+> Pour the [prosecco / beer / cola / ginger beer] slowly down the side of a large bowl (it will foam). Whisk gently for 1–2 minutes, then refrigerate it uncovered for at least 1 hour, stirring once or twice, until stirring raises no bubbles. Or open the bottles or cans and refrigerate them overnight. Carbonation must not go in the machine.
+
+(The machine-facts chat could not confirm a carbonation rule in the manual, so this follows the plan's precaution.)
+
+### 8. Hot ingredients
+
+The manual's safety text says not to add hot ingredients. Every syrup, tea and coffee is cooled before mixing, which is good. Two recipes heat a large share of the base and then allow only "at least 1 hour" to chill: **NA-16 Frozen Hot Chocolate** and **NA-27 Maple Cinnamon Cider**. Fixes are given above ("fridge-cold, at least 4 hours or overnight; never pour a warm base into the machine").
+
+### 9. Sugar-table values in `tools/slushies.js`
+
+Most values check out against typical labels and USDA data (simple and rich syrup by dissolved volume, agave, Torani syrups, cream of coconut, condensed milk, juices, sodas, Cointreau, Kahlúa, Aperol, Campari, limoncello, eggnog). Two are noticeably high:
+
+| Key | Table | Suggested | Why | Effect |
+|---|---|---|---|---|
+| `strawberry puree` | 2.2 g/oz | **1.5 g/oz** | USDA strawberries are about 4.9 g sugar per 100 g, which is 1.5 g per fl oz of purée. 2.2 is about 45% high. | Sugar drops about 1 point: NA-2 15.8 → 14.8, NA-12 16.1 → 15.3, ALC-2 14.8 → 13.9, ALC-7 13.7 → 13.3. All still fine. |
+| `vanilla ice cream` | 6.5 g/oz at density 0.85 | **about 5.3 g/oz** at 0.85 | 6.5 g/oz at 0.85 g/ml means 26% sugar by weight; vanilla ice cream is about 20–22%. | NA-13 15.6 → 14.4, NA-15 14.7 → 13.3, NA-17 15.3 → 14.0. Still fine. |
+
+A minor one: `heavy cream` at 0.4 g/oz is low (cream has about 3% lactose, about 0.9 g/oz), but no recipe uses it.
+
+**Ice cream volume:** the three ice cream recipes measure softened ice cream by the cup. Softened ice cream still holds a lot of air, so it melts down to noticeably less liquid, and the batch lands under 92 oz (probably 80–86 oz). That's safe for the machine (its minimum is about 24 oz) but gives fewer servings. Easy fix for NA-13, NA-15 and NA-17: after the whisking step, add "Top up with cold milk to 11 1/2 cups (92 oz)."
+
+### 10. Things a family might find confusing
+
+- **Preset names are unconfirmed.** Every alcoholic recipe says "Select Spiked Slush", and the NA ones name Slush, Frappé, Milkshake and Frozen Juice. The machine-facts chat found a snippet suggesting the US panel may read "Frozen Cocktail" and "Frozen Cocktail Max" instead. Someone with the machine should check the panel before merge; if it differs, it's a find-and-replace in both files plus `PRESETS_NA` and `PRESETS_ALC`.
+- **"Measure the purée including the water" steps** (NA-5, NA-17, and loosely ALC-5) are the most likely to go wrong in a real kitchen. Fixes are given above.
+- **Bottle and can counts** should match what the shopping list shows: NA-15's "two 2-liter bottles" is wrong; the others (Aperol one bottle, two bottles of rosé, red wine and prosecco, five beers, two cans of lemonade concentrate) check out.
+- **Lime and lemon counts are generous but fine** (about 1 oz per lime, 1 1/2 oz per lemon). Several recipes need 10–16 limes; a note in the README or `no` that bottled 100% lime juice works in a pinch would save a store run, though fresh is better.
