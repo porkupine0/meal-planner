@@ -12,8 +12,8 @@ const soft = (c, m) => { if (c) return console.log('ok  ', m); if (partial) { wa
 
 // 1. The math itself, against a hand-worked batch.
 { const r = { mix: [{ n: 'white rum', oz: 16, abv: 40, s: 'white rum' }, { n: 'strawberry purée', oz: 40, s: 'strawberry puree' }, { n: 'simple syrup', oz: 12, s: 'simple syrup' }, { n: 'lime juice', oz: 8, s: 'lime juice' }, { n: 'water', oz: 16, s: 'water' }] };
-  const c = T.calc(r); // 640 oz-% of ethanol / 92 oz = 6.96 -> 7.0; sugar 286.4 g / 2814.2 g = 10.18% -> 10.2
-  ok(c.oz === 92 && c.abv === 7.0 && c.sug === 10.2, `math: 92 oz, 7.0% ABV, 10.2% sugar (got ${c.oz}, ${c.abv}, ${c.sug})`);
+  const c = T.calc(r); // 640 oz-% of ethanol / 92 oz = 6.96 -> 7.0; sugar 258.4 g (purée 40 x 1.5) / 2814.2 g = 9.18% -> 9.2
+  ok(c.oz === 92 && c.abv === 7.0 && c.sug === 9.2, `math: 92 oz, 7.0% ABV, 9.2% sugar (got ${c.oz}, ${c.abv}, ${c.sug})`);
   ok(T.lineOz('2 cups (16 oz) white rum, 80-proof').oz[0] === 16 && T.lineOz('1 1/2 cups lime juice').other === 12 && T.lineOz('¾ cup simple syrup').other === 6, 'amounts on ingredient lines are read right');
   ok(T.BANNED.test('1 cup bourbon') && T.BANNED.test('Grand Marnier') && T.BANNED.test('Irish cream') && !T.BANNED.test('dark rum') && !T.BANNED.test('reposado tequila') && !T.BANNED.test('coffee liqueur') && !T.BANNED.test('amaretto'), 'brown-liquor rule: whiskey/brandy family out; rum, aged tequila, coffee and nut liqueurs in'); }
 
