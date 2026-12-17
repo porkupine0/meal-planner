@@ -1,6 +1,6 @@
 # Slushies numbers audit (Dec 17, 2026)
 
-**Status: 45 of 60 recipes audited so far.** Independent check of every number a family relies on, on `claude/slushies-int` at `c00d3e4`. No recipe or code file was edited; this document is the only output.
+**Status: 50 of 60 recipes audited so far.** Independent check of every number a family relies on, on `claude/slushies-int` at `c00d3e4`. No recipe or code file was edited; this document is the only output.
 
 ## What was checked and how
 
@@ -61,6 +61,11 @@
 | ALC-13 | Frozen Hurricane | 92 / 92 | 15.7 / 15.65 | 13.5 / 13.49 | 23×4 oz / 23.00, want 4 | 170 vs 171 (+0%); 17 g vs 17 g (+3%) | Spiked Slush Max | pass |
 | ALC-14 | Frozen Mai Tai | 92 / 92 | 16.5 / 16.52 | 14.8 / 14.82 | 23×4 oz / 23.00, want 4 | 180 vs 182 (-1%); 18 g vs 18 g (-2%) | Spiked Slush Max | **flag**: syrup line leaves 1/4 cup over |
 | ALC-15 | Espresso Martini Slush | 94 / 94 | 16.2 / 16.17 | 16.1 / 16.11 | 23×4 oz / 23.50, want 4 | 190 vs 189 (+0%); 20 g vs 20 g (-1%) | Spiked Slush Max | note: Kahlúa sugar; caffeine unverified |
+| ALC-16 | Frozen Long Island Iced Tea | 92 / 92 | 17.4 / 17.39 | 15 / 14.96 | 23×4 oz / 23.00, want 4 | 185 vs 189 (-2%); 18 g vs 18 g (-2%) | Spiked Slush Max | pass |
+| ALC-17 | Limoncello Basil Slush | 94 / 94 | 15.3 / 15.32 | 14.1 / 14.08 | 23×4 oz / 23.50, want 4 | 175 vs 174 (+1%); 18 g vs 18 g (+2%) | Spiked Slush Max | note: 15.3% is 0.2 over the preset line |
+| ALC-18 | Smoky Pineapple Mezcal Slush | 94 / 94 | 10.2 / 10.21 | 14.4 / 14.39 | 15×6 oz / 15.66, want 6 | 220 vs 220 (+0%); 28 g vs 28 g (+0%) | Spiked Slush | pass |
+| ALC-19 | Blood Orange Reposado Slush | 94 / 94 | 10.2 / 10.21 | 13.8 / 13.85 | 15×6 oz / 15.66, want 6 | 215 vs 215 (+0%); 27 g vs 27 g (+1%) | Spiked Slush | pass |
+| ALC-20 | Horchata Reposado Slush | 92 / 92 | 10.2 / 10.22 | 17.2 / 17.17 | 15×6 oz / 15.33, want 6 | 295 vs 294 (+0%); 33 g vs 33 g (+1%) | Spiked Slush | note: RumChata sugar; syrup yield |
 
 ## Flags and notes, with the exact correction
 
@@ -84,4 +89,10 @@ All numbers match. The `coffee liqueur` table entry (10.7 g/oz) looks low agains
 
 ### ALC-15 Espresso Martini Slush: note
 Numbers match. (1) `coffee liqueur` at 15 g/oz instead of 10.7 would give about 18.3% sugar instead of 16.1% (16 oz of it) and about 23 g carbs per serving instead of 20 (+13%, still inside 25%). (2) The `no` line says "about 80 mg caffeine per 4–5 oz glass". I could not verify it: it depends on the concentrate brand (24 oz of concentrate in a 94 oz batch is about 1 oz of concentrate per 4 oz glass), and many concentrates are about 30–40 mg per fl oz. Consider "about 40–80 mg depending on the concentrate".
+
+### ALC-17 Limoncello Basil Slush: note
+Numbers match (15.32% rounds to 15.3 → Spiked Slush Max, 4 oz pours). But 60-proof limoncello is a high-end bottle: Pallini and Luxardo are about 52–54 proof. With 52-proof limoncello the ABV is 13.96% (Spiked Slush, 5 oz pours). The `no` line already says a different proof changes the ABV; add to it: **"If your limoncello is under 59-proof, the batch drops below 15.1% ABV: use Spiked Slush and 5 oz pours."** (Threshold: 32 oz × L% + 12 oz × 40% ≥ 15.1% × 94 oz → L ≥ 29.8% ABV.)
+
+### ALC-20 Horchata Reposado Slush: note
+Numbers match. (1) `rumchata` is 9.0 g sugar/oz in the table; the search summary label is about 10 g sugars (16 g carbs) per 1.5 oz, i.e. 6.7 g/oz sugars, so sugar may be nearer 15.9% than 17.2% (and `nu` carbs, which use the sugar figure, are about 1–2 g low per serving). (2) Cinnamon syrup is simmered 5 minutes, so it yields a little under the stated 12 oz; add "top up with water to 1 1/2 cups (12 oz)". (3) `i[5]` vanilla (1 tsp, 0.17 oz) is not in `mix`; negligible.
 
