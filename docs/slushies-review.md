@@ -61,7 +61,23 @@ Each recipe gets 1–5 on five lines. 5 is best; for **texture**, 5 means low ri
 
 **Non-alcoholic totals: 23 keep, 7 fix, 0 replace.**
 
-<!-- ALC table is added in a later commit -->
+## Summary: alcoholic (30)
+
+"Std" is standard drinks per stated pour (0.6 fl oz alcohol each), from the recipe's `abv` and the pour in `s`.
+
+| # | Recipe | ABV | Pour | Std | Bal | Clar | Tex | Acc | Prac | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ALC-1 | Frozen Margarita | 10.2 | 6 oz | 1.02 | 5 | 5 | 5 | 4 | 4 | keep |
+| ALC-2 | Frozen Strawberry Daiquiri | 7.7 | 8 oz | 1.03 | 4 | 5 | 5 | 4 | 4 | keep |
+| ALC-3 | Frozen Piña Colada | 7.0 | 8 oz | 0.93 | 4 | 5 | 4 | 4 | 5 | keep |
+| ALC-4 | Frozen Mojito | 7.7 | 8 oz | 1.03 | 4 | 5 | 5 | 4 | 4 | keep |
+| ALC-5 | Mango Margarita Slush | 8.5 | 8 oz | 1.13 | 4 | 5 | 4 | 4 | 3 | keep |
+| ALC-6 | Painkiller Slush | 8.2 | 8 oz | 1.09 | 4 | 5 | 4 | 4 | 4 | keep |
+| ALC-7 | Frosé | 6.4 | 8 oz | 0.85 | 4 | 5 | 4 | 5 | 5 | keep |
+| ALC-8 | Bushwhacker Slush | 11.3 | 6 oz | 1.13 | 3 | 4 | 3 | 4 | 4 | **fix** |
+| ALC-9 | Frozen Paloma | 8.5 | 8 oz | 1.13 | 4 | 5 | 5 | 4 | 4 | keep |
+| ALC-10 | Frozen Aperol Spritz | 8.8 | 8 oz | 1.17 | 3 | 4 | 3 | 4 | 4 | **fix** |
+<!-- ALC-11..30 rows are added in later commits -->
 
 ---
 
@@ -301,3 +317,84 @@ Each recipe gets 1–5 on five lines. 5 is best; for **texture**, 5 means low ri
 - **Acc 4:** Amounts add up. The ginger syrup is simmered 10 minutes, so it comes out a little stronger than plain simple syrup; harmless.
 - **Prac 4:** Fine.
 - **Optional (more pear):** pear nectar 48 → 60 oz, ginger syrup 14 → 12 oz, water 22 → 12 oz. Sugar goes from 14.5% to 14.9% (checked with `calc()`).
+
+---
+
+## Per-recipe notes: alcoholic
+
+### ALC-1 Frozen Margarita: keep
+- **Bal 5:** About 0.75% acid against 14.6% sugar: bright, not too sweet, as promised.
+- **Clar 5:** Classic frozen margarita.
+- **Tex 5:** Clear; 10.2% ABV sits comfortably in Spiked Slush.
+- **Acc 4:** Tequila : Cointreau : lime is 3 : 1 : 2, a cross between the 2 : 1 : 1 classic and Tommy's (agave instead of most of the orange liqueur). The 40 oz of water stands in for blender ice, which is the right idea. Fine.
+- **Prac 4:** 12 limes.
+- **Twin check:** the No-Rita covers the orange note with OJ and the "margarita mix" taste with limeade concentrate. Close enough to feel like the same drink.
+
+### ALC-2 Frozen Strawberry Daiquiri: keep
+- **Bal 4:** About 0.7% acid against 14.8% sugar (about 13.9% with the corrected strawberry value; still fine with 7.7% ABV helping softness).
+- **Clar 5:** Strawberry daiquiri.
+- **Tex 5:** Strained, clear of seeds.
+- **Acc 4:** Per 8 oz glass: 1.6 oz rum, 0.9 oz lime, about 1.9 oz syrup. Sweeter than the 2 : 1 : 0.75 sour spec, which is standard for a frozen strawberry version.
+- **Prac 4:** Straining 2 1/2 lb strawberries.
+
+### ALC-3 Frozen Piña Colada: keep
+- **Bal 4:** 17.7% sugar is the sweetest of the fruit drinks, fine for a creamy one.
+- **Clar 5:** Piña colada.
+- **Tex 4:** Coconut fat plus high sugar; soft but should hold in Spiked Slush.
+- **Acc 4:** Rum : cream of coconut : pineapple is 1 : 1.1 : 3.4, in line with the Coco López ratio. 1.45 oz rum per glass is a bit lighter than the 2 oz classic pour, but that keeps it at one standard drink.
+- **Prac 5:** Easy.
+
+### ALC-4 Frozen Mojito: keep
+- **Bal 4:** About 0.9% acid against 13.6% sugar: lime-forward. Rum helps it stay soft.
+- **Clar 5:** Mojito, with real green mint flavor from the blended mint water.
+- **Tex 5:** Clear; soda only in the glass.
+- **Acc 4:** Close to the 2 : 1 : 0.75 spec once you account for the 1 : 1 syrup.
+- **Prac 4:** 14 limes and 3 packed cups of mint (about three supermarket clamshells). Say "about 3 bunches" so the shopping list is clear.
+
+### ALC-5 Mango Margarita Slush: keep
+- **Bal 4:** About 0.7% acid against 15.1% sugar.
+- **Clar 5:** Mango margarita.
+- **Tex 4:** Strained mango.
+- **Acc 4:** Fine for a modern classic with no fixed spec.
+- **Prac 3:** The mango wording is loose: the ingredient line asks for "4 1/2 cups (36 oz) mango purée", but step 2 blends "the mango" with the water as if starting from chunks. It also says 2 lb of frozen chunks, where the kid twin says 2 1/4 lb for the same 4 1/2 cups.
+- **Optional:** step 2 → "Blend the mango (about 2 1/4 lb chunks) until silky and strain; measure 4 1/2 cups. Stir in the water and the remaining ingredients …", and change "2 lb" to "2 1/4 lb" in the ingredient line.
+
+### ALC-6 Painkiller Slush: keep
+- **Bal 4:** Sweet and round (about 0.5% acid against 15.6% sugar), true to the drink.
+- **Clar 5:** Painkiller, with nutmeg.
+- **Tex 4:** Cream of coconut fat, handled well.
+- **Acc 4:** Rum : pineapple : OJ : cream of coconut is 1.5 : 4 : 1 : 1.2 against the Soggy Dollar 2 : 4 : 1 : 1. Slightly lighter on rum. Good.
+- **Prac 4:** Pusser's isn't stocked everywhere. Add "or any dark or gold rum (80-proof drops it to about 7.8% ABV)".
+
+### ALC-7 Frosé: keep
+- **Bal 4:** About 0.75% acid against 13.7% sugar (13.3% corrected).
+- **Clar 5:** Frosé.
+- **Tex 4:** 13.3% sugar plus 6.4% ABV is on the icy side of fine.
+- **Acc 5:** Per bottle of rosé this is nearly the widely copied Bon Appétit frosé (syrup, strawberries, lemon).
+- **Prac 5:** Easy.
+
+### ALC-8 Bushwhacker Slush: **fix**
+- **Bal 3:** 20.8% sugar is the highest in either file: cream of coconut, coffee liqueur and crème de cacao all stack sugar. With chocolate and coconut on top, it will read as cloying.
+- **Clar 4:** Chocolate-coffee-coconut milkshake, as named.
+- **Tex 3:** High sugar plus 11.3% ABV plus milk fat. My rough freezing-point estimate puts it at about the same "hard to freeze" level as a 15% ABV fruit slush, at the top of what Spiked Slush is meant for. Expect a soft, slow freeze, possibly the "ADD WATER" alert.
+- **Acc 4:** The Pensacola build (dark rum, Kahlúa, dark crème de cacao, cream of coconut, milk) is all there; it just runs heavier on milk than the 1 : 1 : 1 : 2 : 2 bar spec, which is fine for the machine.
+- **Prac 4:** Fine.
+- **Fix:** cream of coconut 16 → 12 oz, whole milk 40 → 44 oz. Sugar drops from 20.8% to 18.5%, ABV stays 11.3%, volume stays 92 oz (checked with `calc()`). Update the ingredient lines to "1 1/2 cups (12 oz) cream of coconut" and "5 1/2 cups (44 oz) cold whole milk".
+
+### ALC-9 Frozen Paloma: keep
+- **Bal 4:** About 1% acid against 16.2% sugar; the salt is a nice touch.
+- **Clar 5:** Paloma.
+- **Tex 5:** Clear; soda only on top.
+- **Acc 4:** Tequila to grapefruit is about 1 : 2.2, matching a fresh-juice paloma.
+- **Prac 4:** Fine.
+- **Optional:** add the grapefruit-medication note that NA-28 already has ("Grapefruit interacts with some medications, such as certain statins").
+
+### ALC-10 Frozen Aperol Spritz: **fix**
+- **Bal 3:** Only about 0.4% acid against 14.2% sugar. A spritz leans on bitterness, but freezing mutes bitterness, so this will taste flat and sweet. Most frozen spritz recipes add lemon.
+- **Clar 4:** Aperol spritz flavor and color.
+- **Tex 3:** **Carbonation.** "Stir it gently for a minute or two until the bubbles die down" will not flatten 50 oz of prosecco; it keeps releasing CO2 for an hour or more, more so as the auger churns it. The plan's rule is that carbonation goes in flat.
+- **Acc 4:** Prosecco : Aperol is 2 : 1, a little lighter on Aperol than the 3 : 2 spec. Fine.
+- **Prac 4:** Fine.
+- **Fix:**
+  - Orange juice 7 → 4 oz and add "1/4 cup plus 2 tbsp (3 oz) fresh lemon juice" (new `mix` item, `s: "lemon juice"`). Sugar 14.2% → 14.0%, ABV unchanged at 8.8%.
+  - Use the standard flattening step from the set-level findings.
