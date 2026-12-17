@@ -48,7 +48,20 @@ Each recipe gets 1–5 on five lines. 5 is best; for **texture**, 5 means low ri
 | NA-18 | Mocha Frappé | 4 | 5 | 4 | 4 | 5 | keep |
 | NA-19 | Vietnamese Coffee Frappé | 4 | 4 | 4 | 3 | 3 | **fix** |
 | NA-20 | Vanilla Chai Frappé | 4 | 4 | 4 | 4 | 5 | keep |
-<!-- NA-21..30 rows are added in a later commit -->
+| NA-21 | Cranberry Orange Slush | 4 | 4 | 5 | 4 | 5 | keep |
+| NA-22 | Peach Melba Slush | 4 | 4 | 4 | 4 | 3 | keep |
+| NA-23 | Tropical Punch Slush | 4 | 4 | 5 | 4 | 4 | keep |
+| NA-24 | Cucumber Melon Slush | 4 | 4 | 4 | 4 | 3 | keep |
+| NA-25 | Kiwi Apple Slush | 4 | 4 | 4 | 4 | 3 | keep |
+| NA-26 | Blueberry Pomegranate Slush | 4 | 4 | 4 | 4 | 4 | keep |
+| NA-27 | Maple Cinnamon Cider Slush | 4 | 5 | 3 | 4 | 4 | **fix** |
+| NA-28 | Ruby Grapefruit Honey Slush | 3 | 4 | 4 | 2 | 4 | **fix** |
+| NA-29 | Hibiscus Raspberry Slush | 4 | 4 | 4 | 4 | 4 | keep |
+| NA-30 | Ginger Pear Slush | 4 | 4 | 5 | 4 | 4 | keep |
+
+**Non-alcoholic totals: 23 keep, 7 fix, 0 replace.**
+
+<!-- ALC table is added in a later commit -->
 
 ---
 
@@ -208,3 +221,83 @@ Each recipe gets 1–5 on five lines. 5 is best; for **texture**, 5 means low ri
 - **Acc 4:** Fine.
 - **Prac 5:** Two store items and a syrup.
 - **Optional:** the caffeine figure is low. Tazo and Oregon Chai concentrates run roughly 45–95 mg per 8 oz of concentrate, so 40 oz ÷ 11 servings is about 20–45 mg. Change "about 25 mg" to "about 25–45 mg depending on the brand".
+
+### NA-21 Cranberry Orange Slush: keep
+- **Bal 4:** About 0.8% acid against 14.6% sugar: tart-sweet, holiday-bright.
+- **Clar 4:** Cranberry first, orange second. The zest syrup helps.
+- **Tex 5:** Clear juices.
+- **Acc 4:** Amounts add up.
+- **Prac 5:** Bottled juices plus a syrup.
+
+### NA-22 Peach Melba Slush: keep
+- **Bal 4:** About 0.9% acid against 15% sugar.
+- **Clar 4:** Peach with raspberry and vanilla reads as peach Melba. Raspberry is the louder fruit, so 12 oz is the right ceiling.
+- **Tex 4:** Two strained purées; raspberry seeds must all go (stated).
+- **Acc 4:** Fine.
+- **Prac 3:** Two purées to blend and strain plus nectar.
+- **Optional:** the description says "swirled with raspberry", but the raspberry is blended into the base. Change `de` to "Juicy peach blended with raspberry and a hint of vanilla …", or tell people to drizzle a spoon of extra raspberry purée into each glass.
+
+### NA-23 Tropical Punch Slush: keep
+- **Bal 4:** About 1% acid against 14.1% sugar; a little tart for "fruit punch", but frozen it reads as fresh.
+- **Clar 4:** Tropical punch, with guava and passion fruit giving it more character than the red-drink kind.
+- **Tex 5:** Clear nectars.
+- **Acc 4:** Amounts add up.
+- **Prac 4:** Passion fruit nectar is in the Hispanic aisle (Goya maracuyá) at most big stores, not every store. Add "or more guava nectar" as a fallback.
+
+### NA-24 Cucumber Melon Slush: keep
+- **Bal 4:** Low acid (about 0.55%) against 15.7% sugar, right for delicate melon.
+- **Clar 4:** Honeydew and cucumber, spa-water style. Depends heavily on a ripe melon.
+- **Tex 4:** Strained purée.
+- **Acc 4:** Amounts add up.
+- **Prac 3:** A whole honeydew and English cucumbers to blend and strain.
+- **Optional:** add "Taste the melon first: if it's bland, add up to 2 oz more syrup in place of the water."
+
+### NA-25 Kiwi Apple Slush: keep
+- **Bal 4:** About 0.95% acid against 15.5% sugar: sour-apple-candy territory, as described.
+- **Clar 4:** Apple juice is the bigger part (40 oz vs 24 oz kiwi), but kiwi is assertive enough to come through.
+- **Tex 4:** Strained.
+- **Acc 4:** Amounts add up; the "don't crack the seeds" tip is right.
+- **Prac 3:** Peeling 12 kiwis is tedious; suggest "halve and scoop with a spoon".
+- **Optional:** kiwi's green turns khaki next to amber apple juice within an hour. Say so in `de`, or use clear (filtered) apple juice and serve soon.
+
+### NA-26 Blueberry Pomegranate Slush: keep
+- **Bal 4:** About 1% acid against 14.9% sugar; tart and tannic, labeled "a little grown-up", which is honest.
+- **Clar 4:** Pomegranate leads.
+- **Tex 4:** Blueberry purée is thick with pectin and strains slowly, but it works.
+- **Acc 4:** Amounts add up.
+- **Prac 4:** Fine; the stain warning is useful.
+
+### NA-27 Maple Cinnamon Cider Slush: **fix**
+- **Bal 4:** Cider plus maple and a little lemon; sweet-leaning (about 0.5% acid to 14.9% sugar), right for a cozy drink.
+- **Clar 5:** Mulled cider, frozen.
+- **Tex 3:** **Hot-ingredient rule.** 84 oz of simmered cider "cooled completely" and then "chill until cold, at least 1 hour" won't be fridge-cold in an hour; that volume takes 4+ hours in a fridge.
+- **Acc 4:** Amounts add up.
+- **Prac 4:** Fresh cider is seasonal (roughly September–December in most US stores).
+- **Fix:** step 1 → "… simmer for 10 minutes, then take it off the heat. Let it cool to room temperature, strain out the spices and measure 10 1/2 cups." Step 2 → "Stir in the maple syrup and lemon juice. Refrigerate until fridge-cold, at least 4 hours or overnight. Never pour a warm base into the machine." Add to the ingredient line: "or 100% apple juice when cider isn't in season". Optional shortcut: mull only 3 cups of the cider and stir it into the other 7 1/2 cups cold, so it cools far faster.
+
+### NA-28 Ruby Grapefruit Honey Slush: **fix**
+- **Bal 3:** Grapefruit (about 1.3% acid) plus 4 oz lime gives roughly 1.1% acid against 15.1% sugar, the sourest ratio in the set, on top of grapefruit's bitterness. And because of the error below, the real batch has only 12.5% sugar, which is clearly too sour and will run icy.
+- **Clar 4:** Grapefruit and honey, as named.
+- **Tex 4:** Fine once fixed.
+- **Acc 2:** **The honey syrup amount is wrong.** "2 1/4 cups (18 oz) honey syrup (3/4 cup honey stirred with 3/4 cup warm water)": 3/4 cup + 3/4 cup is 1 1/2 cups, which is 12 oz, not 18. Following the line gives an 86 oz batch at 12.5% sugar (checked with `calc()`).
+- **Prac 4:** "Or bottled" needs a warning: many bottled "ruby red grapefruit" drinks are sweetened juice cocktails with about 25% more sugar.
+- **Fix:**
+  - Honey line → "2 1/4 cups (18 oz) honey syrup (1 1/8 cups honey stirred with 1 1/8 cups warm water)".
+  - Drop the lime: delete the lime line and change water 10 → 14 oz. Grapefruit doesn't need it. Sugar stays 15.1%, 92 oz.
+  - Grapefruit line → "… (fresh from about 8 grapefruits, or bottled 100% juice, not 'juice cocktail')".
+
+### NA-29 Hibiscus Raspberry Slush: keep
+- **Bal 4:** About 1% acid against 15.5% sugar; hibiscus is tart, and the syrup is sized for it.
+- **Clar 4:** Agua de jamaica with raspberry. The infusion (1 cup flowers to 5 1/2 cups water) is about twice the usual agua fresca strength, which is right once it's diluted and frozen.
+- **Tex 4:** Strained, clear.
+- **Acc 4:** Amounts add up.
+- **Prac 4:** Dried hibiscus is in the Hispanic aisle at most big stores.
+- **Optional:** hibiscus can lower blood pressure and is often avoided in pregnancy. A short line in `no` would be a kind touch.
+
+### NA-30 Ginger Pear Slush: keep
+- **Bal 4:** About 0.65% acid against 14.5% sugar.
+- **Clar 4:** Ginger leads; pear is gentle and could fade behind 22 oz of water.
+- **Tex 5:** Clear.
+- **Acc 4:** Amounts add up. The ginger syrup is simmered 10 minutes, so it comes out a little stronger than plain simple syrup; harmless.
+- **Prac 4:** Fine.
+- **Optional (more pear):** pear nectar 48 → 60 oz, ginger syrup 14 → 12 oz, water 22 → 12 oz. Sugar goes from 14.5% to 14.9% (checked with `calc()`).
