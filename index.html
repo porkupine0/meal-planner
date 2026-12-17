@@ -139,6 +139,10 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .iron-note small{color:var(--muted);font-size:13px}
 .iron-note.quiet{padding:7px 14px;color:var(--muted);font-size:13px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.flex-note{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted,inherit);margin:-6px 0 12px}
+.flex-panel{margin-bottom:14px}
+.flex-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line,#ddd)}
+.flex-row>span{flex:1;min-width:120px}
 .draft-note{background:var(--sun-soft);color:var(--ink);border-radius:var(--r);padding:10px 14px;margin-bottom:14px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
 .day{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;min-width:0}
@@ -572,12 +576,22 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-$
 const parseISO = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
 const fmtD = d => `${DOW[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}`;
+// Flexed weeks: settings.weekFlex (optional) maps a week's usual first day to how many days earlier (−) or later (+) it really
+// starts, so a holiday or a moved pickup day can shift a night or two between neighboring weeks. The week before ends the day before.
+// A week keeps its usual first day as its id; only the nights it covers change.
+const flexOf = startISO => { const k = Math.round(Number((S.settings.weekFlex || {})[startISO])); return Number.isFinite(k) && Math.abs(k) <= 6 ? k : 0; };
+function weekDates(start){
+  const from = flexOf(iso(start)), to = 6 + flexOf(iso(addDays(start, 7)));
+  if (to < from) return Array.from({length:7}, (_,i) => addDays(start,i)); // two phones flexed into each other: fall back to the usual week
+  return Array.from({length: to - from + 1}, (_,i) => addDays(start, from + i));
+}
 function weekStartDate(offset=0){
   const t = new Date(); t.setHours(0,0,0,0);
   const diff = (t.getDay() - S.settings.weekStart + 7) % 7;
-  return addDays(t, -diff + 7*offset);
+  let s = addDays(t, -diff); const ti = iso(t), ds = weekDates(s);
+  if (ti < iso(ds[0])) s = addDays(s, -7); else if (ti > iso(ds.at(-1))) s = addDays(s, 7); // today was moved into a neighboring week
+  return addDays(s, 7*offset);
 }
-const weekDates = start => Array.from({length:7}, (_,i) => addDays(start,i));
 // Iron week: optional settings ironStart/ironEvery/ironDays. Worked out from dates each time; nothing is stored on weeks.
 const ironCfg = () => { const s = S.settings; if (!s.ironStart || !/^\d{4}-\d{2}-\d{2}$/.test(s.ironStart)) return null;
   return {start: s.ironStart, every: Math.min(45, Math.max(20, Math.round(+s.ironEvery) || 28)), len: Math.min(10, Math.max(1, Math.round(+s.ironDays) || 5))}; };
@@ -1117,7 +1131,7 @@ async function initDb(){
 }
 function attachListeners(){
   const onErr = () => {};
-  db.doc('app/settings').onSnapshot(s => { baseDoc['app/settings'] = s.exists ? structuredClone(s.data()) : null; if (s.exists) { const sig = x => JSON.stringify([x.weekStart, x.pattern, x.busy]); const before = sig(S.settings); S.settings = {...structuredClone(DEFAULT_SETTINGS), ...structuredClone(s.data())}; upgradeSettings(); if (sig(S.settings) !== before) S.drafts = {}; } scheduleRender(); }, onErr);
+  db.doc('app/settings').onSnapshot(s => { baseDoc['app/settings'] = s.exists ? structuredClone(s.data()) : null; if (s.exists) { const sig = x => JSON.stringify([x.weekStart, x.pattern, x.busy, x.weekFlex]); const before = sig(S.settings); S.settings = {...structuredClone(DEFAULT_SETTINGS), ...structuredClone(s.data())}; upgradeSettings(); if (sig(S.settings) !== before) S.drafts = {}; } scheduleRender(); }, onErr);
   db.doc('app/walmart').onSnapshot(s => { baseDoc['app/walmart'] = s.exists ? structuredClone(s.data()) : null; S.walmart = s.exists ? structuredClone(s.data()) : {map:{}}; if (!S.walmart.map) S.walmart.map = {}; scheduleRender(); }, onErr);
   db.doc('app/fridge').onSnapshot(s => { baseDoc['app/fridge'] = s.exists ? structuredClone(s.data()) : null; S.fridge = s.exists ? structuredClone(s.data()) : {items:[]}; scheduleRender(); }, onErr);
   db.collection('overrides').onSnapshot(q => { for (const k of Object.keys(baseDoc)) if (k.startsWith('overrides/')) delete baseDoc[k]; for (const x of q.docs) baseDoc['overrides/' + x.id] = structuredClone(x.data()); collLoaded.overrides = true; S.overrides = Object.fromEntries(q.docs.map(x => [x.id, structuredClone(x.data())])); rebuildRecipes(); scheduleRender(); }, onErr);
@@ -1297,7 +1311,7 @@ function syncPanel(){
 // Field-level writes for the shared docs (settings, fridge, Walmart choices, recipe edits): send only what changed,
 // so two phones changing different things don't overwrite each other with a whole-doc copy.
 const baseDoc = {}, collLoaded = {}; // path -> the doc as last seen on the shared board (null = not there yet)
-const DIFF_MAPS = {'app/settings': ['pattern', 'busy'], 'app/walmart': ['stores', 'map']}, DIFF_LISTS = ['pantry', 'staples', 'items'];
+const DIFF_MAPS = {'app/settings': ['pattern', 'busy', 'weekFlex'], 'app/walmart': ['stores', 'map']}, DIFF_LISTS = ['pantry', 'staples', 'items'];
 function persistDiff(path, next){
   let seen = baseDoc[path]; // undefined: not loaded yet, null: not on the board yet
   if (seen === undefined && collLoaded[path.split('/')[0]]) seen = null; // its collection has loaded and this doc isn't in it
@@ -1306,8 +1320,9 @@ function persistDiff(path, next){
   const prev = seen || {};
   const J = x => JSON.stringify(x ?? null, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(q => [q, v[q]])) : v);
   const isMap = x => x && typeof x === 'object' && !Array.isArray(x), ops = [], rems = [];
+  // a map the board doesn't have yet (weekFlex the first time) is still sent key by key
   for (const k of new Set([...Object.keys(prev), ...Object.keys(next)])) {
-    const b = next[k], a = prev[k] ?? (DIFF_LISTS.includes(k) && Array.isArray(b) ? [] : undefined); if (J(a) === J(b)) continue;
+    const b = next[k], a = prev[k] ?? (DIFF_LISTS.includes(k) && Array.isArray(b) ? [] : (DIFF_MAPS[path] || []).includes(k) && isMap(b) ? {} : undefined); if (J(a) === J(b)) continue;
     if ((DIFF_MAPS[path] || []).includes(k) && isMap(a) && isMap(b)) { for (const s of new Set([...Object.keys(a), ...Object.keys(b)])) if (J(a[s]) !== J(b[s])) ops.push([[k, s], b[s]]); }
     else if (DIFF_LISTS.includes(k) && Array.isArray(a) && Array.isArray(b)) {
       const nm = x => x && typeof x === 'object' && x.name != null ? String(x.name) : J(x);
@@ -1437,12 +1452,10 @@ function writeWeek(prev, w){
 function buildDraft(start){
   const w = {start: iso(start), days:{}, checked:{}, extras:[], staplesOff:[], need:[]};
   const r = rng(hashStr(w.start));
-  for (const d of weekDates(start)) {
-    const cat = S.settings.pattern?.[d.getDay()] ?? '';
-    w.days[iso(d)] = {cat, rid:null, locked:false, side:null, busy: !!S.settings.busy?.[d.getDay()]};
-  }
+  for (const d of weekDates(start)) w.days[iso(d)] = blankDay(d);
   return w;
 }
+const blankDay = d => ({cat: S.settings.pattern?.[d.getDay()] ?? '', rid:null, locked:false, side:null, busy: !!S.settings.busy?.[d.getDay()]});
 function recentIds(startISO){
   const ids = new Set(); const st = parseISO(startISO);
   for (const [id, w] of Object.entries(S.weeks)) {
@@ -1616,11 +1629,16 @@ function pick(cat, w, dateISO, rand=Math.random, exclude=null){
 }
 // Undo for the last big change: keep a copy of this week (and the settings) from before it.
 let undoSnap = null;
-function snapshot(label, withSettings){ const id = iso(curStart()); undoSnap = {label, id, week: S.weeks[id] ? structuredClone(S.weeks[id]) : null, draft: S.drafts[id] ? structuredClone(S.drafts[id]) : null, settings: withSettings ? structuredClone(S.settings) : null}; }
+const snapWeek = id => ({id, week: S.weeks[id] ? structuredClone(S.weeks[id]) : null, draft: S.drafts[id] ? structuredClone(S.drafts[id]) : null});
+function snapshot(label, withSettings, ids){ undoSnap = {label, weeks: (ids || [iso(curStart())]).map(snapWeek), settings: withSettings ? structuredClone(S.settings) : null}; }
 function doUndo(){
   const u = undoSnap; if (!u) return; undoSnap = null;
-  if (u.week) { const prev = S.weeks[u.id]; S.weeks[u.id] = u.week; writeWeek(prev, u.week); } else { delete S.weeks[u.id]; removeDoc('weeks/' + u.id); if (u.draft) S.drafts[u.id] = u.draft; }
   if (u.settings) { S.settings = u.settings; saveSettings(); }
+  if (u.off != null) S.weekOffset = u.off;
+  for (const s of u.weeks) {
+    delete S.drafts[s.id];
+    if (s.week) { const prev = S.weeks[s.id]; S.weeks[s.id] = s.week; writeWeek(prev, s.week); } else { if (S.weeks[s.id]) { delete S.weeks[s.id]; removeDoc('weeks/' + s.id); } if (s.draft) S.drafts[s.id] = s.draft; }
+  }
   toastEl?.remove(); render(); toast('Undone');
 }
 function dropLeftoverLink(w, id){ const d = w.days[id]; if (!d || !d.from) return; const s = w.days[d.from];
@@ -1629,6 +1647,50 @@ function editWeek(fn){
   if (S.mode === 'db' && navigator.onLine !== false && !S.weeksFresh && isDraft(curStart())) { toast('Still checking the shared plan. Try again in a moment.'); return; }
   const start = curStart(); const w = structuredClone(getWeek(start));
   fn(w); commitWeek(w); render();
+}
+// Moving the line between two weeks (a holiday, a different pickup day). bISO is the later week's usual first day; delta −1 moves
+// the earlier week's last night into it, +1 gives its first night back. Planned dinners, notes and meals go with their night.
+function flexBlock(bISO, delta){
+  const B = parseISO(bISO), aISO = iso(addDays(B, -7)), k = flexOf(bISO), nk = k + delta;
+  if (Math.abs(nk) > 6 || 6 + nk < flexOf(aISO) || nk > 6 + flexOf(iso(addDays(B, 7)))) return 'Each week needs at least one night.';
+  const night = iso(addDays(B, delta < 0 ? nk : k));
+  if (night < iso(new Date())) return 'Nights that are already past stay where they are.';
+  return '';
+}
+function flexBoundary(bISO, delta){
+  if (S.mode === 'db' && navigator.onLine !== false && !S.weeksFresh) { toast('Still checking the shared plan. Try again in a moment.'); return; }
+  const why = flexBlock(bISO, delta); if (why) { toast(why); return; }
+  const B = parseISO(bISO), aISO = iso(addDays(B, -7)), k = flexOf(bISO), nk = k + delta;
+  const night = iso(addDays(B, delta < 0 ? nk : k)), [src, dst] = delta < 0 ? [aISO, bISO] : [bISO, aISO];
+  const viewed = iso(curStart()); snapshot('Week days changed', true, [aISO, bISO]); undoSnap.off = S.weekOffset;
+  const fx = S.settings.weekFlex = {...(S.settings.weekFlex || {})};
+  if (nk) fx[bISO] = nk; else delete fx[bISO]; // the map stays even when empty, so it's always synced key by key
+  saveSettings(); delete S.drafts[aISO]; delete S.drafts[bISO];
+  const has = d => d && (d.rid || d.sideText || d.b || d.l || d.note);
+  let moved = null, sw = null, dw = null;
+  if (S.weeks[src]) { sw = structuredClone(S.weeks[src]); moved = sw.days[night] || null; delete sw.days[night]; }
+  if (S.weeks[dst] || has(moved)) { dw = structuredClone(getWeek(parseISO(dst))); dw.days[night] = moved || dw.days[night] || blankDay(parseISO(night)); }
+  // a leftovers night can't point at a dinner in the other week any more, and that dinner goes back to a single batch
+  const ws = [sw, dw].filter(Boolean), lost = new Set();
+  for (const w of ws) for (const d of Object.values(w.days)) if (d.from && !w.days[d.from]) { lost.add(d.from); delete d.from; }
+  for (const w of ws) for (const id of lost) if (w.days[id]?.scale === 2 && !Object.values(w.days).some(x => x.from === id)) w.days[id].scale = 1;
+  for (const w of ws) commitWeek(w);
+  S.weekOffset += Math.round((parseISO(viewed) - curStart()) / (7 * 864e5)); // stay on the week you were looking at
+  const nm = DOWL[parseISO(night).getDay()];
+  render(); toast(dst === viewed ? `${nm} is now part of this week` : `${nm} moved to the ${dst > viewed ? 'next' : 'previous'} week`, true);
+}
+// The "Change days" line under the week: how many nights this trip covers, and the controls to move one in or out.
+function flexBar(start, dates){
+  const s = iso(start), n = iso(addDays(start, 7)), flexed = flexOf(s) || flexOf(n);
+  const line = `<div class="flex-note"><span>${dates.length} night${dates.length > 1 ? 's' : ''}${flexed ? ' · days changed for this week' : ''}</span><button class="linkbtn" data-act="flexopen" aria-expanded="${!!S.flexOpen}">${S.flexOpen ? 'Done' : 'Change days'}</button></div>`;
+  if (!S.flexOpen) return line;
+  const f = dates[0], l = dates.at(-1), d = x => `${DOW[x.getDay()]} ${MON[x.getMonth()]} ${x.getDate()}`;
+  const btn = (b, delta, label, what) => { const why = flexBlock(b, delta); return `<button class="btn sm" data-act="flex" data-b="${b}" data-d="${delta}" ${why ? `disabled title="${esc(why)}"` : ''} aria-label="${esc(what)}">${label}</button>`; };
+  const prev = addDays(f, -1), next = addDays(l, 1);
+  return line + `<section class="panel flex-panel"><h3>Which nights does this week cover?</h3>
+    <p class="muted" style="margin:0 0 10px;font-size:14px">For a holiday or a different pickup day, move a night to or from the week next to it. Its dinner and groceries go with it.</p>
+    <div class="flex-row"><span>Starts <b>${d(f)}</b></span>${btn(s, -1, `${I.chev}Add ${DOW[prev.getDay()]}`, `Start this week on ${d(prev)}, taking that night from the week before`)}${btn(s, 1, `Drop ${DOW[f.getDay()]}`, `Move ${d(f)} to the week before`)}</div>
+    <div class="flex-row"><span>Ends <b>${d(l)}</b></span>${btn(n, -1, `Drop ${DOW[l.getDay()]}`, `Move ${d(l)} to next week`)}${btn(n, 1, `Add ${DOW[next.getDay()]}${I.chevr}`, `End this week on ${d(next)}, taking that night from next week`)}</div></section>`;
 }
 
 // ---------- render ----------
@@ -1643,10 +1705,10 @@ const VITC_RE = /\b(bell peppers?|sweet peppers?|peppers|broccoli|tomato(?:es)?|
 function ironBanner(dates){
   if (!ironCfg()) return '';
   const today = iso(new Date()), ids = dates.map(iso);
-  if (ids[6] < today) return '';
+  if (ids.at(-1) < today) return '';
   const rem = ids.filter(id => id >= today && isIronDay(id));
   if (!rem.length) {
-    const nxt = Array.from({length: 7}, (_, i) => iso(addDays(dates[6], i + 1)));
+    const nxt = Array.from({length: 7}, (_, i) => iso(addDays(dates.at(-1), i + 1)));
     return nxt.some(isIronDay) ? `<div class="iron-note quiet">🥩 Iron week next week, starting ${DOWL[parseISO(nxt.find(isIronDay)).getDay()]}</div>` : '';
   }
   const dn = id => DOWL[parseISO(id).getDay()];
@@ -1678,7 +1740,7 @@ function renderTabs(){
 function maybeAutoNext(){
   if (S.autoChecked || S.mode === 'loading' || (S.mode === 'db' && !S.weeksLoaded)) return;
   S.autoChecked = true;
-  const left = 7 - Math.round((new Date().setHours(0,0,0,0) - weekStartDate(0)) / 864e5);
+  const left = Math.round((weekDates(weekStartDate(0)).at(-1) - new Date().setHours(0,0,0,0)) / 864e5) + 1;
   if (S.weekOffset === 0 && isDraft(weekStartDate(0)) && left <= 2) { S.weekOffset = 1; S.autoNext = true; }
 }
 function render(){
@@ -1744,10 +1806,11 @@ function viewSetup(start, w, label, dates){
   const fr = S.fridge.items || [];
   return `<div class="section-h weekbar">
       <div class="weeknav"><button class="btn icon" data-act="wk" data-n="-1" aria-label="Previous week">${I.chev}</button>
-      <div class="weekrange"><small>${esc(label)} · not planned yet</small>${MON[dates[0].getMonth()]} ${dates[0].getDate()} – ${dates[0].getMonth()!==dates[6].getMonth()?MON[dates[6].getMonth()]+' ':''}${dates[6].getDate()}</div>
+      <div class="weekrange"><small>${esc(label)} · not planned yet</small>${MON[dates[0].getMonth()]} ${dates[0].getDate()} – ${dates[0].getMonth()!==dates.at(-1).getMonth()?MON[dates.at(-1).getMonth()]+' ':''}${dates.at(-1).getDate()}</div>
       <button class="btn icon" data-act="wk" data-n="1" aria-label="Next week">${I.chevr}</button></div>
       ${S.weekOffset!==0?`<div class="plan-actions"><button class="btn" data-act="wk0">This week</button></div>`:''}</div>
     ${S.autoNext && S.weekOffset === 1 ? `<div class="draft-note">This week is almost over, so here's next week. <button class="linkbtn" data-act="wk0">Plan the rest of this week instead</button></div>` : ''}
+    ${flexBar(start, dates)}
     ${ironBanner(dates)}
     <div class="setup">
       <section class="panel"><div class="label">Step 1</div><h3>What needs to be used up?</h3>
@@ -1868,7 +1931,7 @@ function viewPlan(){
   }).join('');
   return `<div class="section-h weekbar">
       <div class="weeknav"><button class="btn icon" data-act="wk" data-n="-1" aria-label="Previous week">${I.chev}</button>
-      <div class="weekrange"><small>${esc(weekLabel())}</small>${MON[dates[0].getMonth()]} ${dates[0].getDate()} – ${dates[0].getMonth()!==dates[6].getMonth()?MON[dates[6].getMonth()]+' ':''}${dates[6].getDate()}</div>
+      <div class="weekrange"><small>${esc(weekLabel())}</small>${MON[dates[0].getMonth()]} ${dates[0].getDate()} – ${dates[0].getMonth()!==dates.at(-1).getMonth()?MON[dates.at(-1).getMonth()]+' ':''}${dates.at(-1).getDate()}</div>
       <button class="btn icon" data-act="wk" data-n="1" aria-label="Next week">${I.chevr}</button></div>
       <div class="plan-actions">
         ${S.weekOffset!==0?`<button class="btn" data-act="wk0">This week</button>`:''}
@@ -1881,6 +1944,7 @@ function viewPlan(){
           <button class="btn ghost" data-act="history">${I.book}History and stats</button>
           <button class="btn ghost" data-act="replan">${I.trash}Start this week over</button></div></details>
       </div></div>
+    ${flexBar(start, dates)}
     ${ironBanner(dates)}
     ${tonightCard(w)}
     ${tomorrowCard(w)}
@@ -2652,7 +2716,7 @@ function walmartModel(m){
 const wmBtn = (key, name, parts) => { const p = wmPick(key, name, parts); const on = !!p; return `<button class="wm-btn ${on?'on':''}" data-act="wmset" data-key="${esc(key)}" data-name="${esc(name)}" title="${on ? esc(p.label || 'Change the Walmart product') : 'Choose the Walmart product'}">${on ? (p.auto ? (/^Great Value/.test(p.label) ? 'Great Value ✓' : 'Default ✓') : 'Walmart ✓') : '+ Walmart'}</button>`; };
 function viewGrocery(){
   const start = curStart(); const dates = weekDates(start);
-  if (isDraft(start)) return `<div class="g-wrap"><div class="section-h"><div><div class="label">${MON[dates[0].getMonth()]} ${dates[0].getDate()} – ${MON[dates[6].getMonth()]} ${dates[6].getDate()}</div><h1>Grocery list</h1></div></div>
+  if (isDraft(start)) return `<div class="g-wrap"><div class="section-h"><div><div class="label">${MON[dates[0].getMonth()]} ${dates[0].getDate()} – ${MON[dates.at(-1).getMonth()]} ${dates.at(-1).getDate()}</div><h1>Grocery list</h1></div></div>
     <div class="empty">This week isn't planned yet. Plan it first and the list builds itself.<div style="margin-top:12px"><button class="btn primary" data-view="plan">${I.plan}Plan this week</button></div></div></div>`;
   const m = groceryModel(); const w = m.w; const ch = w.checked || {};
   const edit = !!S.wmEdit; const done = [];
@@ -2682,7 +2746,7 @@ function viewGrocery(){
   const wm = walmartModel(m); const n = wm.mapped.length;
   const left = m.remaining;
   const t = new Date(); const midweek = groceryFrom({...w, listAll: false});
-  return `<div class="g-wrap"><div class="section-h"><div><div class="label">${m.from ? `${esc(fmtD(parseISO(m.from)))} – ${MON[dates[6].getMonth()]} ${dates[6].getDate()}` : `${MON[dates[0].getMonth()]} ${dates[0].getDate()} – ${MON[dates[6].getMonth()]} ${dates[6].getDate()}`} · ${planned + (m.slotMeals || 0)} meal${planned + (m.slotMeals || 0) === 1 ? '' : 's'}</div><h1>Grocery list</h1></div>
+  return `<div class="g-wrap"><div class="section-h"><div><div class="label">${m.from ? `${esc(fmtD(parseISO(m.from)))} – ${MON[dates.at(-1).getMonth()]} ${dates.at(-1).getDate()}` : `${MON[dates[0].getMonth()]} ${dates[0].getDate()} – ${MON[dates.at(-1).getMonth()]} ${dates.at(-1).getDate()}`} · ${planned + (m.slotMeals || 0)} meal${planned + (m.slotMeals || 0) === 1 ? '' : 's'}</div><h1>Grocery list</h1></div>
     <div class="row"><button class="btn" data-act="copylist" ${m.total?'':'disabled'}>${I.share}Send list</button></div></div>
     ${(() => { const ents = groceryEntries(m).filter(e => !e.checked); const nS = ents.filter(e => e.store === 'sams').length, nW = ents.length - nS;
       // In the store the list comes first: one compact row for ordering, and a sticky bar with progress and the store filter.
@@ -2716,7 +2780,7 @@ function viewGrocery(){
 }
 function menuText(){
   const start = curStart(); const w = getWeek(start); const dates = weekDates(start);
-  const lines = [`${MEALS.some(([k]) => mealOn(k)) ? 'Meals' : 'Dinners'} ${MON[dates[0].getMonth()]} ${dates[0].getDate()}–${MON[dates[6].getMonth()]} ${dates[6].getDate()}`];
+  const lines = [`${MEALS.some(([k]) => mealOn(k)) ? 'Meals' : 'Dinners'} ${MON[dates[0].getMonth()]} ${dates[0].getDate()}–${MON[dates.at(-1).getMonth()]} ${dates.at(-1).getDate()}`];
   for (const d of dates) { const day = w.days[iso(d)] || {}; const r = day.rid && S.byId[day.rid]; const side = day.side && S.byId[day.side];
     const nc = NOCOOK.find(n => n[0] === day.cat);
     const extra = daySlots(day).map(x => `${x.label}: ${x.r ? x.r.n : x.t}`);
@@ -2734,7 +2798,7 @@ function groceryText(only){
   const ents = groceryEntries(m).filter(e => !e.checked);
   const line = e => `☐ ${e.name}${e.qty ? ` (${e.qty})` : ''}${e.packs > 1 ? ` — buy ${e.packs}` : ''}${e.opt ? ' (optional)' : ''}`;
   const d0 = m.from ? parseISO(m.from) : dates[0];
-  const range = `${MON[d0.getMonth()]} ${d0.getDate()}–${MON[dates[6].getMonth()]} ${dates[6].getDate()}`;
+  const range = `${MON[d0.getMonth()]} ${d0.getDate()}–${MON[dates.at(-1).getMonth()]} ${dates.at(-1).getDate()}`;
   const sams = ents.filter(e => e.store === 'sams');
   if (only === 'sams') return [`Sam's Club list ${range}`, '', ...sams.map(line)].join('\n');
   const lines = [`Groceries ${range}`];
@@ -3383,6 +3447,8 @@ document.addEventListener('click', async e => {
     }
     case 'wk': S.weekOffset += +t.dataset.n; return render();
     case 'wk0': S.weekOffset = 0; return render();
+    case 'flexopen': S.flexOpen = !S.flexOpen; return render();
+    case 'flex': return flexBoundary(t.dataset.b, +t.dataset.d);
     case 'generate': { let res; editWeek(w => { res = generateWeek(w, {unlockedOnly: true}); }); window.scrollTo(0,0); if ((S.fridge.items||[]).length) useUpToast(res); else toast('Your week is planned'); return; }
     case 'planhand': editWeek(()=>{}); return;
     case 'replan': { if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = 'Tap again to clear this week'; return; } snapshot('Week cleared'); const id = iso(curStart()); const old = S.weeks[id]; delete S.weeks[id]; removeDoc('weeks/' + id); S.drafts[id] = buildDraft(curStart()); if (old) for (const [k,d] of Object.entries(old.days||{})) if (S.drafts[id].days[k]) { S.drafts[id].days[k].cat = d.cat; S.drafts[id].days[k].busy = !!d.busy; } render(); toast('Week cleared', true); return; }
@@ -3534,7 +3600,7 @@ document.addEventListener('change', e => {
   if (t.dataset.pantry) { S.settings.pantry[+t.dataset.pantry].on = t.checked; saveSettings(); return render(); }
   if (t.dataset.pattern) { S.settings.pattern = {...S.settings.pattern, [t.dataset.pattern]: t.value}; S.drafts = {}; saveSettings(); return; }
   if (t.dataset.plan) { const rid = t.dataset.plan; const dayId = t.value; if (!dayId) return; editWeek(w => { const d = w.days[dayId]; d.rid = rid; d.locked = true; if (!d.cat || NOCOOK.some(n=>n[0]===d.cat)) d.cat = 'any'; }); toast(`Planned for ${fmtD(parseISO(dayId))}`); return; }
-  if (t.id === 'ws') { S.settings.weekStart = +t.value; S.drafts = {}; migrateWeekStart(+t.value); saveSettings(); S.weekOffset = 0; toast(`Weeks now start on ${DOWL[+t.value]}. Your planned meals moved to match.`); return render(); }
+  if (t.id === 'ws') { S.settings.weekStart = +t.value; S.drafts = {}; delete S.settings.weekFlex; migrateWeekStart(+t.value); saveSettings(); S.weekOffset = 0; toast(`Weeks now start on ${DOWL[+t.value]}. Your planned meals moved to match.`); return render(); }
   if (t.id === 'nr') { S.settings.noRepeat = +t.value; saveSettings(); return; }
   if (t.id === 'fam') { S.settings.family = +t.value; saveSettings(); toast(+t.value ? `Recipes are sized for ${t.value}` : 'Recipes stay as written'); return render(); }
   if (t.id === 'iron-start') { S.settings.ironStart = t.value || null; saveSettings(); return render(); }
@@ -3615,11 +3681,11 @@ async function boot(){
   else if (FB_CONFIG.apiKey) startFirebase();
 }
 // For automated checks only: ?debug exposes the internals.
-if (/[?&]debug\b/.test(location.search)) window.__T = {ironBanner, ironCfg, isIronDay, ironNext, ironScore, ironTier, inCat, plannable, menuText, daySlots, proteinNote, proteinOf, tileEmoji, nuOf, S, asLeanBeef, parseIngredient, ingOf, cleanName, whiteSwap, swapsList, fitsDay, reminder, groceryModel, groceryEntries, walmartModel, wmDefault, wmPick, packsFor, editWeek, getWeek, curStart, pick, generateWeek, render, scaleLine, aisleOf, FB, setFb: v => { fb = v; }};
+if (/[?&]debug\b/.test(location.search)) window.__T = {weekDates, flexOf, flexBoundary, ironBanner, ironCfg, isIronDay, ironNext, ironScore, ironTier, inCat, plannable, menuText, daySlots, proteinNote, proteinOf, tileEmoji, nuOf, S, asLeanBeef, parseIngredient, ingOf, cleanName, whiteSwap, swapsList, fitsDay, reminder, groceryModel, groceryEntries, walmartModel, wmDefault, wmPick, packsFor, editWeek, getWeek, curStart, pick, generateWeek, render, scaleLine, aisleOf, FB, setFb: v => { fb = v; }};
 boot();
 // ---------- updates (GitHub Pages) ----------
 // Home-screen apps keep running an old copy, so check for a newer version when the app is opened or brought back.
-const APP_VERSION = '2026-12-17.1';
+const APP_VERSION = '2026-12-17.2';
 let updateShown = false;
 let lastCheck = 0;
 async function checkForUpdate(){

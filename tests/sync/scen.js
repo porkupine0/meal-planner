@@ -158,4 +158,23 @@ SC['leftover-link-vs-fridge'] = async ({ A, B, R }) => {
   await par(() => setSel(A, `[data-lofrom="${sel[0]}"]`, sel[1]), add, 600); await H.quiesce(R);
   const lost = []; if (week(R).days[sel[0]].from !== sel[1]) lost.push('leftover link'); if (!(R.store['app/fridge']?.items || []).some(x => x.name === 'cooked rice')) lost.push('fridge item'); return { lost };
 };
+// Flexed weeks: one phone moves Thursday into next week while the other checks off groceries.
+SC['flex-vs-shopping'] = async ({ A, B, R }) => {
+  await go(A, 'plan'); await go(B, 'grocery'); const cks = shuffle(await keys(B, '[data-check]')).slice(0, 4);
+  await par(() => click(A, '[data-act="flex"][data-b="2026-11-20"][data-d="-1"]').catch(() => A.ev(() => __T.flexBoundary('2026-11-20', -1))), () => seq(cks.map(k => () => click(B, q(k))), [80, 250]), 500); await H.quiesce(R);
+  const w = week(R), lost = missing(Object.keys(w.checked || {}), cks);
+  if ((R.store['app/settings'].weekFlex || {})['2026-11-20'] !== -1) lost.push('weekFlex');
+  if (w.days['2026-11-19']) lost.push('Thu still in this week');
+  for (const P of [A, B]) if (await P.ev(() => __T.weekDates(__T.curStart()).length) !== 6) lost.push(P.name + ' still shows 7 nights');
+  return { lost };
+};
+// Both phones flex different weeks at once: both changes are kept (weekFlex is synced key by key).
+SC['flex-both'] = async ({ A, B, R }) => {
+  await go(A, 'plan'); await go(B, 'plan');
+  await par(() => A.ev(() => __T.flexBoundary('2026-11-20', -1)), () => B.ev(() => { __T.S.weekOffset = 1; __T.flexBoundary('2026-11-27', -1); }), 600); await H.quiesce(R);
+  const f = R.store['app/settings'].weekFlex || {}, lost = [];
+  if (f['2026-11-20'] !== -1) lost.push('A flex'); if (f['2026-11-27'] !== -1) lost.push('B flex');
+  for (const P of [A, B]) { const g = await P.ev(() => __T.S.settings.weekFlex || {}); if (g['2026-11-20'] !== -1 || g['2026-11-27'] !== -1) lost.push(P.name + ' sees ' + JSON.stringify(g)); }
+  return { lost };
+};
 module.exports = { SC, PROFILES, WID };

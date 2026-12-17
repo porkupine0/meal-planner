@@ -4,6 +4,8 @@ Not fixed yet, from the bug sweep:
 - Changing the week start day on one phone while the other phone is checking off items can lose some of those check-offs (rare; changing it re-dates the week).
 - Offline cold start: the Firebase SDK is not cached, so a first open with no signal runs in local mode.
 - The service worker never refreshes index.html on a slow connection, so the update banner can loop.
+- Tests: `tests/meals-smoke.js` fails on the last night of a week (the app opens next week, then the week-start step sends it back to this week, so the night it planned isn't on screen). `tests/sync/h.js` defaults to `fbmock2.js`, which isn't in the repo; run the sync tests with `MOCKFILE=fbmock2f.js`. The `meal-vs-reroll` sync scenario crashes on start (seen Dec 17).
+- Change days: there's no one-tap "back to the usual week"; undo it with the opposite Add / Drop. Changing the week start day clears all changed days.
 
 Walmart: about 130 names have no default on purpose (alcohol, fish, starters, non-product names) or have no confirmed product (hummus, French onion dip, ground veal, protein powder).
 
