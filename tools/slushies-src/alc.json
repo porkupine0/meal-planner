@@ -16,8 +16,8 @@
    "5 cups (40 oz) cold water",
    "Optional garnish: lime wheels and coarse salt for the rims"
   ],
-  "d": "Make the agave syrup: whisk the agave nectar with the warm water until smooth, then chill it until cold.\n\nJuice the limes and strain out the seeds and pulp.\n\nStir the tequila, Cointreau, lime juice, agave syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. For salted rims, run a lime wedge around each glass and dip it in coarse salt before filling. Add a lime wheel (optional).",
-  "no": "10.2% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it.",
+  "d": "Make the agave syrup: whisk the agave nectar with the warm water until smooth, then chill it until cold.\n\nJuice the limes and strain out the seeds and pulp.\n\nStir the tequila, Cointreau, lime juice, agave syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. For salted rims, run a lime wedge around each glass and dip it in coarse salt before filling. Add a lime wheel (optional).",
+  "no": "10.2% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it.",
   "de": "Blanco tequila, Cointreau and plenty of fresh lime: the classic frozen margarita, bright and not too sweet.",
   "src": "Added by Claude",
   "u": "",
@@ -28,7 +28,7 @@
   "sl": "alc",
   "abv": 10.2,
   "sug": 14.6,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "tw": "No-Rita Lime Slush",
   "mix": [
    {
@@ -82,8 +82,8 @@
    "1/2 cup plus 2 tbsp (5 oz) cold water",
    "Optional garnish: lime wheels and whole strawberries"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nBlend the strawberries until completely smooth, press through a fine strainer to remove the seeds, and measure 5 cups.\n\nStir the purée, rum, lime juice, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Garnish with a lime wheel or a strawberry on the rim (optional).",
-  "no": "7.7% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nBlend the strawberries until completely smooth, press through a fine strainer to remove the seeds, and measure 5 cups.\n\nStir the purée, rum, lime juice, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Garnish with a lime wheel or a strawberry on the rim (optional).",
+  "no": "7.7% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it.",
   "de": "Ripe strawberries, white rum and fresh lime, blended smooth and frozen to a soft, spoonable slush.",
   "src": "Added by Claude",
   "u": "",
@@ -94,7 +94,7 @@
   "sl": "alc",
   "abv": 7.7,
   "sug": 13.9,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "tw": "Strawberry Lime Slush",
   "mix": [
    {
@@ -146,8 +146,8 @@
    "1/2 cup (4 oz) fresh lime juice (about 4 limes)",
    "Optional garnish: pineapple wedges and maraschino cherries"
   ],
-  "d": "Stir the cream of coconut in its can until smooth (it separates as it sits), then measure.\n\nWhisk the cream of coconut with about 2 cups of the pineapple juice until no lumps remain, then whisk in the rest of the juice, the rum and the lime juice. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Garnish with a pineapple wedge and a cherry (optional).",
-  "no": "7.0% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. Contains coconut.",
+  "d": "Stir the cream of coconut in its can until smooth (it separates as it sits), then measure.\n\nWhisk the cream of coconut with about 2 cups of the pineapple juice until no lumps remain, then whisk in the rest of the juice, the rum and the lime juice. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Garnish with a pineapple wedge and a cherry (optional).",
+  "no": "7.0% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. Contains coconut.",
   "de": "Pineapple, cream of coconut and white rum: the creamy beach-bar classic, straight from the machine.",
   "src": "Added by Claude",
   "u": "",
@@ -158,7 +158,7 @@
   "sl": "alc",
   "abv": 7,
   "sug": 17.7,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "tw": "Virgin Piña Colada Slush",
   "mix": [
    {
@@ -204,8 +204,8 @@
    "4 3/4 cups (38 oz) mint water (cold water blended with 1 packed cup mint leaves, then strained)",
    "Optional to finish: club soda and mint sprigs"
   ],
-  "d": "Make the mint syrup: stir the sugar into the hot water until dissolved, add the mint leaves, steep 20 minutes, strain, then chill until cold.\n\nMake the mint water: blend the cold water with the mint leaves for 30 seconds and pour through a fine strainer. This gives the slush its fresh green flavor.\n\nStir the rum, lime juice, mint syrup and mint water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Top each glass with a splash of club soda and a mint sprig (optional).",
-  "no": "7.7% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it.",
+  "d": "Make the mint syrup: stir the sugar into the hot water until dissolved, add the mint leaves, steep 20 minutes, strain, then chill until cold.\n\nMake the mint water: blend the cold water with the mint leaves for 30 seconds and pour through a fine strainer. This gives the slush its fresh green flavor.\n\nStir the rum, lime juice, mint syrup and mint water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Top each glass with a splash of club soda and a mint sprig (optional).",
+  "no": "7.7% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it.",
   "de": "Fresh mint, lime and white rum, frozen into a cool, green slush with a splash of soda on top.",
   "src": "Added by Claude",
   "u": "",
@@ -216,7 +216,7 @@
   "sl": "alc",
   "abv": 7.7,
   "sug": 13.6,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "tw": "Mint Limeade Slush",
   "mix": [
    {
@@ -264,8 +264,8 @@
    "2 cups (16 oz) cold water",
    "Optional garnish: Tajín or chile-lime salt for the rims, and lime wheels"
   ],
-  "d": "Make the agave syrup: whisk the agave nectar with the warm water until smooth, then chill it until cold.\n\nBlend the mango (about 2 1/4 lb chunks) until silky, press through a fine strainer to catch any strings, and measure 4 1/2 cups. Stir in the water and the remaining ingredients in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. For chile-lime rims, run a lime wedge around each glass and dip it in Tajín before filling (optional).",
-  "no": "8.5% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it.",
+  "d": "Make the agave syrup: whisk the agave nectar with the warm water until smooth, then chill it until cold.\n\nBlend the mango (about 2 1/4 lb chunks) until silky, press through a fine strainer to catch any strings, and measure 4 1/2 cups. Stir in the water and the remaining ingredients in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. For chile-lime rims, run a lime wedge around each glass and dip it in Tajín before filling (optional).",
+  "no": "8.5% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it.",
   "de": "Ripe mango, blanco tequila and lime with a chile-lime rim: a fruity margarita that tastes like summer.",
   "src": "Added by Claude",
   "u": "",
@@ -276,7 +276,7 @@
   "sl": "alc",
   "abv": 8.5,
   "sug": 15.1,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "tw": "Mango Lime Slush",
   "mix": [
    {
@@ -335,8 +335,8 @@
    "1 3/4 cups (14 oz) cream of coconut, such as Coco López (stir the can well before measuring)",
    "Optional garnish: freshly grated nutmeg and orange wedges"
   ],
-  "d": "Stir the cream of coconut in its can until smooth, then measure.\n\nWhisk the cream of coconut with about 2 cups of the pineapple juice until no lumps remain, then whisk in the rest of the pineapple juice, the orange juice and the rum. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Grate fresh nutmeg over each glass and add an orange wedge (optional).",
-  "no": "8.2% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. Contains coconut.",
+  "d": "Stir the cream of coconut in its can until smooth, then measure.\n\nWhisk the cream of coconut with about 2 cups of the pineapple juice until no lumps remain, then whisk in the rest of the pineapple juice, the orange juice and the rum. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Grate fresh nutmeg over each glass and add an orange wedge (optional).",
+  "no": "8.2% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. Contains coconut.",
   "de": "Navy rum, pineapple, orange and cream of coconut under a dusting of nutmeg: the British Virgin Islands classic, frozen.",
   "src": "Added by Claude",
   "u": "",
@@ -347,7 +347,7 @@
   "sl": "alc",
   "abv": 8.2,
   "sug": 15.6,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "tw": "Pineapple Orange Coconut Slush",
   "mix": [
    {
@@ -393,8 +393,8 @@
    "1/2 cup plus 2 tbsp (5 oz) fresh lemon juice (about 3 lemons)",
    "Optional garnish: strawberry halves or lemon twists"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nBlend the strawberries until completely smooth, press through a fine strainer to remove the seeds, and measure 2 1/4 cups.\n\nStir the rosé, strawberry purée, syrup and lemon juice together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Garnish with a strawberry half or a lemon twist (optional).",
-  "no": "6.4% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nBlend the strawberries until completely smooth, press through a fine strainer to remove the seeds, and measure 2 1/4 cups.\n\nStir the rosé, strawberry purée, syrup and lemon juice together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Garnish with a strawberry half or a lemon twist (optional).",
+  "no": "6.4% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it.",
   "de": "Dry rosé, strawberries and a squeeze of lemon, frozen into the pink slush that made frosé famous.",
   "src": "Added by Claude",
   "u": "",
@@ -405,7 +405,7 @@
   "sl": "alc",
   "abv": 6.4,
   "sug": 13.3,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "dry rosé wine",
@@ -451,8 +451,8 @@
    "5 1/2 cups (44 oz) cold whole milk",
    "Optional garnish: chocolate syrup for the glasses and freshly grated nutmeg"
   ],
-  "d": "Stir the cream of coconut in its can until smooth, then measure.\n\nWhisk the cream of coconut with 1 cup of the milk until smooth, then whisk in the rest of the milk, the rum, coffee liqueur and crème de cacao. Keep it cold in the fridge until you fill the machine.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Swirl a little chocolate syrup inside each glass before filling and finish with grated nutmeg (optional).",
-  "no": "11.3% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. Contains dairy and coconut. Coffee liqueur has a little caffeine.",
+  "d": "Stir the cream of coconut in its can until smooth, then measure.\n\nWhisk the cream of coconut with 1 cup of the milk until smooth, then whisk in the rest of the milk, the rum, coffee liqueur and crème de cacao. Keep it cold in the fridge until you fill the machine.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Swirl a little chocolate syrup inside each glass before filling and finish with grated nutmeg (optional).",
+  "no": "11.3% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. Contains dairy and coconut. Coffee liqueur has a little caffeine.",
   "de": "Dark rum, coffee liqueur, chocolate and coconut: the Pensacola beach-bar milkshake for grown-ups.",
   "src": "Added by Claude",
   "u": "",
@@ -463,7 +463,7 @@
   "sl": "alc",
   "abv": 11.3,
   "sug": 18.5,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "dark rum",
@@ -518,8 +518,8 @@
    "1/4 tsp kosher salt",
    "Optional to finish: grapefruit soda, grapefruit wedges and coarse salt for the rims"
   ],
-  "d": "Make the agave syrup: whisk the agave nectar with the warm water until smooth, then chill it until cold.\n\nJuice the grapefruit and limes and strain out the seeds and pulp.\n\nStir the tequila, juices, agave syrup, water and salt together in a large pitcher until the salt dissolves. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Salt the rims if you like, top with a splash of grapefruit soda and add a grapefruit wedge (optional).",
-  "no": "8.5% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. Grapefruit interacts with some medications, such as certain statins.",
+  "d": "Make the agave syrup: whisk the agave nectar with the warm water until smooth, then chill it until cold.\n\nJuice the grapefruit and limes and strain out the seeds and pulp.\n\nStir the tequila, juices, agave syrup, water and salt together in a large pitcher until the salt dissolves. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Salt the rims if you like, top with a splash of grapefruit soda and add a grapefruit wedge (optional).",
+  "no": "8.5% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. Grapefruit interacts with some medications, such as certain statins.",
   "de": "Pink grapefruit, blanco tequila and lime with a pinch of salt: Mexico's favorite highball, frozen.",
   "src": "Added by Claude",
   "u": "",
@@ -530,7 +530,7 @@
   "sl": "alc",
   "abv": 8.5,
   "sug": 16.2,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "blanco tequila",
@@ -582,8 +582,8 @@
    "1 1/2 cups (12 oz) simple syrup (1 cup sugar dissolved in the same amount of hot water, cooled)",
    "Optional to finish: club soda or more prosecco, orange half-wheels and green olives"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nPour the prosecco slowly down the side of a large bowl (it will foam). Whisk gently for 1–2 minutes, then refrigerate it uncovered for at least 1 hour, stirring once or twice, until stirring raises no bubbles. Or open the bottles and refrigerate them overnight. Carbonation must not go in the machine.\n\nStir in the Aperol, orange juice, lemon juice and syrup. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Top each glass with a splash of club soda or fresh prosecco and add an orange half-wheel, plus a green olive on a pick if you like it Venetian-style (optional).",
-  "no": "8.8% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. The prosecco is flattened before it goes in; carbonation must not go in the machine.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nPour the prosecco slowly down the side of a large bowl (it will foam). Whisk gently for 1–2 minutes, then refrigerate it uncovered for at least 1 hour, stirring once or twice, until stirring raises no bubbles. Or open the bottles and refrigerate them overnight. Carbonation must not go in the machine.\n\nStir in the Aperol, orange juice, lemon juice and syrup. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Top each glass with a splash of club soda or fresh prosecco and add an orange half-wheel, plus a green olive on a pick if you like it Venetian-style (optional).",
+  "no": "8.8% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. The prosecco is flattened before it goes in; carbonation must not go in the machine.",
   "de": "Aperol and prosecco with a little orange, frozen into a bittersweet sunset-orange slush.",
   "src": "Added by Claude",
   "u": "",
@@ -594,7 +594,7 @@
   "sl": "alc",
   "abv": 8.8,
   "sug": 14,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "Aperol",
@@ -647,8 +647,8 @@
    "3 cups (24 oz) cold water",
    "Optional garnish: sugar for the rims and lemon twists"
   ],
-  "d": "Make the lemon syrup: zest 2 lemons into the hot water, stir in the sugar until it dissolves, steep 15 minutes, strain, then chill until cold.\n\nJuice the lemons and strain out the seeds.\n\nStir the vodka, Cointreau, lemon juice, lemon syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 5 oz each. For sugared rims, run a lemon wedge around each glass and dip it in sugar before filling. Add a lemon twist (optional).",
-  "no": "13.6% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it.",
+  "d": "Make the lemon syrup: zest 2 lemons into the hot water, stir in the sugar until it dissolves, steep 15 minutes, strain, then chill until cold.\n\nJuice the lemons and strain out the seeds.\n\nStir the vodka, Cointreau, lemon juice, lemon syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 5 oz each. For sugared rims, run a lemon wedge around each glass and dip it in sugar before filling. Add a lemon twist (optional).",
+  "no": "13.6% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it.",
   "de": "Vodka, Cointreau and lots of fresh lemon in a sugar-rimmed glass: sweet-tart and seriously lemony.",
   "src": "Added by Claude",
   "u": "",
@@ -659,7 +659,7 @@
   "sl": "alc",
   "abv": 13.6,
   "sug": 15.7,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "vodka",
@@ -713,8 +713,8 @@
    "1 1/2 cups (12 oz) cold water",
    "Optional garnish: orange peels or half-wheels"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nStir the gin, Campari, vermouth, orange juice, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 5 oz each. Twist an orange peel over each glass to release its oil, then drop it in (optional).",
-  "no": "13.9% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nStir the gin, Campari, vermouth, orange juice, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 5 oz each. Twist an orange peel over each glass to release its oil, then drop it in (optional).",
+  "no": "13.9% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it.",
   "de": "Gin, Campari and sweet vermouth, softened with fresh orange: a bittersweet, grown-up slush.",
   "src": "Added by Claude",
   "u": "",
@@ -725,7 +725,7 @@
   "sl": "alc",
   "abv": 13.9,
   "sug": 15.3,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "gin",
@@ -787,8 +787,8 @@
    "3/4 cup (6 oz) simple syrup (1/2 cup sugar dissolved in the same amount of hot water, cooled)",
    "Optional garnish: orange wheels and maraschino cherries"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nStir both rums, the passion fruit nectar, orange juice, lime juice, grenadine and syrup together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Garnish with an orange wheel and a cherry on a pick (optional).",
-  "no": "15.7% ABV (Spiked Slush Max), worked out from the proofs listed; a bottle at a different proof changes it. This is a strong one; the pours are small on purpose.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nStir both rums, the passion fruit nectar, orange juice, lime juice, grenadine and syrup together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Garnish with an orange wheel and a cherry on a pick (optional).",
+  "no": "15.7% ABV (Spiked Max), worked out from the proofs listed; a bottle at a different proof changes it. This is a strong one; the pours are small on purpose.",
   "de": "Light and dark rum with passion fruit, orange, lime and grenadine: the New Orleans party drink, frozen and strong.",
   "src": "Added by Claude",
   "u": "",
@@ -799,7 +799,7 @@
   "sl": "alc",
   "abv": 15.7,
   "sug": 13.5,
-  "preset": "Spiked Slush Max",
+  "preset": "Spiked Max",
   "mix": [
    {
     "n": "light rum",
@@ -866,8 +866,8 @@
    "2 1/4 cups (18 oz) cold water",
    "Optional garnish: mint sprigs and spent lime shells"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely. Measure out 1 1/4 cups (10 oz) and save the rest.\n\nStir both rums, the Cointreau, lime juice, orgeat, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Garnish with a spent lime shell and a big sprig of mint, slapped first to wake it up (optional).",
-  "no": "16.5% ABV (Spiked Slush Max), worked out from the proofs listed; a bottle at a different proof changes it. Contains almond (orgeat). This is a strong one; the pours are small on purpose.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely. Measure out 1 1/4 cups (10 oz) and save the rest.\n\nStir both rums, the Cointreau, lime juice, orgeat, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Garnish with a spent lime shell and a big sprig of mint, slapped first to wake it up (optional).",
+  "no": "16.5% ABV (Spiked Max), worked out from the proofs listed; a bottle at a different proof changes it. Contains almond (orgeat). This is a strong one; the pours are small on purpose.",
   "de": "Aged rum, fresh lime, orange liqueur and almond orgeat, with a dark-rum backbone: the real tiki classic, no pineapple needed.",
   "src": "Added by Claude",
   "u": "",
@@ -878,7 +878,7 @@
   "sl": "alc",
   "abv": 16.5,
   "sug": 14.8,
-  "preset": "Spiked Slush Max",
+  "preset": "Spiked Max",
   "mix": [
    {
     "n": "aged gold rum",
@@ -945,8 +945,8 @@
    "Pinch of kosher salt",
    "Optional garnish: whole coffee beans"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nMeasure the cold-brew concentrate. If you use espresso instead, brew it ahead and chill it until cold; hot coffee must never go in the machine.\n\nStir the vodka, coffee liqueur, coffee, syrup, water and salt together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Float three coffee beans on each glass (optional).",
-  "no": "16.2% ABV (Spiked Slush Max), worked out from the proofs listed; a bottle at a different proof changes it. Has caffeine: about 40–80 mg per 4–5 oz glass depending on the cold brew, up to a cup of coffee. This is a strong one; the pours are small on purpose.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nMeasure the cold-brew concentrate. If you use espresso instead, brew it ahead and chill it until cold; hot coffee must never go in the machine.\n\nStir the vodka, coffee liqueur, coffee, syrup, water and salt together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Float three coffee beans on each glass (optional).",
+  "no": "16.2% ABV (Spiked Max), worked out from the proofs listed; a bottle at a different proof changes it. Has caffeine: about 40–80 mg per 4–5 oz glass depending on the cold brew, up to a cup of coffee. This is a strong one; the pours are small on purpose.",
   "de": "Vodka, coffee liqueur and strong cold espresso, frozen into a rich, bittersweet after-dinner slush.",
   "src": "Added by Claude",
   "u": "",
@@ -957,7 +957,7 @@
   "sl": "alc",
   "abv": 16.2,
   "sug": 16.1,
-  "preset": "Spiked Slush Max",
+  "preset": "Spiked Max",
   "mix": [
    {
     "n": "vodka",
@@ -1013,8 +1013,8 @@
    "2 1/2 cups (20 oz) cola, flattened first (see the steps)",
    "Optional to finish: a splash of fresh cola and lemon wedges"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nPour the cola slowly down the side of a large bowl (it will foam). Whisk gently for 1–2 minutes, then refrigerate it uncovered for at least 1 hour, stirring once or twice, until stirring raises no bubbles. Or open the bottles or cans and refrigerate them overnight. Carbonation must not go in the machine.\n\nStir in the five spirits, lemon juice and syrup. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Top with a splash of fresh cola for color and add a lemon wedge (optional).",
-  "no": "17.4% ABV (Spiked Slush Max), worked out from the proofs listed; a bottle at a different proof changes it. This is a strong one; the pours are small on purpose. No tea in it, despite the name.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nPour the cola slowly down the side of a large bowl (it will foam). Whisk gently for 1–2 minutes, then refrigerate it uncovered for at least 1 hour, stirring once or twice, until stirring raises no bubbles. Or open the bottles or cans and refrigerate them overnight. Carbonation must not go in the machine.\n\nStir in the five spirits, lemon juice and syrup. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Top with a splash of fresh cola for color and add a lemon wedge (optional).",
+  "no": "17.4% ABV (Spiked Max), worked out from the proofs listed; a bottle at a different proof changes it. This is a strong one; the pours are small on purpose. No tea in it, despite the name.",
   "de": "Vodka, gin, rum, tequila and Cointreau with lemon and a splash of cola: the five-spirit classic, frozen and fearless.",
   "src": "Added by Claude",
   "u": "",
@@ -1025,7 +1025,7 @@
   "sl": "alc",
   "abv": 17.4,
   "sug": 15,
-  "preset": "Spiked Slush Max",
+  "preset": "Spiked Max",
   "mix": [
    {
     "n": "vodka",
@@ -1099,8 +1099,8 @@
    "3 1/4 cups plus 2 tbsp (27 oz) basil water (cold water blended with 1/2 packed cup basil leaves, then strained)",
    "Optional garnish: basil leaves and lemon wheels"
   ],
-  "d": "Make the basil syrup: stir the sugar into the hot water until dissolved, add the basil, steep 15 minutes, strain, then chill until cold.\n\nMake the basil water: blend the cold water with the basil for 30 seconds and pour through a fine strainer.\n\nStir the limoncello, vodka, lemon juice, basil syrup and basil water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Garnish with a small basil leaf and a lemon wheel (optional).",
-  "no": "15.3% ABV (Spiked Slush Max), worked out from the proofs listed; a bottle at a different proof changes it. This is a strong one; the pours are small on purpose.",
+  "d": "Make the basil syrup: stir the sugar into the hot water until dissolved, add the basil, steep 15 minutes, strain, then chill until cold.\n\nMake the basil water: blend the cold water with the basil for 30 seconds and pour through a fine strainer.\n\nStir the limoncello, vodka, lemon juice, basil syrup and basil water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Garnish with a small basil leaf and a lemon wheel (optional).",
+  "no": "15.3% ABV (Spiked Max), worked out from the proofs listed; a bottle at a different proof changes it. This is a strong one; the pours are small on purpose.",
   "de": "Limoncello and vodka with fresh lemon and sweet basil: an Amalfi-coast lemon ice with a kick.",
   "src": "Added by Claude",
   "u": "",
@@ -1111,7 +1111,7 @@
   "sl": "alc",
   "abv": 15.3,
   "sug": 14.1,
-  "preset": "Spiked Slush Max",
+  "preset": "Spiked Max",
   "mix": [
    {
     "n": "limoncello",
@@ -1166,8 +1166,8 @@
    "Optional: 1 jalapeño, sliced, to steep in the agave syrup for a little heat",
    "Optional garnish: Tajín or chile-lime salt for the rims, and pineapple wedges"
   ],
-  "d": "Make the agave syrup: whisk the agave nectar with the warm water until smooth. For a spicy version, steep the sliced jalapeño in it for 20 minutes, then strain. Chill until cold.\n\nStir the mezcal, Cointreau, pineapple juice, lime juice, agave syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. For chile-lime rims, run a lime wedge around each glass and dip it in Tajín before filling. Add a pineapple wedge (optional).",
-  "no": "10.2% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it.",
+  "d": "Make the agave syrup: whisk the agave nectar with the warm water until smooth. For a spicy version, steep the sliced jalapeño in it for 20 minutes, then strain. Chill until cold.\n\nStir the mezcal, Cointreau, pineapple juice, lime juice, agave syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. For chile-lime rims, run a lime wedge around each glass and dip it in Tajín before filling. Add a pineapple wedge (optional).",
+  "no": "10.2% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it.",
   "de": "Smoky mezcal meets sweet pineapple and sharp lime, with a chile-lime rim: tropical, smoky and bright.",
   "src": "Added by Claude",
   "u": "",
@@ -1178,7 +1178,7 @@
   "sl": "alc",
   "abv": 10.2,
   "sug": 14.4,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "mezcal",
@@ -1239,8 +1239,8 @@
    "Pinch of kosher salt",
    "Optional garnish: blood orange wheels"
   ],
-  "d": "Make the agave syrup: whisk the agave nectar with the warm water until smooth, then chill it until cold.\n\nJuice the blood oranges and limes and strain out the seeds and pulp.\n\nStir the tequila, Cointreau, juices, agave syrup, water and salt together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Garnish with a blood orange wheel (optional).",
-  "no": "10.2% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. Blood oranges are in season from about December to April; regular orange juice works the rest of the year.",
+  "d": "Make the agave syrup: whisk the agave nectar with the warm water until smooth, then chill it until cold.\n\nJuice the blood oranges and limes and strain out the seeds and pulp.\n\nStir the tequila, Cointreau, juices, agave syrup, water and salt together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Garnish with a blood orange wheel (optional).",
+  "no": "10.2% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. Blood oranges are in season from about December to April; regular orange juice works the rest of the year.",
   "de": "Ruby blood orange and lime with mellow reposado tequila: a winter-citrus margarita with real depth.",
   "src": "Added by Claude",
   "u": "",
@@ -1251,7 +1251,7 @@
   "sl": "alc",
   "abv": 10.2,
   "sug": 13.8,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "reposado tequila",
@@ -1311,8 +1311,8 @@
    "1 tsp vanilla extract",
    "Optional garnish: ground cinnamon and cinnamon sticks"
   ],
-  "d": "Make the cinnamon syrup: simmer the sugar, water and cinnamon sticks for 5 minutes, strain, then chill it until cold. Measure 1 1/2 cups (12 oz), topping up with water if it cooked down.\n\nWhisk the condensed milk with 1 cup of the milk until smooth, then whisk in the rest of the milk, the RumChata, tequila, cinnamon syrup and vanilla. Keep it cold in the fridge until you fill the machine.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Dust each glass with ground cinnamon and add a cinnamon stick (optional).",
-  "no": "10.2% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. Contains dairy (RumChata, milk and condensed milk).",
+  "d": "Make the cinnamon syrup: simmer the sugar, water and cinnamon sticks for 5 minutes, strain, then chill it until cold. Measure 1 1/2 cups (12 oz), topping up with water if it cooked down.\n\nWhisk the condensed milk with 1 cup of the milk until smooth, then whisk in the rest of the milk, the RumChata, tequila, cinnamon syrup and vanilla. Keep it cold in the fridge until you fill the machine.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Dust each glass with ground cinnamon and add a cinnamon stick (optional).",
+  "no": "10.2% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. Contains dairy (RumChata, milk and condensed milk).",
   "de": "Cinnamon, vanilla and creamy RumChata with smooth reposado tequila: horchata, frozen and spiked.",
   "src": "Added by Claude",
   "u": "",
@@ -1323,7 +1323,7 @@
   "sl": "alc",
   "abv": 10.2,
   "sug": 17.2,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "RumChata",
@@ -1375,8 +1375,8 @@
    "1/2 cup (4 oz) fresh lemon juice (about 3 lemons)",
    "Optional garnish: orange or lemon wheels"
   ],
-  "d": "Pour the beer slowly down the side of a large bowl (it will foam). Whisk gently for 1–2 minutes, then refrigerate it uncovered for at least 1 hour, stirring once or twice, until stirring raises no bubbles. Or open the bottles and refrigerate them overnight. Carbonation must not go in the machine.\n\nStir in the thawed lemonade concentrate (still cold), vodka and lemon juice until smooth. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Garnish with an orange or lemon wheel (optional).",
-  "no": "5.7% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. Contains wheat and gluten (beer). A splash of vodka keeps it inside the machine's range even with a lighter beer. The beer is flattened before it goes in; carbonation must not go in the machine.",
+  "d": "Pour the beer slowly down the side of a large bowl (it will foam). Whisk gently for 1–2 minutes, then refrigerate it uncovered for at least 1 hour, stirring once or twice, until stirring raises no bubbles. Or open the bottles and refrigerate them overnight. Carbonation must not go in the machine.\n\nStir in the thawed lemonade concentrate (still cold), vodka and lemon juice until smooth. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Garnish with an orange or lemon wheel (optional).",
+  "no": "5.7% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. Contains wheat and gluten (beer). A splash of vodka keeps it inside the machine's range even with a lighter beer. The beer is flattened before it goes in; carbonation must not go in the machine.",
   "de": "Belgian-style wheat beer and lemonade, frozen: the lightest pour on the list and a perfect patio sipper.",
   "src": "Added by Claude",
   "u": "",
@@ -1387,7 +1387,7 @@
   "sl": "alc",
   "abv": 5.7,
   "sug": 14.6,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "wheat beer",
@@ -1434,8 +1434,8 @@
    "2 1/2 cups plus 2 tbsp (21 oz) cinnamon-orange syrup (1 3/4 cups sugar dissolved in 1 3/4 cups hot water with 1 cinnamon stick and 2 strips orange peel, strained and cooled)",
    "Optional garnish: diced apple, orange slices and berries"
   ],
-  "d": "Make the syrup: stir the sugar into the hot water with the cinnamon stick and orange peel until dissolved, steep 15 minutes, strain, then chill until cold.\n\nStir the wine, Cointreau, orange juice, lemon juice and syrup together in a large pitcher. Chill until cold. Pick a soft, fruity red: big tannic wines taste harsh when frozen.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Spoon a little diced apple, orange and a few berries on top of each glass (optional).",
-  "no": "9.5% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it.",
+  "d": "Make the syrup: stir the sugar into the hot water with the cinnamon stick and orange peel until dissolved, steep 15 minutes, strain, then chill until cold.\n\nStir the wine, Cointreau, orange juice, lemon juice and syrup together in a large pitcher. Chill until cold. Pick a soft, fruity red: big tannic wines taste harsh when frozen.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Spoon a little diced apple, orange and a few berries on top of each glass (optional).",
+  "no": "9.5% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it.",
   "de": "Fruity Spanish red wine with orange, lemon and orange liqueur, frozen with a whisper of cinnamon.",
   "src": "Added by Claude",
   "u": "",
@@ -1446,7 +1446,7 @@
   "sl": "alc",
   "abv": 9.5,
   "sug": 14.8,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "dry red wine",
@@ -1499,8 +1499,8 @@
    "1/4 cup (2 oz) fresh lemon juice (about 1 lemon)",
    "Optional to finish: a splash of fresh prosecco, peach slices and a few raspberries"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nBlend the peaches until silky, press through a fine strainer and measure 3 1/2 cups; stir in the lemon juice so the purée stays bright.\n\nPour the prosecco slowly down the side of a large bowl (it will foam). Whisk gently for 1–2 minutes, then refrigerate it uncovered for at least 1 hour, stirring once or twice, until stirring raises no bubbles. Or open the bottles and refrigerate them overnight. Carbonation must not go in the machine.\n\nStir the flat prosecco, peach purée, schnapps and syrup together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Top each glass with a splash of fresh prosecco and add a peach slice or a couple of raspberries (optional).",
-  "no": "5.9% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. The prosecco is flattened before it goes in; carbonation must not go in the machine.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nBlend the peaches until silky, press through a fine strainer and measure 3 1/2 cups; stir in the lemon juice so the purée stays bright.\n\nPour the prosecco slowly down the side of a large bowl (it will foam). Whisk gently for 1–2 minutes, then refrigerate it uncovered for at least 1 hour, stirring once or twice, until stirring raises no bubbles. Or open the bottles and refrigerate them overnight. Carbonation must not go in the machine.\n\nStir the flat prosecco, peach purée, schnapps and syrup together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Top each glass with a splash of fresh prosecco and add a peach slice or a couple of raspberries (optional).",
+  "no": "5.9% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. The prosecco is flattened before it goes in; carbonation must not go in the machine.",
   "de": "Ripe peach purée and prosecco with a touch of peach schnapps: the Venetian brunch classic, frozen.",
   "src": "Added by Claude",
   "u": "",
@@ -1511,7 +1511,7 @@
   "sl": "alc",
   "abv": 5.9,
   "sug": 14,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "prosecco",
@@ -1564,8 +1564,8 @@
    "4 cups (32 oz) cold water",
    "Optional garnish: orange half-wheels and maraschino or Luxardo cherries"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nJuice the lemons and strain out the seeds.\n\nStir the amaretto, vodka, lemon juice, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Garnish with an orange half-wheel and a cherry on a pick (optional).",
-  "no": "11.7% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. Tree nuts: many amarettos are made with almonds (Disaronno uses apricot kernels); check the bottle if anyone has a nut allergy.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nJuice the lemons and strain out the seeds.\n\nStir the amaretto, vodka, lemon juice, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Garnish with an orange half-wheel and a cherry on a pick (optional).",
+  "no": "11.7% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. Tree nuts: many amarettos are made with almonds (Disaronno uses apricot kernels); check the bottle if anyone has a nut allergy.",
   "de": "Sweet almond amaretto with a big hit of fresh lemon: the sweet-and-sour favorite, frozen.",
   "src": "Added by Claude",
   "u": "",
@@ -1576,7 +1576,7 @@
   "sl": "alc",
   "abv": 11.7,
   "sug": 15.5,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "amaretto",
@@ -1630,8 +1630,8 @@
    "3/4 cup (6 oz) simple syrup (1/2 cup sugar dissolved in the same amount of hot water, cooled)",
    "Optional garnish: toasted sliced almonds"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nWhisk the half-and-half, milk, amaretto, coffee liqueur, vodka and syrup together in a large pitcher. Keep it cold in the fridge until you fill the machine.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Sprinkle a few toasted sliced almonds on top (optional).",
-  "no": "11.8% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. Contains dairy and tree nuts (amaretto; toasted almond garnish). Coffee liqueur has a little caffeine.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nWhisk the half-and-half, milk, amaretto, coffee liqueur, vodka and syrup together in a large pitcher. Keep it cold in the fridge until you fill the machine.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Sprinkle a few toasted sliced almonds on top (optional).",
+  "no": "11.8% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. Contains dairy and tree nuts (amaretto; toasted almond garnish). Coffee liqueur has a little caffeine.",
   "de": "Amaretto, coffee liqueur and cream, frozen: tastes like a toasted almond ice cream bar.",
   "src": "Added by Claude",
   "u": "",
@@ -1642,7 +1642,7 @@
   "sl": "alc",
   "abv": 11.8,
   "sug": 16.6,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "amaretto",
@@ -1701,8 +1701,8 @@
    "2 cups (16 oz) cold half-and-half",
    "Optional garnish: shaved dark chocolate and mint leaves"
   ],
-  "d": "Whisk the milk, half-and-half, crème de menthe and crème de cacao together in a large pitcher. Keep it cold in the fridge until you fill the machine.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Top with shaved dark chocolate and a mint leaf (optional).",
-  "no": "8.3% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. Contains dairy. Crème de menthe proofs vary (some are 30-proof), so check your bottle.",
+  "d": "Whisk the milk, half-and-half, crème de menthe and crème de cacao together in a large pitcher. Keep it cold in the fridge until you fill the machine.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 8 oz each. Top with shaved dark chocolate and a mint leaf (optional).",
+  "no": "8.3% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. Contains dairy. Crème de menthe proofs vary (some are 30-proof), so check your bottle.",
   "de": "Crème de menthe, white crème de cacao and cream: the minty-chocolate supper-club dessert drink, frozen pale green.",
   "src": "Added by Claude",
   "u": "",
@@ -1713,7 +1713,7 @@
   "sl": "alc",
   "abv": 8.3,
   "sug": 15.3,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "green crème de menthe",
@@ -1760,8 +1760,8 @@
    "1/4 tsp ground cinnamon",
    "Optional garnish: freshly grated nutmeg and cinnamon sticks"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nWhisk the eggnog, both rums, syrup and cinnamon together in a large pitcher. Keep it cold in the fridge until you fill the machine.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Grate fresh nutmeg over each glass and add a cinnamon stick (optional).",
-  "no": "10.2% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. Contains dairy and eggs (eggnog). Eggnog is in stores from about November to early January.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nWhisk the eggnog, both rums, syrup and cinnamon together in a large pitcher. Keep it cold in the fridge until you fill the machine.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Grate fresh nutmeg over each glass and add a cinnamon stick (optional).",
+  "no": "10.2% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. Contains dairy and eggs (eggnog). Eggnog is in stores from about November to early January.",
   "de": "Holiday eggnog spiked with spiced and dark rum, frozen thick and finished with fresh nutmeg.",
   "src": "Added by Claude",
   "u": "",
@@ -1772,7 +1772,7 @@
   "sl": "alc",
   "abv": 10.2,
   "sug": 14.7,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "spiced rum",
@@ -1820,8 +1820,8 @@
    "1 cup (8 oz) cold water",
    "Optional garnish: fresh blackberries and lemon wheels"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nBlend the blackberries until smooth and press through a fine strainer to remove every seed; measure 3 1/2 cups.\n\nStir the gin, liqueur, purée, lemon juice, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Garnish with a blackberry and a lemon wheel on a pick (optional).",
-  "no": "10.4% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nBlend the blackberries until smooth and press through a fine strainer to remove every seed; measure 3 1/2 cups.\n\nStir the gin, liqueur, purée, lemon juice, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Garnish with a blackberry and a lemon wheel on a pick (optional).",
+  "no": "10.4% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it.",
   "de": "Gin, fresh lemon and ripe blackberries with a splash of blackberry liqueur: a jammy, tart London classic, frozen.",
   "src": "Added by Claude",
   "u": "",
@@ -1832,7 +1832,7 @@
   "sl": "alc",
   "abv": 10.4,
   "sug": 14.1,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "gin",
@@ -1891,8 +1891,8 @@
    "1 3/4 cups (14 oz) ginger syrup (1 1/4 cups sugar dissolved in 1 1/4 cups hot water, simmered 10 minutes with a 3-inch piece of sliced fresh ginger, strained and cooled; measure 1 3/4 cups)",
    "Optional garnish: fresh cranberries, lime wheels and rosemary sprigs"
   ],
-  "d": "Make the ginger syrup: simmer the sugar, water and sliced ginger for 10 minutes, strain, then chill until cold. Measure 1 3/4 cups (14 oz), topping up with water if it cooked down.\n\nPour the ginger beer slowly down the side of a large bowl (it will foam). Whisk gently for 1–2 minutes, then refrigerate it uncovered for at least 1 hour, stirring once or twice, until stirring raises no bubbles. Or open the cans and refrigerate them overnight. Carbonation must not go in the machine.\n\nStir in the vodka, cranberry juice, lime juice and ginger syrup. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Garnish with a few fresh cranberries, a lime wheel and a small rosemary sprig (optional).",
-  "no": "10.2% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it. The ginger beer is flattened before it goes in; carbonation must not go in the machine.",
+  "d": "Make the ginger syrup: simmer the sugar, water and sliced ginger for 10 minutes, strain, then chill until cold. Measure 1 3/4 cups (14 oz), topping up with water if it cooked down.\n\nPour the ginger beer slowly down the side of a large bowl (it will foam). Whisk gently for 1–2 minutes, then refrigerate it uncovered for at least 1 hour, stirring once or twice, until stirring raises no bubbles. Or open the cans and refrigerate them overnight. Carbonation must not go in the machine.\n\nStir in the vodka, cranberry juice, lime juice and ginger syrup. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Garnish with a few fresh cranberries, a lime wheel and a small rosemary sprig (optional).",
+  "no": "10.2% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it. The ginger beer is flattened before it goes in; carbonation must not go in the machine.",
   "de": "Vodka, tart cranberry, fresh ginger and lime: a holiday Moscow mule, frozen.",
   "src": "Added by Claude",
   "u": "",
@@ -1903,7 +1903,7 @@
   "sl": "alc",
   "abv": 10.2,
   "sug": 14,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "vodka",
@@ -1956,8 +1956,8 @@
    "3/4 cup plus 2 tbsp (7 oz) cold water",
    "Optional garnish: cucumber ribbons and mint sprigs"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nChop the cucumbers (no need to peel), blend until smooth and press through a fine strainer; measure 3 cups.\n\nStir the gin, elderflower liqueur, cucumber juice, lime juice, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Garnish with a cucumber ribbon and a mint sprig (optional).",
-  "no": "10.6% ABV (Spiked Slush), worked out from the proofs listed; a bottle at a different proof changes it.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nChop the cucumbers (no need to peel), blend until smooth and press through a fine strainer; measure 3 cups.\n\nStir the gin, elderflower liqueur, cucumber juice, lime juice, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 6 oz each. Garnish with a cucumber ribbon and a mint sprig (optional).",
+  "no": "10.6% ABV (Spiked), worked out from the proofs listed; a bottle at a different proof changes it.",
   "de": "Crisp cucumber, floral elderflower, gin and lime: cool, garden-fresh and dangerously easy to drink.",
   "src": "Added by Claude",
   "u": "",
@@ -1968,7 +1968,7 @@
   "sl": "alc",
   "abv": 10.6,
   "sug": 14.1,
-  "preset": "Spiked Slush",
+  "preset": "Spiked",
   "mix": [
    {
     "n": "gin",

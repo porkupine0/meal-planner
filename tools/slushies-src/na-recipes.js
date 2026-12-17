@@ -270,7 +270,7 @@ module.exports = ({ x, syr, FILL, CHILL }) => [
   ] },
 
 // ---------------- Creamy ----------------
-{ n: 'Frozen Hot Chocolate', preset: 'Frappé', h: 15, t: 90,
+{ n: 'Frozen Hot Chocolate', preset: 'Milkshake', h: 15, t: 90,
   de: 'Rich, cold, spoonable chocolate with whipped cream on top: hot cocoa flavor, frozen.',
   no: 'Contains dairy. Chocolate has a small amount of caffeine.',
   lines: [
@@ -285,7 +285,7 @@ module.exports = ({ x, syr, FILL, CHILL }) => [
   d: [
     'Warm 2 cups of the milk just until steaming, then whisk in the cocoa powder until completely smooth (no dry lumps, which can clog the spout).',
     'Whisk in the chocolate syrup, condensed milk, vanilla and salt, then the rest of the cold milk and the half and half (about 11 1/2 cups, 92 oz). Refrigerate until fridge-cold, at least 4 hours or overnight. Never pour a warm base into the machine.',
-    FILL + ' Run the Frappé preset.',
+    FILL + ' Run the Milkshake preset.',
     'Dispense into mugs or glasses and pile on whipped cream, chocolate shavings or mini marshmallows.',
   ] },
 
@@ -309,7 +309,7 @@ module.exports = ({ x, syr, FILL, CHILL }) => [
   ] },
 
 // ---------------- Coffee and tea (adults) ----------------
-{ n: 'Mocha Frappé', preset: 'Frappé', h: 10, t: 60,
+{ n: 'Mocha Frappé', preset: 'Milkshake', h: 10, t: 60,
   de: 'Cold brew, chocolate and milk frozen into a coffeehouse mocha frappé for the grown-ups. Contains caffeine.',
   no: 'Contains dairy and caffeine (about 50 mg per serving, roughly half a cup of coffee). Make it with decaf cold brew for an evening treat.',
   lines: [
@@ -322,11 +322,11 @@ module.exports = ({ x, syr, FILL, CHILL }) => [
   d: [
     'Make the simple syrup and let it cool.',
     'In a large pitcher, whisk the chocolate syrup into the cold brew until dissolved, then whisk in the milk and simple syrup (about 11 1/2 cups, 92 oz). ' + CHILL,
-    FILL + ' Run the Frappé preset.',
+    FILL + ' Run the Milkshake preset.',
     'Dispense into glasses and finish with whipped cream and a drizzle of chocolate syrup if you like.',
   ] },
 
-{ n: 'Vietnamese Coffee Frappé', preset: 'Frappé', h: 15, t: 90,
+{ n: 'Vietnamese Coffee Frappé', preset: 'Milkshake', h: 15, t: 90,
   de: 'Bold dark coffee and sweetened condensed milk, like Vietnamese iced coffee (cà phê sữa đá), as a creamy frappé. Contains caffeine.',
   no: 'Contains dairy and caffeine (about 100 mg per serving, about a cup of coffee).',
   lines: [
@@ -338,11 +338,11 @@ module.exports = ({ x, syr, FILL, CHILL }) => [
   d: [
     'Brew the coffee extra strong: about 2 cups of ground dark-roast (or coffee-and-chicory, like Café du Monde) with 7 cups of water, which yields about 6 cups. Cool it completely.',
     'In a large pitcher, whisk the condensed milk into the coffee until fully dissolved, then whisk in the milk (about 11 1/2 cups, 92 oz). ' + CHILL,
-    FILL + ' Run the Frappé preset.',
+    FILL + ' Run the Milkshake preset.',
     'Dispense into glasses and, for extra sweetness, drizzle a little condensed milk on top.',
   ] },
 
-{ n: 'Vanilla Chai Frappé', preset: 'Frappé', h: 10, t: 60,
+{ n: 'Vanilla Chai Frappé', preset: 'Milkshake', h: 10, t: 60,
   de: 'Spiced black tea, milk and vanilla, like a chai latte turned frosty. Contains caffeine.',
   no: 'Contains dairy and caffeine (about 25–45 mg per serving depending on the brand, a quarter to half a cup of coffee). Oat milk works in place of whole milk to make it dairy-free.',
   lines: [
@@ -355,7 +355,7 @@ module.exports = ({ x, syr, FILL, CHILL }) => [
   d: [
     'Make the simple syrup and stir in the vanilla as it cools.',
     'In a large pitcher, stir the chai concentrate, milk and vanilla syrup together (about 11 1/2 cups, 92 oz). ' + CHILL,
-    FILL + ' Run the Frappé preset.',
+    FILL + ' Run the Milkshake preset.',
     'Dispense into glasses and top with whipped cream and a pinch of cinnamon if you like.',
   ] },
 

@@ -14,7 +14,7 @@ const NA = { id: 'new-fx00000002', n: 'Example Strawberry Lime Slush', k: 'drink
   d: 'Stir everything together and pour into the Ninja SLUSHi Max.\n\nRun the Slush preset and dispense into chilled glasses.',
   no: '', de: 'The kid version of the strawberry daiquiri.', src: 'Added by Claude', u: '', nu: 'Calories: 90\nServing Size: 1 of 11 servings',
   red: null, img: false, nw: 1, sl: 'na', sug: 14.1, preset: 'Slush', tw: ALC.id };
-const ALC2 = { ...ALC, id: 'new-fx00000003', n: 'Example Frozen Margarita', abv: 15.6, preset: 'Spiked Slush Max', tw: undefined, i: ['2 cups (16 oz) blanco tequila, 80-proof', '1 cup (8 oz) lime juice', '1 cup (8 oz) triple sec'] };
+const ALC2 = { ...ALC, id: 'new-fx00000003', n: 'Example Frozen Margarita', abv: 15.6, preset: 'Spiked Max', tw: undefined, i: ['2 cups (16 oz) blanco tequila, 80-proof', '1 cup (8 oz) lime juice', '1 cup (8 oz) triple sec'] };
 const FIX = [ALC, NA, ALC2];
 
 (async () => {
@@ -146,8 +146,8 @@ const FIX = [ALC, NA, ALC2];
   await shot('recipes-slushies-light');
   await p.click('[data-tag="boozy"]'); await p.waitForTimeout(200);
   cs = await cards(); ok(cs.length > 0 && (await slOf(cs)).every(x => x === 'alc') && ((cs.includes(ALC.id) && cs.includes(ALC2.id)) || cs.length >= 20), 'Boozy slushies chip shows alcoholic slushies only (' + cs.length + ')');
-  ok(await p.$eval(`.rcard[data-open="${ALC.id}"]`, e => /7\.0% ABV/.test(e.textContent) && /Spiked Slush/.test(e.textContent)), 'card shows "7.0% ABV" and the preset');
-  ok(await p.$eval(`.rcard[data-open="${ALC2.id}"]`, e => /15\.6% ABV/.test(e.textContent) && /Spiked Slush Max/.test(e.textContent)), 'card shows "15.6% ABV" and Spiked Slush Max');
+  ok(await p.$eval(`.rcard[data-open="${ALC.id}"]`, e => /7\.0% ABV/.test(e.textContent) && /Spiked/.test(e.textContent)), 'card shows "7.0% ABV" and the preset');
+  ok(await p.$eval(`.rcard[data-open="${ALC2.id}"]`, e => /15\.6% ABV/.test(e.textContent) && /Spiked Max/.test(e.textContent)), 'card shows "15.6% ABV" and Spiked Max');
   await p.click('[data-tag="boozy"]'); await p.waitForTimeout(200);
   ok(!(await cards()).includes(ALC.id) && !(await p.$eval('[data-toggle-mains]', e => e.checked)), 'unselecting the chip goes back to dinners only');
   await p.click('[data-toggle-mains]'); await p.waitForTimeout(200);
@@ -155,7 +155,7 @@ const FIX = [ALC, NA, ALC2];
   await p.click('[data-toggle-mains]'); await p.waitForTimeout(100);
   // modal: ABV, preset, twin links both ways
   await p.click('[data-tag="boozy"]'); await p.waitForTimeout(150); await p.click(`.rcard[data-open="${ALC.id}"]`); await p.waitForTimeout(300);
-  ok(await p.$eval('.modal', e => /7\.0% ABV/.test(e.textContent) && /Spiked Slush/.test(e.textContent)), 'recipe modal shows the ABV chip and preset');
+  ok(await p.$eval('.modal', e => /7\.0% ABV/.test(e.textContent) && /Spiked/.test(e.textContent)), 'recipe modal shows the ABV chip and preset');
   ok(await p.$eval('.modal .twin', e => /Kid version: Example Strawberry Lime Slush/.test(e.textContent)), 'modal links the kid version');
   ok(await p.$('.modal #plan-day') === null && await p.$('.modal #plan-drink') !== null, 'a slushie is added as a drink, never planned as dinner');
   ok(await p.$('.modal [data-course]') === null, 'no "Dinner" course toggle on an alcoholic slushie');

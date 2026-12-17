@@ -62,7 +62,7 @@ function build(r) {
   const id = 'new-' + crypto.createHash('sha1').update('na-slushie:' + r.n).digest('hex').slice(0, 10);
   const out = {
     id, n: r.n, k: 'drink', c: [], t: r.t || 75, h: r.h || 15, s: `About ${serv} servings (8 oz)`, r: 0, i,
-    d: (['Frappé', 'Milkshake'].includes(r.preset) ? [...r.d.slice(0, -1), r.d[r.d.length - 1] + ' Serve it soon after the preset finishes: creamy drinks don\'t hold as long in the machine as fruit slushes.'] : r.d).join('\n\n'), no: r.no, de: r.de, src: 'Added by Claude', u: '',
+    d: (r.preset === 'Milkshake' ? [...r.d.slice(0, -1), r.d[r.d.length - 1] + ' Serve it soon after the preset finishes: creamy drinks don\'t hold as long in the machine as fruit slushes.'] : r.d).join('\n\n'), no: r.no, de: r.de, src: 'Added by Claude', u: '',
     nu: `Calories: ${Math.round(k / serv / 5) * 5}\nProtein: ${Math.round(p / serv)}g\nCarbohydrate: ${Math.round(cb / serv)}g\nFat: ${Math.round(f / serv)}g\nServing Size: 1 of ${serv} servings`,
     red: null, img: false, nw: 1, sl: 'na', sug: c.sug, preset: r.preset,
   };

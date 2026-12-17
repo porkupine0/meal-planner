@@ -219,7 +219,7 @@ add({ id: 'new-a267186bb2', n: 'Frozen Negroni', pour: 6, t: 45, h: 15,
   garnish: 'Twist an orange peel over each glass to release its oil, then drop it in (optional).',
 });
 
-// ---------- New: Spiked Slush Max (strong; small pours) ----------
+// ---------- New: Spiked Max (strong; small pours) ----------
 add({ id: 'new-1689164927', n: 'Frozen Hurricane', pour: 5, t: 45, h: 15,
   de: 'Light and dark rum with passion fruit, orange, lime and grenadine: the New Orleans party drink, frozen and strong.',
   notes: 'This is a strong one; the pours are small on purpose.',

@@ -44,10 +44,10 @@ soft(alc.length === 30, `30 alcoholic slushies (have ${alc.length})`);
 if (alc.length) { const a = alc.map(r => T.calc(r).abv);
   soft(a.filter(x => x < 10).length >= 8, `≥ 8 alcoholic under 10% ABV (have ${a.filter(x => x < 10).length})`);
   soft(a.filter(x => x >= 10 && x <= 15).length >= 8, `≥ 8 alcoholic at 10–15% (have ${a.filter(x => x >= 10 && x <= 15).length})`);
-  soft(a.filter(x => x > 15).length >= 4, `≥ 4 Spiked Slush Max over 15% (have ${a.filter(x => x > 15).length})`); }
+  soft(a.filter(x => x > 15).length >= 4, `≥ 4 Spiked Max over 15% (have ${a.filter(x => x > 15).length})`); }
 if (na.length) {
   soft(na.filter(r => r.tw).length >= 6, `≥ 6 kid twins (have ${na.filter(r => r.tw).length})`);
-  soft(na.filter(r => ['Frappé', 'Milkshake'].includes(r.preset)).length >= 4, `≥ 4 creamy frappés or milkshakes (have ${na.filter(r => ['Frappé', 'Milkshake'].includes(r.preset)).length})`);
+  soft(na.filter(r => r.preset === 'Milkshake').length >= 4, `≥ 4 creamy Milkshake-preset drinks (have ${na.filter(r => r.preset === 'Milkshake').length})`);
   soft(na.filter(r => /caffeine/i.test(r.no + ' ' + r.de)).length >= 3, `≥ 3 coffee or tea ones, marked caffeine (have ${na.filter(r => /caffeine/i.test(r.no + ' ' + r.de)).length})`); }
 
 // 5. Twins point at a real recipe in the other set, and each pair points both ways.

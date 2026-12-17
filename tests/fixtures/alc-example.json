@@ -1,7 +1,7 @@
 [{"id":"new-0123456789","n":"Example Strawberry Daiquiri Slush","k":"drink","c":[],"t":10,"h":10,"s":"About 11 servings (8 oz)","r":0,
 "i":["2 cups (16 oz) white rum, 80-proof","5 cups (40 oz) strawberry purée (about 2 1/2 lb strawberries, hulled, blended and strained)","1 1/2 cups (12 oz) simple syrup (1 cup sugar dissolved in 1 cup hot water, cooled)","1 cup (8 oz) fresh lime juice (about 8 limes)","2 cups (16 oz) cold water","Optional garnish: lime wheels and fresh strawberries"],
-"d":"Make the simple syrup and let it cool completely.\n\nBlend the strawberries until smooth and press through a fine strainer to remove the seeds; measure 5 cups.\n\nStir the purée, rum, syrup, lime juice and water together in a pitcher, then pour into the Ninja SLUSHi Max (stays between the MIN and MAX lines).\n\nRun the Spiked Slush preset. Dispense into chilled glasses and garnish with a lime wheel.",
+"d":"Make the simple syrup and let it cool completely.\n\nBlend the strawberries until smooth and press through a fine strainer to remove the seeds; measure 5 cups.\n\nStir the purée, rum, syrup, lime juice and water together in a pitcher, then pour into the Ninja SLUSHi Max (stays between the MIN and MAX lines).\n\nRun the Spiked preset. Dispense into chilled glasses and garnish with a lime wheel.",
 "no":"7.0% ABV.","de":"Bright strawberry and lime with white rum: the classic frozen daiquiri, made for the machine.","src":"Added by Claude","u":"",
 "nu":"Calories: 150\nProtein: 0g\nCarbohydrate: 21g\nFat: 0g\nServing Size: 1 of 11 servings","red":null,"img":false,"nw":1,
-"sl":"alc","abv":7.0,"sug":9.2,"preset":"Spiked Slush",
+"sl":"alc","abv":7.0,"sug":9.2,"preset":"Spiked",
 "mix":[{"n":"white rum","oz":16,"abv":40,"s":"white rum","line":0},{"n":"strawberry purée","oz":40,"s":"strawberry puree","line":1},{"n":"simple syrup","oz":12,"s":"simple syrup","line":2},{"n":"lime juice","oz":8,"s":"lime juice","line":3},{"n":"water","oz":16,"s":"water","line":4}]}]

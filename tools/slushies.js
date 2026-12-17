@@ -28,8 +28,8 @@ const ML = 29.5735;
 
 // Machine limits (Ninja SLUSHi Max FS605; see docs/SLUSHIES-PLAN.md and docs/slushie-machine.md).
 const LIM = { ozMin: 88, ozMax: 96, sugMin: 6, sugWarn: 10, sugHigh: 26, abvMin: 2.8, spikedMax: 15.0, abvMax: 20.0 };
-const PRESETS_NA = ['Slush', 'Frappé', 'Milkshake', 'Frozen Juice'];
-const PRESETS_ALC = ['Spiked Slush', 'Spiked Slush Max'];
+const PRESETS_NA = ['Slush', 'Milkshake', 'Frozen Juice'];
+const PRESETS_ALC = ['Spiked', 'Spiked Max'];
 
 // Sugar per fluid ounce (g) and density (g/ml). Estimates from typical US nutrition labels and USDA values,
 // rounded; good to about ±10%, which is plenty for a 6% floor. Add a key here rather than guessing in a recipe.
@@ -171,7 +171,7 @@ function checkRecipe(rec, kind) {
   if (kind === 'alc') {
     if (rec.abv !== c.abv) E.push(`abv says ${rec.abv} but the mix gives ${c.abv}`);
     if (c.abv < LIM.abvMin || c.abv > LIM.abvMax) E.push(`ABV ${c.abv}% must be ${LIM.abvMin}–${LIM.abvMax}%`);
-    const want = c.abv > LIM.spikedMax ? 'Spiked Slush Max' : 'Spiked Slush';
+    const want = c.abv > LIM.spikedMax ? 'Spiked Max' : 'Spiked';
     if (rec.preset !== want) E.push(`preset must be "${want}" for ${c.abv}% ABV`);
   } else {
     if ('abv' in rec && rec.abv) E.push('a non-alcoholic recipe has abv');

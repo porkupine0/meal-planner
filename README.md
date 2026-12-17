@@ -50,7 +50,7 @@ Tonight's dinner card, the recipe window, and each breakfast or lunch on the Pla
 ### Data shape: drinks and slushies
 - `settings.mealD` (boolean, default off): the drink switch. `mealOn` maps each slot key to its setting explicitly (`b`→`mealB`, `l`→`mealL`, `dr1`/`dr2`→`mealD`).
 - `day.dr1`, `day.dr2`: the night's drinks, each like `b` and `l` (`{t}` typed or `{r, s}` recipe and batch). Two fields rather than an array, so two phones adding a drink to the same night each keep theirs (weeks sync one night field at a time).
-- Slushie recipes are `k:'drink'` with `sl` (`"na"` or `"alc"`), `abv` (alcoholic only, one decimal, computed by `tools/slushies.js`), `sug` (estimated sugar %), `preset` (the machine program: Slush, Frappé, Milkshake, Frozen Juice, Spiked Slush or Spiked Slush Max) and optional `tw` (the twin's id). They are not dinner categories (not in `CATS` or `TAGS`).
+- Slushie recipes are `k:'drink'` with `sl` (`"na"` or `"alc"`), `abv` (alcoholic only, one decimal, computed by `tools/slushies.js`), `sug` (estimated sugar %), `preset` (the machine program: Slush, Milkshake, Frozen Juice, Spiked or Spiked Max, as named on the SLUSHi Max panel) and optional `tw` (the twin's id). They are not dinner categories (not in `CATS` or `TAGS`).
 
 ## Saving
 
