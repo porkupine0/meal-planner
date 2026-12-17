@@ -1140,7 +1140,7 @@ function twinLine(r){
   const tw = r && r.tw && (S.byId[r.tw] || S.recipes.find(x => x.n === r.tw)); if (!tw || tw.id === r.id) return '';
   return `<p class="twin" style="margin:0;font-size:14.5px">${isBoozy(r) ? 'Kid version' : 'Grown-up version'}: <button class="linkbtn" data-open="${esc(tw.id)}">${esc(tw.n)}</button></p>`;
 }
-const slushChips = (r, preset = true) => (abvText(r) ? `<span class="chip abv">${abvText(r)}</span>` : '') + (preset && r.sl && r.preset ? `<span class="chip">${esc(r.preset)}</span>` : '');
+const slushChips = (r, preset = true) => (abvText(r) ? `<span class="chip abv">${abvText(r)}</span>` : '') + (preset && r.sl && r.preset ? `<span class="chip">Preset: ${esc(r.preset)}</span>` : '');
 // The enabled, filled-in slots of a day: one rule for the plan card, the grocery list and the shared menu.
 function daySlots(day){
   return MEALS.filter(([k]) => mealOn(k) && day && day[k] && (day[k].t || (day[k].r && S.byId[day[k].r])))
@@ -2888,7 +2888,7 @@ function viewGrocery(){
     if (!bl) { bl = buyLine(wmKey, name, {key: wmKey}); if (bl.n > 1 && !bl.diff && !bl.step && !bl.stale) sub = `<button class="chip buyn" data-act="buyopen" data-key="${esc(wmKey)}" aria-label="Buy ${bl.n}. Change how many">Buy ${bl.n}</button>` + (sub ? ' ' + sub : ''); } // milk and bread for a big house
     if (bl.n === 0 && !bl.opt0) cls = (cls || '') + ' skip';
     const prod = (p ? `<div class="it-prod">${esc(p.label || 'Your Walmart product')}</div>` : '') + bl.html;
-    const html = li(k, name, qty, sub, `<span class="it-x row">${edit && storeOf(wmKey) === 'walmart' ? wmBtn(wmKey, name, parts) : ''}${storeSel(wmKey, name)}${extra}</span>`, cls, prod);
+    const html = li(k, name, qty, sub, `<span class="it-x row">${edit && storeOf(wmKey) === 'walmart' && !isBooze(name) ? wmBtn(wmKey, name, parts) : ''}${storeSel(wmKey, name)}${extra}</span>`, cls, prod);
     if (ch[k]) { done.push(html); return ''; } return html; };
   const section = (title, rows, after='') => { const items = rows.filter(Boolean); return items.length || after ? `<section class="aisle"><h3>${esc(title)} <span class="muted">${items.length}</span></h3>${items.length ? `<ul class="items">${items.join('')}</ul>` : ''}${after}</section>` : ''; };
   const off = (w.staplesOff || []).filter(n => (S.settings.staples || []).some(x => x.on && x.name === n));
@@ -3019,7 +3019,7 @@ function viewSettings(){
       <label class="mini" style="margin:4px 0"><input type="checkbox" class="check" data-meal-slot="b" ${st.mealB ? 'checked' : ''}> <span>Plan breakfast too</span></label>
       <label class="mini" style="margin:4px 0"><input type="checkbox" class="check" data-meal-slot="l" ${st.mealL ? 'checked' : ''}> <span>Plan lunch too</span></label>
       <label class="mini" style="margin:4px 0"><input type="checkbox" class="check" data-meal-slot="d" ${st.mealD ? 'checked' : ''}> <span>Plan specialty drinks too</span></label>
-      <p class="muted" style="margin:6px 0 0;font-size:13px">Adds breakfast and lunch to each day on the Plan, and up to two drinks a night (slushies included). Type what you're having ("pancakes") or pick a recipe; recipes go on the grocery list. Turning it off hides them and keeps what you entered. Both phones see the same setting.</p>
+      <p class="muted" style="margin:6px 0 0;font-size:13px">Adds the slots you turn on to each day on the Plan: breakfast, lunch, and up to two drinks a night (slushies included). Type what you're having ("pancakes") or pick a recipe; recipes go on the grocery list. Turning it off hides them and keeps what you entered. Both phones see the same setting.</p>
       <label class="label" for="mc" style="display:block;margin:14px 0 6px">Chicken nights a week, at most</label>
       <select id="mc">${[2,3,4,5,7].map(n => `<option value="${n}" ${(+st.maxChicken||3)===n?'selected':''}>${n === 7 ? 'No limit' : n}</option>`).join('')}</select>
       <p class="muted" style="margin:6px 0 0;font-size:13px">The planner also avoids the same main protein, or two soups, on back-to-back nights.</p>
