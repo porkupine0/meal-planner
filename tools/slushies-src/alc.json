@@ -576,7 +576,7 @@
   "r": 0,
   "i": [
    "3 cups plus 2 tbsp (25 oz) Aperol, 22-proof (one 750 ml bottle)",
-   "6 1/4 cups (50 oz) prosecco, 11% ABV (two 750 ml bottles, less a splash), flattened (see the first step)",
+   "6 1/4 cups (50 oz) prosecco, 11% ABV (two 750 ml bottles, less a splash), flattened first (see the steps)",
    "1/2 cup (4 oz) orange juice, chilled",
    "1/4 cup plus 2 tbsp (3 oz) fresh lemon juice (about 2 lemons)",
    "1 1/2 cups (12 oz) simple syrup (1 cup sugar dissolved in the same amount of hot water, cooled)",
@@ -859,11 +859,11 @@
   "i": [
    "2 3/4 cups (22 oz) aged gold rum, such as Appleton Signature, 80-proof",
    "1 1/4 cups (10 oz) dark Jamaican rum, 80-proof",
-   "3/4 cup (6 oz) Cointreau or orange curaçao, 80-proof",
-   "1 1/2 cups (12 oz) fresh lime juice (about 12 limes; save a few spent halves for garnish)",
-   "1 3/4 cups (14 oz) orgeat (almond syrup), such as Torani or Monin",
-   "3/4 cup (6 oz) simple syrup (1/2 cup sugar dissolved in the same amount of hot water, cooled)",
-   "2 3/4 cups (22 oz) cold water",
+   "3/4 cup (6 oz) Cointreau or another triple sec, 80-proof",
+   "2 cups (16 oz) fresh lime juice (about 16 limes; save a few spent halves for garnish)",
+   "1 1/4 cups (10 oz) orgeat (almond syrup), such as Torani or Monin",
+   "1 1/4 cups (10 oz) simple syrup (1 cup sugar dissolved in 1 cup hot water, cooled; makes about 1 1/2 cups)",
+   "2 1/4 cups (18 oz) cold water",
    "Optional garnish: mint sprigs and spent lime shells"
   ],
   "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nStir both rums, the Cointreau, lime juice, orgeat, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Garnish with a spent lime shell and a big sprig of mint, slapped first to wake it up (optional).",
@@ -871,13 +871,13 @@
   "de": "Aged rum, fresh lime, orange liqueur and almond orgeat, with a dark-rum backbone: the real tiki classic, no pineapple needed.",
   "src": "Added by Claude",
   "u": "",
-  "nu": "Calories: 185\nProtein: 0g\nCarbohydrate: 19g\nFat: 0g\nServing Size: 1 of 23 servings",
+  "nu": "Calories: 180\nProtein: 0g\nCarbohydrate: 18g\nFat: 0g\nServing Size: 1 of 23 servings",
   "red": null,
   "img": false,
   "nw": 1,
   "sl": "alc",
   "abv": 16.5,
-  "sug": 15.4,
+  "sug": 14.8,
   "preset": "Spiked Slush Max",
   "mix": [
    {
@@ -903,25 +903,25 @@
    },
    {
     "n": "lime juice",
-    "oz": 12,
+    "oz": 16,
     "s": "lime juice",
     "line": 3
    },
    {
     "n": "orgeat",
-    "oz": 14,
+    "oz": 10,
     "s": "orgeat",
     "line": 4
    },
    {
     "n": "simple syrup",
-    "oz": 6,
+    "oz": 10,
     "s": "simple syrup",
     "line": 5
    },
    {
     "n": "water",
-    "oz": 22,
+    "oz": 18,
     "s": "water",
     "line": 6
    }
@@ -939,14 +939,14 @@
   "i": [
    "3 3/4 cups (30 oz) vodka, 80-proof",
    "2 cups (16 oz) coffee liqueur, such as Kahlúa, 40-proof",
-   "3 cups (24 oz) strong espresso or cold-brew concentrate, chilled",
+   "3 cups (24 oz) cold-brew concentrate (such as Starbucks or Stok), or strong espresso, chilled",
    "2 1/4 cups (18 oz) simple syrup (1 1/2 cups sugar dissolved in the same amount of hot water, cooled)",
    "3/4 cup (6 oz) cold water",
    "Pinch of kosher salt",
    "Optional garnish: whole coffee beans"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nBrew the espresso (or measure the cold-brew concentrate) and chill it until cold; hot coffee must never go in the machine.\n\nStir the vodka, coffee liqueur, espresso, syrup, water and salt together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Float three coffee beans on each glass (optional).",
-  "no": "16.2% ABV (Spiked Slush Max), worked out from the proofs listed; a bottle at a different proof changes it. Has caffeine from the espresso and coffee liqueur. This is a strong one; the pours are small on purpose.",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nMeasure the cold-brew concentrate. If you use espresso instead, brew it ahead and chill it until cold; hot coffee must never go in the machine.\n\nStir the vodka, coffee liqueur, coffee, syrup, water and salt together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Float three coffee beans on each glass (optional).",
+  "no": "16.2% ABV (Spiked Slush Max), worked out from the proofs listed; a bottle at a different proof changes it. Has caffeine: about 80 mg per 4–5 oz glass, about a cup of coffee. This is a strong one; the pours are small on purpose.",
   "de": "Vodka, coffee liqueur and strong cold espresso, frozen into a rich, bittersweet after-dinner slush.",
   "src": "Added by Claude",
   "u": "",
@@ -974,9 +974,9 @@
     "line": 1
    },
    {
-    "n": "espresso",
+    "n": "cold-brew concentrate",
     "oz": 24,
-    "s": "espresso",
+    "s": "cold brew coffee",
     "line": 2
    },
    {
@@ -998,8 +998,8 @@
   "n": "Frozen Long Island Iced Tea",
   "k": "drink",
   "c": [],
-  "t": 45,
-  "h": 15,
+  "t": 120,
+  "h": 20,
   "s": "About 23 servings (4 oz)",
   "r": 0,
   "i": [
@@ -1010,10 +1010,10 @@
    "1 cup (8 oz) Cointreau (orange liqueur), 80-proof",
    "1 3/4 cups (14 oz) fresh lemon juice (about 9 lemons)",
    "2 1/4 cups (18 oz) simple syrup (1 1/2 cups sugar dissolved in the same amount of hot water, cooled)",
-   "2 1/2 cups (20 oz) cola, stirred flat",
+   "2 1/2 cups (20 oz) cola, flattened first (see the steps)",
    "Optional to finish: a splash of fresh cola and lemon wedges"
   ],
-  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nStir the cola in a pitcher until it stops fizzing; carbonation can't go in the machine.\n\nStir in the five spirits, lemon juice and syrup. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Top with a splash of fresh cola for color and add a lemon wedge (optional).",
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nPour the cola slowly down the side of a large bowl (it will foam). Whisk gently for 1–2 minutes, then refrigerate it uncovered for at least 1 hour, stirring once or twice, until stirring raises no bubbles. Or open the bottles or cans and refrigerate them overnight. Carbonation must not go in the machine.\n\nStir in the five spirits, lemon juice and syrup. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 4 oz each. Top with a splash of fresh cola for color and add a lemon wedge (optional).",
   "no": "17.4% ABV (Spiked Slush Max), worked out from the proofs listed; a bottle at a different proof changes it. This is a strong one; the pours are small on purpose. No tea in it, despite the name.",
   "de": "Vodka, gin, rum, tequila and Cointreau with lemon and a splash of cola: the five-spirit classic, frozen and fearless.",
   "src": "Added by Claude",
