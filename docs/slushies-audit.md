@@ -1,6 +1,6 @@
 # Slushies numbers audit (Dec 17, 2026)
 
-**Status: 50 of 60 recipes audited so far.** Independent check of every number a family relies on, on `claude/slushies-int` at `c00d3e4`. No recipe or code file was edited; this document is the only output.
+**Status: 55 of 60 recipes audited so far.** Independent check of every number a family relies on, on `claude/slushies-int` at `c00d3e4`. No recipe or code file was edited; this document is the only output.
 
 ## What was checked and how
 
@@ -66,6 +66,11 @@
 | ALC-18 | Smoky Pineapple Mezcal Slush | 94 / 94 | 10.2 / 10.21 | 14.4 / 14.39 | 15×6 oz / 15.66, want 6 | 220 vs 220 (+0%); 28 g vs 28 g (+0%) | Spiked Slush | pass |
 | ALC-19 | Blood Orange Reposado Slush | 94 / 94 | 10.2 / 10.21 | 13.8 / 13.85 | 15×6 oz / 15.66, want 6 | 215 vs 215 (+0%); 27 g vs 27 g (+1%) | Spiked Slush | pass |
 | ALC-20 | Horchata Reposado Slush | 92 / 92 | 10.2 / 10.22 | 17.2 / 17.17 | 15×6 oz / 15.33, want 6 | 295 vs 294 (+0%); 33 g vs 33 g (+1%) | Spiked Slush | note: RumChata sugar; syrup yield |
+| ALC-21 | Lemon Shandy Slush | 94 / 94 | 5.7 / 5.74 | 14.6 / 14.59 | 11×8 oz / 11.75, want 8 | 265 vs 240 (+10%); 45 g vs 39 g (+14%) | Spiked Slush | pass |
+| ALC-22 | Red Sangria Slush | 94 / 94 | 9.5 / 9.47 | 14.8 / 14.85 | 15×6 oz / 15.66, want 6 | 220 vs 214 (+3%); 31 g vs 29 g (+7%) | Spiked Slush | note: 9.5% is 0.5 over the pour line |
+| ALC-23 | Peach Bellini Slush | 94 / 94 | 5.9 / 5.87 | 14 / 13.95 | 11×8 oz / 11.75, want 8 | 245 vs 241 (+2%); 40 g vs 39 g (+3%) | Spiked Slush | pass |
+| ALC-24 | Amaretto Sour Slush | 94 / 94 | 11.7 / 11.74 | 15.5 / 15.51 | 15×6 oz / 15.66, want 6 | 240 vs 242 (-1%); 30 g vs 30 g (-1%) | Spiked Slush | pass |
+| ALC-25 | Toasted Almond Slush | 92 / 92 | 11.8 / 11.83 | 16.6 / 16.63 | 15×6 oz / 15.33, want 6 | 315 vs 315 (+0%); 32 g vs 32 g (+1%) | Spiked Slush | note: Kahlúa sugar value |
 
 ## Flags and notes, with the exact correction
 
@@ -95,4 +100,10 @@ Numbers match (15.32% rounds to 15.3 → Spiked Slush Max, 4 oz pours). But 60-p
 
 ### ALC-20 Horchata Reposado Slush: note
 Numbers match. (1) `rumchata` is 9.0 g sugar/oz in the table; the search summary label is about 10 g sugars (16 g carbs) per 1.5 oz, i.e. 6.7 g/oz sugars, so sugar may be nearer 15.9% than 17.2% (and `nu` carbs, which use the sugar figure, are about 1–2 g low per serving). (2) Cinnamon syrup is simmered 5 minutes, so it yields a little under the stated 12 oz; add "top up with water to 1 1/2 cups (12 oz)". (3) `i[5]` vanilla (1 tsp, 0.17 oz) is not in `mix`; negligible.
+
+### ALC-22 Red Sangria Slush: note
+Numbers match. The 6 oz pour (9–12%) depends on the stated 13% wine. A 12% bottle gives 8.9% ABV, which the rule maps to 8 oz pours. The `no` line could add: "With 12% wine the batch is 8.9% ABV: pour 8 oz."
+
+### ALC-25 Toasted Almond Slush: note
+Numbers match. With Kahlúa at 15 g/oz the sugar is about 18.8% instead of 16.6% and carbs about 36 g per serving instead of 32 (+12%); both inside the rules.
 
