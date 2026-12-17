@@ -960,7 +960,7 @@ const TILE_ID = {
   "add-beef-gyro-bowls-with-tzatziki": ["🥙", "🍚"],
   "add-sheet-pan-brats-with-honey-mustard-potat": ["🌭", "🥔"],
   "add-bacon-egg-salad-club-wraps": ["🌯", "🥓"]};
-function tileEmoji(r){ const n = r.n.toLowerCase(), o = TILE_ID[r.id]; if (o) return o[0]; for (const [re, e] of TILE) if (re.test(n)) return e; return {chicken:'🍗', beef:'🥩', pork:'🍖', turkey:'🍗', meatless:'🥦'}[proteinOf(r)] || '🍽️'; }
+function tileEmoji(r){ const n = r.n.toLowerCase(), o = TILE_ID[r.id]; if (o) return o[0]; if (r.sl) return /frapp|coffee|espresso|mocha|latte/.test(n) ? '☕' : /shake|cream|colada|creamsicle/.test(n) ? '🥤' : r.sl === 'alc' ? '🍹' : '🍧'; for (const [re, e] of TILE) if (re.test(n)) return e; return {chicken:'🍗', beef:'🥩', pork:'🍖', turkey:'🍗', meatless:'🥦'}[proteinOf(r)] || '🍽️'; }
 // A small second picture for the tile's corner: the most telling ingredient or style, never the same as the main emoji.
 const TOPPER = [[/mousse|cheesecake|nice cream|parfait|brownie|cookie|pudding|\bcake\b|smoothie|ice cream|muffin/, ''], [/cucumber|tzatziki/, '🥒'], [/coleslaw/, ''], [/banana/, '🍌'], [/peanut/, '🥜'], [/pineapple|hawaiian(?! roll)/, '🍍'], [/bacon/, '🥓'], [/mushroom/, '🍄'], [/^(?!.*pizza).*(sausage|kielbasa|brat\b)/, '🌭'], [/sausage|pepperoni|salami|prosciutto|\bham\b/, '🍖'], [/spinach|pesto|basil|kale|arugula/, '🥬'], [/bbq|barbecue|ribs|burnt ends|smoked/, '🔥'], [/buffalo|hot honey|cajun|chipotle|jalape|blackened/, '🌶️'],
   [/cheeseburger/, '🍔'], [/ranch|alfredo|white|cheese|cheesy|queso|\bmac\b|cheddar|parmesan|mozzarella|ricotta|brie|swiss|gouda|havarti|\bmelt/, '🧀'], [/\beggs?\b|breakfast/, '🥚'], [/lemon/, '🍋'], [/avocado|guac/, '🥑'], [/\bcorn\b/, '🌽'], [/coconut/, '🥥'], [/teriyaki|sesame|soy|bulgogi|korean|asian/, '🥢'],
@@ -1027,7 +1027,7 @@ function scaleLine(line, f){
   if (top * f > 1) rest = rest.replace(/^(\s+)(can|jar|package|packet|bag|clove|slice|head|stalk|stick|link|cup|pound|ounce|tablespoon|teaspoon|container|bottle|box|bunch|ball|sprig|piece|sheet)\b(?!s)/i, (m, sp, u) => sp + u + (/(box|bunch)$/i.test(u) ? 'es' : 's'));
   return out + rest;
 }
-const servesText = t => { t = String(t || '').replace(/^\s*(?:yields?|yield|serves|makes)\s*:?\s*/i, '').trim(); return /^\d+(?:\s*(?:to|-|–)\s*\d+)?$/.test(t) ? 'Serves ' + t : 'Makes ' + t; };
+const servesText = t => { t = String(t || '').replace(/^\s*(?:yields?|yield|serves|makes)\s*:?\s*/i, '').trim(); t = t.replace(/^About\b/, 'about'); return /^\d+(?:\s*(?:to|-|–)\s*\d+)?$/.test(t) ? 'Serves ' + t : 'Makes ' + t; };
 const scaleServes = (sv, f) => !sv || !f || f === 1 ? sv : String(sv).replace(/\d+/g, n => String(Math.round(+n * f)));
 const SCALES = [[0.5,'½×'],[1,'1×'],[1.5,'1½×'],[2,'2×']];
 // Breakfast, lunch and specialty drinks: optional slots on each day, off by default (Settings). A slot holds typed text ({t:'pancakes'}) or a recipe ({r:id, s:batch}).

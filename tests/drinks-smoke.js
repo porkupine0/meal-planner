@@ -154,7 +154,7 @@ const FIX = [ALC, NA, ALC2];
   if (shots) { // dark mode copies of the same screens
     await p.evaluate(() => { document.querySelector('#modal-root [data-act="close"]')?.click(); document.documentElement.dataset.theme = 'dark'; __T.S.view = 'plan'; __T.S.weekOffset = 0; __T.render(); });
     await p.evaluate(n => { const e = document.querySelector(`[data-mscale^="${n}|dr"]`); if (e) e.scrollIntoView({block: 'center'}); }, night); await shot('plan-drinks-dark');
-    await p.evaluate(() => { __T.S.view = 'recipes'; __T.render(); window.scrollTo(0, 0); }); await p.click('[data-tag="boozy"]'); await p.waitForTimeout(200); await shot('recipes-boozy-dark');
+    await p.evaluate(() => { __T.S.view = 'recipes'; __T.S.rf.tag = 'boozy'; __T.S.rf.mains = false; __T.render(); window.scrollTo(0, 0); }); await p.waitForTimeout(200); await shot('recipes-boozy-dark');
     await p.click(`.rcard[data-open="${ALC.id}"]`); await p.waitForTimeout(300); await shot('recipe-modal-dark');
   }
   ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
