@@ -318,4 +318,118 @@ add({ id: 'new-9255f02a93', n: 'Limoncello Basil Slush', pour: 5, t: 60, h: 25,
   ],
   garnish: 'Garnish with a small basil leaf and a lemon wheel (optional).',
 });
+
+// ---------- New: mezcal and aged tequila ----------
+add({ id: 'new-fb8a991ccf', n: 'Smoky Pineapple Mezcal Slush', pour: 6, t: 50, h: 20,
+  de: 'Smoky mezcal meets sweet pineapple and sharp lime, with a chile-lime rim: tropical, smoky and bright.',
+  items: [
+    sp(20, 'mezcal', 40, 'mezcal', 'mezcal (espadín), 80-proof'),
+    sp(4, 'cointreau', 40, 'Cointreau', 'Cointreau (orange liqueur), 80-proof'),
+    lq(44, 'pineapple juice', 'pineapple juice', 'unsweetened pineapple juice, chilled'),
+    lq(10, 'lime juice', 'lime juice', 'fresh lime juice (about 10 limes)'),
+    lq(12, 'agave syrup', 'agave syrup', AGAVE(12)),
+    lq(4, 'water', 'water', 'cold water'),
+    'Optional: 1 jalapeño, sliced, to steep in the agave syrup for a little heat',
+    'Optional garnish: Tajín or chile-lime salt for the rims, and pineapple wedges',
+  ],
+  prep: [
+    'Make the agave syrup: whisk the agave nectar with the warm water until smooth. For a spicy version, steep the sliced jalapeño in it for 20 minutes, then strain. Chill until cold.',
+    'Stir the mezcal, Cointreau, pineapple juice, lime juice, agave syrup and water together in a large pitcher. Chill until cold.',
+  ],
+  garnish: 'For chile-lime rims, run a lime wedge around each glass and dip it in Tajín before filling. Add a pineapple wedge (optional).',
+});
+
+add({ id: 'new-5b62628305', n: 'Blood Orange Reposado Slush', pour: 6, t: 50, h: 20,
+  de: 'Ruby blood orange and lime with mellow reposado tequila: a winter-citrus margarita with real depth.',
+  notes: 'Blood oranges are in season from about December to April; regular orange juice works the rest of the year.',
+  items: [
+    sp(20, 'tequila', 40, 'reposado tequila', 'reposado tequila, 80-proof'),
+    sp(4, 'cointreau', 40, 'Cointreau', 'Cointreau (orange liqueur), 80-proof'),
+    lq(44, 'blood orange juice', 'blood orange juice', 'fresh blood orange juice (about 16 blood oranges) or 100% bottled'),
+    lq(8, 'lime juice', 'lime juice', 'fresh lime juice (about 8 limes)'),
+    lq(12, 'agave syrup', 'agave syrup', AGAVE(12)),
+    lq(6, 'water', 'water', 'cold water'),
+    'Pinch of kosher salt',
+    'Optional garnish: blood orange wheels',
+  ],
+  prep: [
+    'Make the agave syrup: whisk the agave nectar with the warm water until smooth, then chill it until cold.',
+    'Juice the blood oranges and limes and strain out the seeds and pulp.',
+    'Stir the tequila, Cointreau, juices, agave syrup, water and salt together in a large pitcher. Chill until cold.',
+  ],
+  garnish: 'Garnish with a blood orange wheel (optional).',
+});
+
+add({ id: 'new-dbcde514a4', n: 'Horchata Reposado Slush', pour: 6, t: 50, h: 20,
+  de: 'Cinnamon, vanilla and creamy RumChata with smooth reposado tequila: horchata, frozen and spiked.',
+  notes: 'Contains dairy (RumChata, milk and condensed milk).',
+  items: [
+    sp(16, 'rumchata', 13.75, 'RumChata', 'RumChata (cinnamon cream liqueur), 27.5-proof'),
+    sp(18, 'tequila', 40, 'reposado tequila', 'reposado tequila, 80-proof'),
+    lq(42, 'whole milk', 'whole milk', 'cold whole milk'),
+    lq(12, 'simple syrup', 'cinnamon syrup', 'cinnamon syrup (1 cup sugar dissolved in 1 cup hot water with 3 cinnamon sticks, simmered 5 minutes, strained and cooled)'),
+    lq(4, 'sweetened condensed milk', 'sweetened condensed milk', 'sweetened condensed milk'),
+    '1 tsp vanilla extract',
+    'Optional garnish: ground cinnamon and cinnamon sticks',
+  ],
+  prep: [
+    'Make the cinnamon syrup: simmer the sugar, water and cinnamon sticks for 5 minutes, strain, then chill it until cold.',
+    'Whisk the condensed milk with 1 cup of the milk until smooth, then whisk in the rest of the milk, the RumChata, tequila, cinnamon syrup and vanilla. Keep it cold in the fridge until you fill the machine.',
+  ],
+  garnish: 'Dust each glass with ground cinnamon and add a cinnamon stick (optional).',
+});
+
+// ---------- New: wine, prosecco and beer ----------
+add({ id: 'new-66c5e07294', n: 'Lemon Shandy Slush', pour: 8, t: 30, h: 15,
+  de: 'Belgian-style wheat beer and lemonade, frozen: the lightest pour on the list and a perfect patio sipper.',
+  notes: 'Contains wheat and gluten (beer). A splash of vodka keeps it inside the machine\'s range even with a lighter beer. The beer is stirred flat before it goes in.',
+  items: [
+    sp(60, 'wheat beer', 5, 'wheat beer', 'Belgian-style wheat beer, 5% ABV, such as Blue Moon (five 12-oz bottles), stirred flat', '7 1/2 cups (60 oz)'),
+    lq(24, 'frozen lemonade concentrate', 'frozen lemonade concentrate', 'frozen lemonade concentrate, thawed (two 12-oz cans)'),
+    sp(6, 'vodka', 40, 'vodka', 'vodka, 80-proof'),
+    lq(4, 'lemon juice', 'lemon juice', 'fresh lemon juice (about 3 lemons)'),
+    'Optional garnish: orange or lemon wheels',
+  ],
+  prep: [
+    'Pour the beer into a large pitcher and stir it gently for a few minutes until the foam and fizz die down; carbonation can\'t go in the machine.',
+    'Stir in the thawed lemonade concentrate (still cold), vodka and lemon juice until smooth. Chill until cold.',
+  ],
+  garnish: 'Garnish with an orange or lemon wheel (optional).',
+});
+
+add({ id: 'new-4ab3eea5ad', n: 'Red Sangria Slush', pour: 8, t: 60, h: 20,
+  de: 'Fruity Spanish red wine with orange, lemon and orange liqueur, frozen with a whisper of cinnamon.',
+  items: [
+    sp(50, 'dry red wine', 13, 'dry red wine', 'fruity dry red wine, 13% ABV, such as garnacha or tempranillo (two 750 ml bottles, less a splash)', '6 1/4 cups (50 oz)'),
+    sp(6, 'cointreau', 40, 'Cointreau', 'Cointreau (orange liqueur), 80-proof'),
+    lq(13, 'orange juice', 'orange juice', 'fresh orange juice (about 5 oranges), strained'),
+    lq(4, 'lemon juice', 'lemon juice', 'fresh lemon juice (about 3 lemons)'),
+    lq(21, 'simple syrup', 'cinnamon syrup', 'cinnamon-orange syrup (1 3/4 cups sugar dissolved in 1 3/4 cups hot water with 1 cinnamon stick and 2 strips orange peel, strained and cooled)'),
+    'Optional garnish: diced apple, orange slices and berries',
+  ],
+  prep: [
+    'Make the syrup: stir the sugar into the hot water with the cinnamon stick and orange peel until dissolved, steep 15 minutes, strain, then chill until cold.',
+    'Stir the wine, Cointreau, orange juice, lemon juice and syrup together in a large pitcher. Chill until cold. Pick a soft, fruity red: big tannic wines taste harsh when frozen.',
+  ],
+  garnish: 'Spoon a little diced apple, orange and a few berries on top of each glass (optional).',
+});
+
+add({ id: 'new-5d86b85f63', n: 'Peach Bellini Slush', pour: 8, t: 50, h: 20,
+  de: 'Ripe peach purée and prosecco with a touch of peach schnapps: the Venetian brunch classic, frozen.',
+  notes: 'The prosecco is stirred flat before it goes in; the machine can\'t take fizz.',
+  items: [
+    sp(44, 'prosecco', 11, 'prosecco', 'prosecco, 11% ABV (about 1 3/4 bottles), stirred flat'),
+    lq(28, 'peach puree', 'peach purée', 'peach purée (about 2 lb ripe or thawed frozen peaches, peeled, blended and strained)'),
+    sp(6, 'peach schnapps', 15, 'peach schnapps', 'peach schnapps, 30-proof'),
+    lq(15, 'simple syrup', 'simple syrup', SYR(15)),
+    lq(1, 'lemon juice', 'lemon juice', 'fresh lemon juice'),
+    'Optional to finish: a splash of fresh prosecco, peach slices and a few raspberries',
+  ],
+  prep: [
+    'Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.',
+    'Blend the peaches until silky, press through a fine strainer and measure 3 1/2 cups; stir in the lemon juice so the purée stays bright.',
+    'Pour the prosecco into a large pitcher and stir gently until the bubbles die down; carbonation can\'t go in the machine. Stir in the peach purée, schnapps and syrup. Chill until cold.',
+  ],
+  garnish: 'Top each glass with a splash of fresh prosecco and add a peach slice or a couple of raspberries (optional).',
+});
 };
