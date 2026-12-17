@@ -1,0 +1,12 @@
+# Round log, Dec 17 (coordinator: session_01PZsg8qP1QLWADa3hv81YHT)
+
+| Chat | Session | Branch | Started (UTC) | Status |
+|---|---|---|---|---|
+| Machine facts | session_01PZsg8nor3ey4a6nzJaHmfc | claude/slushies-facts | 11:04 | running |
+| UI + drink slot | session_01PZsg8mPDSbeyEgCnAvJGYt | claude/slushies-ui | 11:04 | running |
+| Grocery edit + garlic | session_01PZsg8qSHqqYm8L5pbqvNj6 | claude/grocery-qty | 11:04 | running |
+| Writer ALC | session_01PZsg8q8judgXS5myRpv7At | claude/slushies-alc | 11:04 | running |
+| Writer NA | session_01PZsg8oiHTgaHzgGECXEqZ4 | claude/slushies-na | 11:04 | running |
+
+Base tools commit: 8271b69 (tools/slushies.js, tests/slushies.js, tests/fixtures/alc-example.json).
+Next: Reviewer after both writers report; Code reviewer after UI and Grocery edit report (see the Order in SLUSHIES-PLAN.md).
