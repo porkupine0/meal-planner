@@ -9,6 +9,8 @@ Not fixed yet, from the bug sweep:
 
 Garlic: "1 garlic bulb" (or "garlic bulbs") is still its own "Garlic bulb" line that skips the garlic pantry setting; only "N garlic cloves" was fixed (Dec 17). Garlic in cloves never adds bulbs: any number of cloves is 1 bulb in the cart (change it with − / + if you need more).
 
+Grocery amounts (`buy` on a week): a phone still on an older app version that changes the week start day rebuilds the weeks without `buy`, so that week's changed amounts are lost (the lines go back to the computed counts). The version bump covers it once every phone updates. Change days leaves a moved night's amount edits in the old week; they don't apply there once its list changes.
+
 Walmart: about 130 names have no default on purpose (alcohol, fish, starters, non-product names) or have no confirmed product (hummus, French onion dip, ground veal, protein powder).
 
 From the four-week test (not fixed yet):

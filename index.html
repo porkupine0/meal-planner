@@ -355,6 +355,9 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .it-buy .btn.ghost.sm{padding:2px 8px}
 button.chip.buyn{border:0;cursor:pointer;font-family:inherit;line-height:inherit}
 .items li.skip .it-name{color:var(--muted)}
+.buy-n.opt{color:var(--muted);font-weight:600;font-size:12.5px}
+.buy-stale{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--sun-soft);color:var(--ink);border-radius:8px;padding:6px 8px}
+.buy-stale .row{gap:6px}
 .order-row{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
 .g-wrap .chips[aria-label="Which nights"]{margin-bottom:4px}
 .ink{color:var(--ink)}
@@ -2095,7 +2098,11 @@ function groceryModel(){
     if (g) { g.staple = st.name; g.uses.add('Weekly staple'); } else staples.push(st);
   }
   const extras = w.extras || [];
-  const all = [...Object.values(groups).map(g=>g.k), ...staples.map(s=>'staple|'+s.name), ...extras.map(e=>'extra|'+e.id)];
+  let all = [...Object.values(groups).map(g=>g.k), ...staples.map(s=>'staple|'+s.name), ...extras.map(e=>'extra|'+e.id)];
+  // lines skipped this week (set to 0) stay on the list but don't count as left to get
+  if (w.buy && Object.keys(w.buy).length) { const skip = new Set([...Object.values(groups).filter(g => !g.opt && buyCount(g, w) === 0).map(g => g.k),
+    ...staples.filter(s => buyCount({key:'s:' + s.name.toLowerCase()}, w) === 0).map(s => 'staple|' + s.name), ...extras.filter(e => buyCount({key:'x:' + e.name.toLowerCase()}, w) === 0).map(e => 'extra|' + e.id)]);
+    all = all.filter(k => !skip.has(k)); }
   const remaining = all.filter(k => !(w.checked||{})[k]).length;
   return {fromFridge, w, groups, pantryHits, staples, extras, remaining, total: all.length, from, skipped, noRecipe, slotMeals};
 }
@@ -2708,27 +2715,34 @@ function packsFrom(need, p){
   return Math.ceil(Math.min(24, Math.max(1, n, rule.min || 1, p.auto ? 1 : (+p.qty || 1))));
 }
 const packsFor = (parts, p, name) => p ? packsFrom(packNeed(parts, undefined, name), p) : 1;
-// How many to buy of one grocery line. w.buy holds the numbers you changed for this week only ({key: n}, 0 = skip it this week);
-// anything you didn't change is what the week's recipes add up to. The Buy chip, the Walmart cart, the Sam's list and Send list all use this.
+// How many to buy of one grocery line. w.buy holds the numbers you changed for this week only: {key: {n, was}}, where n is your
+// number (0 = skip it this week) and was is what the list said when you set it. Once the list says something else (a reroll, a
+// doubled batch, Change days), the edit stops applying and the row says so. Anything you didn't change is what the week's recipes
+// add up to (0 for an optional line: it stays out of the cart unless you add it). The Buy chip, the Walmart cart, the Sam's list
+// and Send list all use buyState / buyCount.
 const BIG_STAPLE = /^s:(milk|sandwich bread)$/; // milk and sandwich bread go fast in a house of five or more: buy two
 const bigHouse = () => (+S.settings.family || 0) >= 5;
 const buyKey = g => g.core != null ? 'i:' + g.core : g.key; // a recipe line (g.core) or a staple / added item ({key})
-const buyAuto = g => g.core != null ? (g.opt ? 1 : packsFor(g.parts, wmPick('i:' + g.core, g.name, g.parts), g.name)) : BIG_STAPLE.test(g.key) && bigHouse() ? 2 : 1;
-const buyEdit = (key, w) => { const v = ((w || {}).buy || {})[key]; return typeof v === 'number' && v >= 0 ? Math.min(24, Math.round(v)) : null; };
-const buyCount = (g, w) => buyEdit(buyKey(g), w) ?? buyAuto(g);
+const buyAuto = g => g.core != null ? (g.opt ? 0 : packsFor(g.parts, wmPick('i:' + g.core, g.name, g.parts), g.name)) : BIG_STAPLE.test(g.key) && bigHouse() ? 2 : 1;
+// a bare number (saved by an early test build) reads as {n, was: null}: an edit that never goes stale
+const buyEdit = (key, w) => { const v = ((w || {}).buy || {})[key]; const o = typeof v === 'number' ? {n: v, was: null} : v && typeof v === 'object' ? v : null;
+  return o && typeof o.n === 'number' && o.n >= 0 ? {n: Math.min(24, Math.round(o.n)), was: typeof o.was === 'number' ? o.was : null} : null; };
+function buyState(g, w){ const auto = buyAuto(g), e = buyEdit(buyKey(g), w), stale = !!e && e.was != null && e.was !== auto;
+  return {auto, e, stale, n: e && !stale ? e.n : auto, diff: !!e && !stale && e.n !== auto}; }
+const buyCount = (g, w) => buyState(g, w).n;
 function walmartModel(m){
   const ch = m.w.checked || {};
   const rows = [
     // optional lines stay out of the cart unless you set a number for them this week
-    ...Object.values(m.groups).filter(g => !ch[g.k] && (!g.opt || buyEdit('i:' + g.core, m.w) > 0)).map(g => ({key:'i:' + g.core, name:g.name, parts:g.parts})),
+    ...Object.values(m.groups).filter(g => !ch[g.k] && (!g.opt || buyCount(g, m.w) > 0)).map(g => ({key:'i:' + g.core, name:g.name, parts:g.parts, b:g})),
     ...m.staples.filter(s => !ch['staple|' + s.name]).map(s => ({key:'s:' + s.name.toLowerCase(), name:s.name})),
     ...m.extras.filter(e => !ch['extra|' + e.id]).map(e => ({key:'x:' + e.name.toLowerCase(), name:e.name})),
   ].filter(r => storeOf(r.key) === 'walmart');
   const byId = new Map(); const missing = [];
-  for (const r of rows) { const p = wmPick(r.key, r.name, r.parts); if (!(p && p.id)) { if (buyEdit(r.key, m.w) !== 0) missing.push(r); continue; }
+  for (const r of rows) { const st = buyState(r.b || r, m.w); const p = wmPick(r.key, r.name, r.parts); if (!(p && p.id)) { if (st.n !== 0) missing.push(r); continue; }
     const x = byId.get(p.id) || {...r, p, need: undefined, set: {}};
-    // a number you set is used as is; lines you didn't change that share the product are added up as before
-    const e = buyEdit(r.key, m.w); if (e != null) x.set[r.key] = e;
+    // a number you set (and still in effect) is used as is; lines you didn't change that share the product are added up as before
+    if (st.e && !st.stale) x.set[r.key] = st.e.n;
     else { x.need = packNeed(r.parts || [], x.need, r.name); if (BIG_STAPLE.test(r.key)) x.bigStaple = true; }
     byId.set(p.id, x); }
   const big = bigHouse();
@@ -2750,17 +2764,19 @@ function viewGrocery(){
     return `<label class="store-pick ${st}"><span aria-hidden="true">${st === 'sams' ? "Sam's" : '⋯'}</span><select data-store="${esc(key)}" ${pan ? `data-pantry="${esc(pan)}"` : ''} aria-label="Store for ${esc(name)}: ${st === 'sams' ? "Sam's Club" : 'Walmart'}">${STORES.map(([v,l]) => `<option value="${v}" ${st === v ? 'selected' : ''}>${l}</option>`).join('')}${pan ? '<option value="pantry">In my pantry</option>' : ''}</select></label>`; };
   // How many to buy, changed for this week only: a −/+ stepper in Check products (or after tapping the Buy chip), and a
   // "Buy 1 · list says 3" note with Reset whenever your number differs from what the recipes add up to.
+  // If the list changed after you set a number, your number stops applying and the row says so, with one tap to use it again.
   const buyLine = (key, name, b) => {
-    const auto = buyAuto(b), ed = buyEdit(key, w), n = ed ?? auto, diff = ed != null && ed !== auto, step = edit || S.buyOpen === key;
-    if (!step && !diff) return {n, html: ''};
-    const lbl = n ? `Buy ${n}` : 'Skipped', btn = (d, sym, aria, off) => `<button class="btn sm icon buy-b" data-act="buy" data-key="${esc(key)}" data-auto="${auto}" data-n="${n + d}" aria-label="${aria} ${esc(name)}" ${off ? 'disabled' : ''}>${sym}</button>`;
-    return {n, diff, step, html: `<div class="it-buy">${step ? `<span class="buy-step" role="group" aria-label="How many ${esc(name)} to buy this week">${btn(-1, '−', 'Buy one less', n <= 0)}<b class="buy-n ${n ? '' : 'skip'}">${lbl}</b>${btn(1, '+', 'Buy one more', n >= 24)}</span>` : `<b class="buy-n ${n ? '' : 'skip'}">${lbl}</b>`}${diff ? `<span class="muted">${step ? 'List says' : '· list says'} ${auto}</span><button class="btn ghost sm" data-act="buyreset" data-key="${esc(key)}">Reset</button>` : ''}</div>`};
+    const st = buyState(b, w), {auto, n, diff, stale} = st, step = edit || S.buyOpen === key, opt0 = !n && !st.e && auto === 0;
+    if (!step && !diff && !stale) return {n, opt0, html: ''};
+    const lbl = n ? `Buy ${n}` : opt0 ? 'Optional · not in cart' : 'Skipped', btn = (d, sym, aria, off) => `<button class="btn sm icon buy-b" data-act="buy" data-key="${esc(key)}" data-auto="${auto}" data-n="${n + d}" aria-label="${aria} ${esc(name)}" ${off ? 'disabled' : ''}>${sym}</button>`;
+    const was = stale ? `<div class="buy-stale"><span>List changed · you set ${st.e.n ? st.e.n : 'Skip'} when it said ${st.e.was} · now ${auto}</span><span class="row"><button class="btn sm" data-act="buyuse" data-key="${esc(key)}" data-auto="${auto}" data-n="${st.e.n}">${st.e.n ? `Use ${st.e.n}` : 'Skip again'}</button><button class="btn ghost sm" data-act="buyreset" data-key="${esc(key)}">Keep ${auto}</button></span></div>` : '';
+    return {n, diff, step, stale, opt0, html: `<div class="it-buy">${step ? `<span class="buy-step" role="group" aria-label="How many ${esc(name)} to buy this week">${btn(-1, '−', 'Buy one less', n <= 0)}<b class="buy-n ${n || opt0 ? '' : 'skip'} ${opt0 ? 'opt' : ''}">${lbl}</b>${btn(1, '+', 'Buy one more', n >= 24)}</span>` : stale ? '' : `<b class="buy-n ${n ? '' : 'skip'}">${lbl}</b>`}${diff ? `<span class="muted">${step ? 'List says' : '· list says'} ${auto}</span><button class="btn ghost sm" data-act="buyreset" data-key="${esc(key)}">Reset</button>` : ''}${was}</div>`};
   };
   const row = (k, name, qty, sub, extra, wmKey, parts, cls, bl) => {
     if (view !== 'all' && storeOf(wmKey) !== view) return '';
     const p = edit && storeOf(wmKey) === 'walmart' ? wmPick(wmKey, name, parts) : null;
-    if (!bl) { bl = buyLine(wmKey, name, {key: wmKey}); if (bl.n > 1 && !bl.diff && !bl.step) sub = `<button class="chip buyn" data-act="buyopen" data-key="${esc(wmKey)}" aria-label="Buy ${bl.n}. Change how many">Buy ${bl.n}</button>` + (sub ? ' ' + sub : ''); } // milk and bread for a big house
-    if (bl.n === 0) cls = (cls || '') + ' skip';
+    if (!bl) { bl = buyLine(wmKey, name, {key: wmKey}); if (bl.n > 1 && !bl.diff && !bl.step && !bl.stale) sub = `<button class="chip buyn" data-act="buyopen" data-key="${esc(wmKey)}" aria-label="Buy ${bl.n}. Change how many">Buy ${bl.n}</button>` + (sub ? ' ' + sub : ''); } // milk and bread for a big house
+    if (bl.n === 0 && !bl.opt0) cls = (cls || '') + ' skip';
     const prod = (p ? `<div class="it-prod">${esc(p.label || 'Your Walmart product')}</div>` : '') + bl.html;
     const html = li(k, name, qty, sub, `<span class="it-x row">${edit && storeOf(wmKey) === 'walmart' ? wmBtn(wmKey, name, parts) : ''}${storeSel(wmKey, name)}${extra}</span>`, cls, prod);
     if (ch[k]) { done.push(html); return ''; } return html; };
@@ -2771,7 +2787,7 @@ function viewGrocery(){
   const byAisle = {}; for (const g of Object.values(m.groups)) (byAisle[g.aisle] ||= []).push(g);
   const aisles = AISLE_ORDER.filter(a => byAisle[a]).map(a => section(a, byAisle[a].sort((x,y) => x.name.localeCompare(y.name)).map(g => {
     const bl = buyLine('i:' + g.core, cap(g.name), g), n = bl.n; // the same count as buyCount(g, w), which the cart and lists use
-    const sub = (n > 1 && !bl.diff && !bl.step ? `<button class="chip buyn" data-act="buyopen" data-key="${esc('i:' + g.core)}" aria-label="Buy ${n}. Change how many">Buy ${n}</button> ` : '') + (g.opt ? `<span class="chip">Optional</span> ` : '') + (g.swap ? `<span class="chip quick">White-sauce swap</span> ` : '') + esc([...g.uses].join(', '));
+    const sub = (n > 1 && !bl.diff && !bl.step && !bl.stale ? `<button class="chip buyn" data-act="buyopen" data-key="${esc('i:' + g.core)}" aria-label="Buy ${n}. Change how many">Buy ${n}</button> ` : '') + (g.opt ? `<span class="chip">Optional</span> ` : '') + (g.swap ? `<span class="chip quick">White-sauce swap</span> ` : '') + esc([...g.uses].join(', '));
     return row(g.k, cap(g.name), g.qty, sub, '', 'i:' + g.core, g.parts, g.opt ? 'opt' : '', bl); }))).join('');
   const extrasHTML = section('Added this week', m.extras.map(e => row('extra|'+e.id, e.name, '', '', `<button class="btn ghost sm icon" data-act="rmextra" data-id="${e.id}" aria-label="Remove from list">${I.x}</button>`, 'x:' + e.name.toLowerCase())));
   const pantryList = [...m.pantryHits.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
@@ -2828,7 +2844,7 @@ async function shareText(text, title, what){
 function groceryText(only){
   const m = groceryModel();
   const start = curStart(); const dates = weekDates(start);
-  const ents = groceryEntries(m).filter(e => !e.checked && e.packs !== 0); // set to 0 this week: not bought, so not sent
+  const ents = groceryEntries(m).filter(e => !e.checked && (e.packs !== 0 || e.opt)); // skipped this week: not bought, so not sent (optional lines stay, marked optional)
   const line = e => `☐ ${e.name}${e.qty ? ` (${e.qty})` : ''}${e.packs > 1 ? ` — buy ${e.packs}` : ''}${e.opt ? ' (optional)' : ''}`;
   const d0 = m.from ? parseISO(m.from) : dates[0];
   const range = `${MON[d0.getMonth()]} ${d0.getDate()}–${MON[dates.at(-1).getMonth()]} ${dates.at(-1).getDate()}`;
@@ -3550,7 +3566,7 @@ document.addEventListener('click', async e => {
     case 'sendsams': return shareText(groceryText('sams'), "Sam's Club list", "Sam's Club list");
     case 'wmedit': S.wmEdit = !S.wmEdit; S.buyOpen = null; return render();
     // how many to buy, this week only: back at the computed count means no edit, so later recipe changes still flow through
-    case 'buy': { const k = t.dataset.key, n = Math.max(0, Math.min(24, Math.round(+t.dataset.n) || 0)), auto = +t.dataset.auto; editWeek(w => { w.buy ||= {}; if (n === auto) delete w.buy[k]; else w.buy[k] = n; }); return; }
+    case 'buy': case 'buyuse': { const k = t.dataset.key, n = Math.max(0, Math.min(24, Math.round(+t.dataset.n) || 0)), auto = +t.dataset.auto; editWeek(w => { w.buy ||= {}; if (n === auto) delete w.buy[k]; else w.buy[k] = {n, was: auto}; }); return; }
     case 'buyreset': S.buyOpen = null; editWeek(w => { if (w.buy) delete w.buy[t.dataset.key]; }); return;
     case 'buyopen': S.buyOpen = S.buyOpen === t.dataset.key ? null : t.dataset.key; return render();
     case 'wmset': return openModal({type:'wm', key:t.dataset.key, name:t.dataset.name, focus:'wm-url'});
@@ -3719,7 +3735,7 @@ async function boot(){
 }
 // For automated checks only: ?debug exposes the internals.
 if (/[?&]debug\b/.test(location.search)) window.__T = {weekDates, flexOf, flexBoundary, ironBanner, ironCfg, isIronDay, ironNext, ironScore, ironTier, inCat, plannable, menuText, daySlots, proteinNote, proteinOf, tileEmoji, nuOf, S, asLeanBeef, parseIngredient, ingOf, cleanName, whiteSwap, swapsList, fitsDay, reminder, groceryModel, groceryEntries, walmartModel, wmDefault, wmPick, packsFor, editWeek, getWeek, curStart, pick, generateWeek, render, scaleLine, aisleOf, FB, setFb: v => { fb = v; }};
-if (/[?&]debug\b/.test(location.search)) Object.assign(window.__T || {}, {buyCount, buyAuto, buyEdit, groceryText, writeWeek, migrateWeekStart});
+if (/[?&]debug\b/.test(location.search)) Object.assign(window.__T || {}, {buyCount, buyState, buyAuto, buyEdit, groceryText, writeWeek, migrateWeekStart});
 boot();
 // ---------- updates (GitHub Pages) ----------
 // Home-screen apps keep running an old copy, so check for a newer version when the app is opened or brought back.
