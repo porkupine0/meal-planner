@@ -2759,7 +2759,8 @@ function viewGrocery(){
   const row = (k, name, qty, sub, extra, wmKey, parts, cls, bl) => {
     if (view !== 'all' && storeOf(wmKey) !== view) return '';
     const p = edit && storeOf(wmKey) === 'walmart' ? wmPick(wmKey, name, parts) : null;
-    bl = bl || buyLine(wmKey, name, {key: wmKey}); if (bl.n === 0) cls = (cls || '') + ' skip';
+    if (!bl) { bl = buyLine(wmKey, name, {key: wmKey}); if (bl.n > 1 && !bl.diff && !bl.step) sub = `<button class="chip buyn" data-act="buyopen" data-key="${esc(wmKey)}" aria-label="Buy ${bl.n}. Change how many">Buy ${bl.n}</button>` + (sub ? ' ' + sub : ''); } // milk and bread for a big house
+    if (bl.n === 0) cls = (cls || '') + ' skip';
     const prod = (p ? `<div class="it-prod">${esc(p.label || 'Your Walmart product')}</div>` : '') + bl.html;
     const html = li(k, name, qty, sub, `<span class="it-x row">${edit && storeOf(wmKey) === 'walmart' ? wmBtn(wmKey, name, parts) : ''}${storeSel(wmKey, name)}${extra}</span>`, cls, prod);
     if (ch[k]) { done.push(html); return ''; } return html; };

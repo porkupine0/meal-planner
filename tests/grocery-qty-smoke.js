@@ -29,6 +29,7 @@ const SHOTS = process.env.SHOTS || '.';
   ok(s0.auto > 1, `the list wants ${s0.auto} bunches of cilantro`);
   ok(+s0.items[CILANTRO] === s0.auto, `the Walmart cart link has cilantro × ${s0.items[CILANTRO]}`);
   ok(!s0.garlicCloves && s0.garlicPantry, '"6 garlic cloves" joins garlic and follows the garlic pantry setting (no "Garlic cloves" line)');
+  ok(await p.evaluate(() => /Buy 2/.test(document.querySelector('[data-act="buyopen"][data-key="s:sandwich bread"]')?.textContent || '') && /Sandwich bread — buy 2/.test(__T.groceryText())), 'sandwich bread for a household of six shows Buy 2 on the list and in Send list, like the cart');
   // the Buy chip on the list opens the stepper
   const chip = '[data-act="buyopen"][data-key="i:cilantro"]';
   ok(!!await p.$(chip), 'cilantro shows a tappable Buy chip');
