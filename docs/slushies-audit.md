@@ -1,6 +1,6 @@
 # Slushies numbers audit (Dec 17, 2026)
 
-**Status: 30 of 60 recipes audited so far.** Independent check of every number a family relies on, on `claude/slushies-int` at `c00d3e4`. No recipe or code file was edited; this document is the only output.
+**Status: 45 of 60 recipes audited so far.** Independent check of every number a family relies on, on `claude/slushies-int` at `c00d3e4`. No recipe or code file was edited; this document is the only output.
 
 ## What was checked and how
 
@@ -46,6 +46,21 @@
 | NA-28 | Ruby Grapefruit Honey Slush | 92 / 92 | none | 15.1 / 15.11 | 11×8 oz / 11.50, want 8 | 175 vs 165 (+6%); 44 g vs 40 g (+11%) | Slush | pass |
 | NA-29 | Hibiscus Raspberry Slush | 92 / 92 | none | 15.5 / 15.48 | 11×8 oz / 11.50, want 8 | 180 vs 177 (+2%); 46 g vs 44 g (+5%) | Slush | pass |
 | NA-30 | Ginger Pear Slush | 92 / 92 | none | 14.9 / 14.89 | 11×8 oz / 11.50, want 8 | 175 vs 164 (+7%); 44 g vs 39 g (+12%) | Slush | note: syrup yield |
+| ALC-1 | Frozen Margarita | 94 / 94 | 10.2 / 10.21 | 14.6 / 14.63 | 15×6 oz / 15.66, want 6 | 220 vs 219 (+1%); 28 g vs 28 g (-1%) | Spiked Slush | pass |
+| ALC-2 | Frozen Strawberry Daiquiri | 94 / 94 | 7.7 / 7.66 | 13.9 / 13.88 | 11×8 oz / 11.75, want 8 | 270 vs 271 (+0%); 39 g vs 40 g (-2%) | Spiked Slush | pass |
+| ALC-3 | Frozen Piña Colada | 92 / 92 | 7 / 6.96 | 17.7 / 17.67 | 11×8 oz / 11.50, want 8 | 350 vs 331 (+6%); 48 g vs 46 g (+3%) | Spiked Slush | pass |
+| ALC-4 | Frozen Mojito | 94 / 94 | 7.7 / 7.66 | 13.6 / 13.60 | 11×8 oz / 11.75, want 8 | 250 vs 252 (-1%); 36 g vs 36 g (+0%) | Spiked Slush | pass |
+| ALC-5 | Mango Margarita Slush | 94 / 94 | 8.5 / 8.51 | 15.1 / 15.06 | 11×8 oz / 11.75, want 8 | 290 vs 298 (-3%); 41 g vs 44 g (-6%) | Spiked Slush | pass |
+| ALC-6 | Painkiller Slush | 92 / 92 | 8.2 / 8.22 | 15.6 / 15.58 | 11×8 oz / 11.50, want 8 | 330 vs 315 (+5%); 42 g vs 41 g (+4%) | Spiked Slush | pass |
+| ALC-7 | Frosé | 94 / 94 | 6.4 / 6.38 | 13.3 / 13.30 | 11×8 oz / 11.75, want 8 | 245 vs 237 (+3%); 39 g vs 37 g (+7%) | Spiked Slush | pass |
+| ALC-8 | Bushwhacker Slush | 92 / 92 | 11.3 / 11.30 | 18.5 / 18.52 | 15×6 oz / 15.33, want 6 | 325 vs 316 (+3%); 36 g vs 35 g (+1%) | Spiked Slush | note: Kahlúa sugar value |
+| ALC-9 | Frozen Paloma | 94 / 94 | 8.5 / 8.51 | 16.2 / 16.19 | 11×8 oz / 11.75, want 8 | 295 vs 296 (+0%); 44 g vs 43 g (+2%) | Spiked Slush | pass |
+| ALC-10 | Frozen Aperol Spritz | 94 / 94 | 8.8 / 8.78 | 14 / 13.98 | 11×8 oz / 11.75, want 8 | 275 vs 270 (+2%); 39 g vs 37 g (+6%) | Spiked Slush | pass |
+| ALC-11 | Lemon Drop Slush | 94 / 94 | 13.6 / 13.62 | 15.7 / 15.68 | 18×5 oz / 18.80, want 5 | 220 vs 218 (+1%); 25 g vs 25 g (-2%) | Spiked Slush | pass |
+| ALC-12 | Frozen Negroni | 92 / 92 | 13.9 / 13.91 | 15.3 / 15.28 | 18×5 oz / 18.39, want 5 | 215 vs 213 (+1%); 25 g vs 24 g (+4%) | Spiked Slush | pass |
+| ALC-13 | Frozen Hurricane | 92 / 92 | 15.7 / 15.65 | 13.5 / 13.49 | 23×4 oz / 23.00, want 4 | 170 vs 171 (+0%); 17 g vs 17 g (+3%) | Spiked Slush Max | pass |
+| ALC-14 | Frozen Mai Tai | 92 / 92 | 16.5 / 16.52 | 14.8 / 14.82 | 23×4 oz / 23.00, want 4 | 180 vs 182 (-1%); 18 g vs 18 g (-2%) | Spiked Slush Max | **flag**: syrup line leaves 1/4 cup over |
+| ALC-15 | Espresso Martini Slush | 94 / 94 | 16.2 / 16.17 | 16.1 / 16.11 | 23×4 oz / 23.50, want 4 | 190 vs 189 (+0%); 20 g vs 20 g (-1%) | Spiked Slush Max | note: Kahlúa sugar; caffeine unverified |
 
 ## Flags and notes, with the exact correction
 
@@ -60,4 +75,13 @@ Line `[0]` reads "178 tbsp (89 oz) 100% Concord grape juice … (one 64-oz bottl
 
 ### NA-30 Ginger Pear Slush: note
 `i[1]` "1 1/2 cups (12 oz) ginger syrup (1 cup each of sugar and water, simmered with the ginger…)". 1 cup sugar + 1 cup water makes about 12 oz, but a 10-minute simmer plus the ginger soaking up liquid leaves nearer 10–11 oz. Add to step 1: **"Top up with water to 1 1/2 cups (12 oz) after straining."** (Same wording point applies to ALC-20 cinnamon syrup and ALC-29 ginger syrup.)
+
+### ALC-8 Bushwhacker Slush: note
+All numbers match. The `coffee liqueur` table entry (10.7 g/oz) looks low against label and USDA figures (14.7–16 g per fl oz; see "SUGAR table check"). With 15 g/oz the sugar is about 19.5% instead of 18.5%, which stays well inside the rules.
+
+### ALC-14 Frozen Mai Tai: flag
+`i[5]` reads "1 1/4 cups (10 oz) simple syrup (1 cup sugar dissolved in 1 cup hot water, cooled; makes about 1 1/2 cups)". The batch needs 10 oz, but the line and step 1 never say to set the extra 2 oz aside; a cook who pours in all of it makes a 94 oz batch at 16.2% ABV and 15.7% sugar (still legal, but not the numbers on the card). Change `i[5]` to **"1 1/4 cups (10 oz) simple syrup (1 cup sugar dissolved in 1 cup hot water makes about 1 1/2 cups; measure out 1 1/4 cups and save the rest)"** and step 1 to **"…then cool it completely. Measure out 1 1/4 cups (10 oz) for the batch."** `mix` unchanged.
+
+### ALC-15 Espresso Martini Slush: note
+Numbers match. (1) `coffee liqueur` at 15 g/oz instead of 10.7 would give about 18.3% sugar instead of 16.1% (16 oz of it) and about 23 g carbs per serving instead of 20 (+13%, still inside 25%). (2) The `no` line says "about 80 mg caffeine per 4–5 oz glass". I could not verify it: it depends on the concentrate brand (24 oz of concentrate in a 94 oz batch is about 1 oz of concentrate per 4 oz glass), and many concentrates are about 30–40 mg per fl oz. Consider "about 40–80 mg depending on the concentrate".
 
