@@ -11,4 +11,9 @@
 Base tools commit: 8271b69 (tools/slushies.js, tests/slushies.js, tests/fixtures/alc-example.json).
 Next: Reviewer after both writers report; Code reviewer after UI and Grocery edit report (see the Order in SLUSHIES-PLAN.md).
 
-Note: the child chats have no send_message tool, so they can't report back. The send_later check-ins (get_session) drive the run.
+The child chats can message the coordinator (the facts chat did), but the check-ins are the fallback.
+
+## 11:10 UTC: usage limit
+All four Opus chats stopped at 11:10 on the account's 5-hour usage limit (it reset at 11:40). Nothing had been pushed. This check-in arrived late, at 12:58.
+- 12:58: resumed **Writer ALC** and **Writer NA** only, telling them to push every 5 recipes.
+- UI and Grocery edit wait until the writers are well along, so a parallel burst doesn't hit the limit again. Resume them with a "continue, push often" message.
