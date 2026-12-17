@@ -1,5 +1,7 @@
 # Slushies plan (round starting Dec 17, 2026, 5 AM Central)
 
+**This round also includes the grocery-edit chat in `docs/GROCERY-QTY-PLAN.md`.** Read it too. Its "Rules for every child chat" apply to the slushies chats as well.
+
 Two new recipe groups for the Ninja SLUSHi Max: **30 slushies** (no alcohol) and **30 alcoholic slushies**.
 The coordinator session reads this file first when the scheduled run fires.
 
