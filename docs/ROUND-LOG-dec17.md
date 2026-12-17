@@ -7,7 +7,7 @@
 | Grocery edit + garlic | session_01PZsg8qSHqqYm8L5pbqvNj6 | claude/grocery-qty | 11:04 | done a40a185, verified (smoke all pass; golden: only the 32 garlic lines) |
 | Writer ALC | session_01PZsg8q8judgXS5myRpv7At | claude/slushies-alc | 11:04 | done 13:02 (f36e204): 30 recipes, 0 errors (coordinator re-ran; hand-checked Frozen Margarita: 960/94 = 10.2%). ABV: 12 under 10%, 13 at 10–15%, 5 Max. Source is alc-recipes.js plus build-alc.js. |
 | Writer NA | session_01PZsg8oiHTgaHzgGECXEqZ4 | claude/slushies-na | 11:04 | done 12:58 (5e0c1bd): 30 recipes, 0 errors (coordinator re-ran the checker; spot-checked Cherry Limeade). Added 5 sugar keys. Waiting for the reviewer. |
-| Reviewer (Opus) | session_01PZsg8qJWHfM7k5AzwKGqc9 | claude/slushies-review | 13:12 | running (the Fable try, session_01PZsg8mneM69cdE7DHeNcPH, failed on credits and is archived) |
+| Reviewer (Opus) | session_01PZsg8qJWHfM7k5AzwKGqc9 | claude/slushies-review | 13:12 | done 13:26 (06cafee): NA 23 keep / 7 fix; ALC 15 keep / 15 fix; 0 replace. Spread and twins OK. (The Fable try failed on credits and is archived.) |
 | Code reviewer (Opus) | session_01PZsg8oo6wRuisFTH172A6Y | claude/round-code-review | 13:15 | running |
 
 Base tools commit: 8271b69 (tools/slushies.js, tests/slushies.js, tests/fixtures/alc-example.json).
@@ -27,3 +27,6 @@ All four Opus chats stopped at 11:10 on the account's 5-hour usage limit (it res
 - 13:14: **Grocery edit** reported done (claude/grocery-qty, a40a185). Coordinator check: grocery-qty-smoke all passed, flex-smoke ok, grocery.js shows 32 changed lines and every one is a garlic-clove line; buy is synced key by key like checked.
 - 13:15: started **Code reviewer** on Opus high (session_01PZsg8oo6wRuisFTH172A6Y), diffing both branches against 8271b69 plus a trial merge of the two.
 - 13:19 check-in: Reviewer and Code reviewer both running, usage allowed. Neither branch pushed yet; nudged the Reviewer (20 recipes done) to push now. Next check-in 13:42 (trig_018NjPznBL1aHsnJgJHaJ79i).
+- 13:26: **Reviewer** done (claude/slushies-review, 06cafee). Top issues: Chambord in the Bramble (cognac-based; my BANNED list missed it); batch-quantity errors in NA-5, 15, 17, 19, 28; 8 alcoholic pours too strong; carbonation flattening too weak; hot bases chilled for only 1 hour; Bushwhacker sugar 20.8%, Mai Tai and Aperol balance; sugar table high for strawberry purée and vanilla ice cream.
+- 13:30: coordinator, on claude/slushies-int: BANNED adds chambord, tuaca, mandarine napoléon, pierre ferrand. SUGAR: strawberry puree 2.2→1.5 (unsweetened strawberries ~4.9 g/100 g), vanilla ice cream 6.5→5.3. The math test and fixture were updated (hand-checked: 258.4 g / 2814.2 g = 9.2%). Commits 2f92b5e, 515509b, de350ec.
+- 13:31: fix pass sent to **Writer ALC** and **Writer NA**. They merge int, apply the review's exact fixes, use the pour rule <9% 8 oz / 9–12% 6 / 12–15% 5 / >15% 4, and push often.
