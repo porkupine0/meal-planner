@@ -20,3 +20,5 @@ All four Opus chats stopped at 11:10 on the account's 5-hour usage limit (it res
 - 12:59: resumed **UI**. Grocery edit is next, once the ALC writer is well along or done.
 - 13:02: **claude/slushies-int** = base + NA + ALC (db0c9ec, clean merge; all checks pass except "not merged into recipes.json" yet).
 - 13:03: started **Reviewer** (session_01PZsg8mneM69cdE7DHeNcPH, Fable 5.2 high, from claude/slushies-int → claude/slushies-review). Resumed **Grocery edit**.
+- 13:10: **UI** reported done (claude/slushies-ui, ae1c296). Coordinator check: drinks-smoke 56 ok / all passed, flex-smoke pass, grocery.js 4467 lines match the golden file, diff read. Waiting for code review.
+- 13:12: the Fable **Reviewer** failed at once ("Fable 5.2 requires usage credits"); archived it. Restarted the Reviewer on Opus high (session_01PZsg8qJWHfM7k5AzwKGqc9), same brief, pushing every 10 recipes. The Code reviewer will also run on Opus high.
