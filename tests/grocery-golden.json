@@ -984,6 +984,9 @@
  "1 bag (9 oz) nacho cheese Doritos, crushed": [
   "nacho cheese doritos | 1 bag | Dairy & Refrigerated | Doritos Nacho Cheese, 9.25 oz"
  ],
+ "1 bag tortilla chips": [
+  "tortilla chips | 1 bag | Snacks & Nuts | Great Value Restaurant Style White Corn Tortilla Chips, 13 oz"
+ ],
  "1 ball burrata (4 oz), gently torn in half or left whole": [
   "burrata | 1 ball | Dairy & Refrigerated | BelGioioso Burrata, 8 oz (two 4 oz balls)"
  ],
@@ -1045,6 +1048,9 @@
   "asparagus | 1 bunch | Produce | Fresh Organic Asparagus, 1 bunch"
  ],
  "1 bunch fresh cilantro": [
+  "cilantro | 1 bunch | Produce | Fresh Cilantro, 1 bunch"
+ ],
+ "1 bunch fresh cilantro, finely chopped": [
   "cilantro | 1 bunch | Produce | Fresh Cilantro, 1 bunch"
  ],
  "1 bunch green onions, chopped and divided*": [
@@ -1885,6 +1891,9 @@
  "1 cup vegetable broth": [
   "vegetable broth | 1 cup | Pantry & Canned | Great Value Chicken Broth, 32 oz"
  ],
+ "1 cup water": [
+  "water | 1 cup | Pantry & Canned | "
+ ],
  "1 cup white wine —optional (or ¼ cup rice wine vinegar, ¾ cup water)": [
   "white wine — | 1 cup | Pantry & Canned | "
  ],
@@ -1991,6 +2000,9 @@
   "jalapeño | 1 | Produce | Fresh Jalapeño Peppers, 8 oz"
  ],
  "1 jalapeño, seeds removed, finely chopped": [
+  "jalapeño | 1 | Produce | Fresh Jalapeño Peppers, 8 oz"
+ ],
+ "1 jalapeño, sliced": [
   "jalapeño | 1 | Produce | Fresh Jalapeño Peppers, 8 oz"
  ],
  "1 jar (12 oz) roasted red peppers, drained and sliced": [
@@ -2111,6 +2123,9 @@
   "yellow onion | 1 | Produce | Fresh Whole Yellow Onion, each"
  ],
  "1 large yellow onion, finely chopped": [
+  "yellow onion | 1 | Produce | Fresh Whole Yellow Onion, each"
+ ],
+ "1 large yellow onion, thinly sliced (for caramelized onions)": [
   "yellow onion | 1 | Produce | Fresh Whole Yellow Onion, each"
  ],
  "1 lb / 453 gr organic ground beef": [
@@ -2462,6 +2477,9 @@
   "yellow onion | 1 | Produce | Fresh Whole Yellow Onion, each"
  ],
  "1 medium yellow onion, finely chopped": [
+  "yellow onion | 1 | Produce | Fresh Whole Yellow Onion, each"
+ ],
+ "1 medium yellow onion, quartered": [
   "yellow onion | 1 | Produce | Fresh Whole Yellow Onion, each"
  ],
  "1 medium yellow onion, roughly chopped (about 2 cups)": [
@@ -2890,6 +2908,9 @@
  "1 small handful Fresh Mint Leaves, minced": [
   "mint leaves | 1 | Produce | Fresh Mint, 0.5 oz"
  ],
+ "1 small jalapeño, finely diced": [
+  "jalapeño | 1 | Produce | Fresh Jalapeño Peppers, 8 oz"
+ ],
  "1 small onion peeled and chopped": [
   "onion | 1 | Produce | Fresh Whole Yellow Onion, each"
  ],
@@ -2922,6 +2943,9 @@
  ],
  "1 small tomato, chopped, plus more for topping": [
   "tomato | 1 | Produce | Fresh Roma Tomato, each"
+ ],
+ "1 small white onion, finely diced": [
+  "white onion | 1 | Produce | Fresh Whole Yellow Onion, each"
  ],
  "1 small yellow onion, diced": [
   "yellow onion | 1 | Produce | Fresh Whole Yellow Onion, each"
@@ -3166,6 +3190,9 @@
  "1 tbsp apple cider vinegar": [
   "apple cider vinegar | 1 tbsp | Produce | Great Value Apple Cider Vinegar, 32 fl oz"
  ],
+ "1 tbsp avocado oil": [
+  "avocado oil | 1 tbsp | Produce | Great Value Refined Avocado Oil, 25.5 fl oz"
+ ],
  "1 tbsp baking powder": [
   "baking powder | 1 tbsp | Spices & Baking | Great Value Double Acting Baking Powder, 8.1 oz"
  ],
@@ -3289,6 +3316,9 @@
  "1 tbsp maple syrup or honey": [
   "maple syrup | 1 tbsp | Sauces & Condiments | Great Value Original Syrup, 24 fl oz"
  ],
+ "1 tbsp mayonnaise (optional, for the outside)": [
+  "mayonnaise | 1 tbsp | Sauces & Condiments | Great Value Mayonnaise, 30 fl oz"
+ ],
  "1 tbsp mild curry powder": [
   "mild curry powder | 1 tbsp | Spices & Baking | Great Value Curry Powder, 2 oz"
  ],
@@ -3312,6 +3342,9 @@
  ],
  "1 tbsp peanut butter": [
   "peanut butter | 1 tbsp | Pantry & Canned | Great Value Creamy Peanut Butter (No Stir), 16 oz"
+ ],
+ "1 tbsp pickled jalapeño brine": [
+  "pickled jalapeño brine | 1 tbsp | Produce | Great Value Sliced Jalapeños, 12 oz jar"
  ],
  "1 tbsp poppy seeds": [
   "poppy seeds | 1 tbsp | Spices & Baking | Great Value Poppy Seeds, 2.37 oz"
@@ -3564,6 +3597,9 @@
  ],
  "1 tsp Italian seasoning": [
   "italian seasoning | 1 tsp | Spices & Baking | Great Value Italian Seasoning, 0.95 oz"
+ ],
+ "1 tsp Mexican oregano": [
+  "mexican oregano | 1 tsp | Spices & Baking | Dried Mexican Oregano Whole Leaves, 8 oz"
  ],
  "1 tsp Paprika": [
   "paprika | 1 tsp | Spices & Baking | Great Value Paprika, 2.5 oz"
@@ -3967,6 +4003,9 @@
  "1-2 cups chopped romaine": [
   "romaine | 2 cup | Produce | Fresh Romaine Hearts, 3 ct"
  ],
+ "1-2 dried chiles de árbol (optional, for heat)": [
+  "dried chiles de árbol | 2 | Spices & Baking | Dried Guajillo Chiles, 4 oz"
+ ],
  "1-2 tbsp bottled ranch dressing": [
   "bottled ranch dressing | 2 tbsp | Sauces & Condiments | Great Value Classic Ranch Dressing, 16 oz"
  ],
@@ -4230,6 +4269,9 @@
  ],
  "1/2 cup dry white wine": [
   "dry white wine | 0.5 cup | Pantry & Canned | "
+ ],
+ "1/2 cup evaporated milk": [
+  "evaporated milk | 0.5 cup | Dairy & Refrigerated | "
  ],
  "1/2 cup finely grated Parmesan": [
   "parmesan | 0.5 cup | Dairy & Refrigerated | Great Value Grated Parmesan, 8 oz"
@@ -5383,6 +5425,9 @@
  "1/4 cup white miso paste": [
   "white miso paste | 0.25 cup | Pantry & Canned | Fusion Select Organic White Miso Paste, 300g"
  ],
+ "1/4 cup whole milk, plus more as needed": [
+  "milk | 0.25 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
+ ],
  "1/4 cup yellow pepper": [
   "yellow pepper | 0.25 cup | Produce | Fresh Red Bell Pepper, each"
  ],
@@ -5412,6 +5457,9 @@
  ],
  "1/4 small sweet onion (sliced)": [
   "sweet onion | 0.25 | Produce | Fresh Whole Yellow Onion, each"
+ ],
+ "1/4 small yellow onion, finely diced": [
+  "yellow onion | 0.25 | Produce | Fresh Whole Yellow Onion, each"
  ],
  "1/4 teaspoon black pepper": [
   "black pepper | 0.25 tsp | Spices & Baking | Great Value Ground Black Pepper, 6 oz"
@@ -6190,6 +6238,9 @@
  "2 1/2 lb boneless skinless chicken thighs, cubed": [
   "chicken thighs | 2.5 lb | Meat & Deli | Freshness Guaranteed Boneless Skinless Chicken Thighs (tray)"
  ],
+ "2 1/2 lb chuck roast": [
+  "chuck roast | 2.5 lb | Meat & Deli | Choice Angus Chuck Roast, 2.25-3.38 lb"
+ ],
  "2 1/2 lb russet potatoes, sliced 1/8 inch thick": [
   "russet potatoes | 2.5 lb | Produce | Fresh Idaho Russet Potatoes, 5 lb bag"
  ],
@@ -6237,6 +6288,9 @@
  ],
  "2 PREMADE PIE CRUSTS": [
   "premade pie crusts | 2 | Pantry & Canned | Pillsbury Refrigerated Pie Crusts, 2 ct"
+ ],
+ "2 Roma tomatoes": [
+  "roma tomatoes | 2 | Produce | Fresh Roma Tomato, each"
  ],
  "2 Roma tomatoes, sliced": [
   "roma tomatoes | 2 | Produce | Fresh Roma Tomato, each"
@@ -6628,6 +6682,9 @@
  "2 cups beef broth": [
   "beef broth | 2 cup | Pantry & Canned | Great Value Beef Broth, 32 oz"
  ],
+ "2 cups beef stock": [
+  "beef stock | 2 cup | Pantry & Canned | Great Value Beef Broth, 32 oz"
+ ],
  "2 cups bone broth": [
   "bone broth | 2 cup | Pantry & Canned | Great Value Chicken Broth, 32 oz"
  ],
@@ -6988,6 +7045,9 @@
  ],
  "2 cups whole milk (for gravy)": [
   "milk | 2 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
+ ],
+ "2 dried ancho chiles, stemmed and seeded": [
+  "dried ancho chiles | 2 | Spices & Baking | Dried Ancho Chiles, 4 oz"
  ],
  "2 ears": [
   "ears | 2 | Pantry & Canned | "
@@ -7834,6 +7894,9 @@
  ],
  "2 tbsp sesame or olive oil": [
   "sesame oil | 2 tbsp | Sauces & Condiments | Kikkoman 100% Pure Toasted Sesame Oil, 5 fl oz"
+ ],
+ "2 tbsp softened butter": [
+  "butter | 2 tbsp | Dairy & Refrigerated | Great Value Salted Butter, 16 oz (4 sticks)"
  ],
  "2 tbsp sour cream": [
   "sour cream | 2 tbsp | Dairy & Refrigerated | Great Value Sour Cream, 16 oz"
@@ -9437,6 +9500,9 @@
  "4 cups whole milk, warmed": [
   "milk | 4 cup | Dairy & Refrigerated | Great Value Whole Vitamin D Milk, 1 gal"
  ],
+ "4 dried guajillo chiles, stemmed and seeded": [
+  "dried guajillo chiles | 4 | Spices & Baking | Dried Guajillo Chiles, 4 oz"
+ ],
  "4 eggs": [
   "eggs | 4 | Dairy & Refrigerated | Great Value Large White Eggs, 12 ct"
  ],
@@ -9581,6 +9647,12 @@
  "4 oz 1/3 less fat Cream Cheese": [
   "cream cheese | 4 oz | Dairy & Refrigerated | Great Value Cream Cheese Brick, 8 oz"
  ],
+ "4 oz Monterey Jack cheese, shredded": [
+  "monterey jack cheese | 4 oz | Dairy & Refrigerated | Great Value Shredded Monterey Jack, 8 oz"
+ ],
+ "4 oz Oaxaca cheese, shredded": [
+  "oaxaca cheese | 4 oz | Dairy & Refrigerated | Great Value Fiesta Blend Shredded Cheese, 8 oz"
+ ],
  "4 oz arugula": [
   "arugula | 4 oz | Produce | Marketside Organic Baby Arugula, 5 oz"
  ],
@@ -9619,6 +9691,9 @@
  ],
  "4 oz reduced-fat cream cheese, softened": [
   "reduced-fat cream cheese | 4 oz | Dairy & Refrigerated | Great Value Cream Cheese Brick, 8 oz"
+ ],
+ "4 oz sharp white cheddar cheese, shredded": [
+  "sharp white cheddar cheese | 4 oz | Dairy & Refrigerated | Great Value Finely Shredded Sharp Cheddar, 8 oz"
  ],
  "4 oz sliced salami, chopped": [
   "salami | 4 oz | Meat & Deli | Prima Della Genoa Salami, deli sliced (0.5 lb)"
@@ -10051,6 +10126,9 @@
  "6 extra-large flour tortillas": [
   "flour tortillas | 6 | Bakery | Great Value Medium Flour Tortillas, 16 oz, 10 ct"
  ],
+ "6 garlic cloves": [
+  "garlic cloves | 6 | Produce | Fresh Garlic Bulb, each"
+ ],
  "6 garlic cloves, minced": [
   "garlic cloves | 6 | Produce | Fresh Garlic Bulb, each"
  ],
@@ -10460,6 +10538,12 @@
  "8 oz Cherry Tomatoes": [
   "cherry tomatoes | 8 oz | Produce | Fresh Grape Tomatoes, 10 oz"
  ],
+ "8 oz Mexican pork chorizo": [
+  "mexican pork chorizo | 8 oz | Meat & Deli | Cacique Pork Chorizo, 9 oz"
+ ],
+ "8 oz Monterey Jack cheese, shredded": [
+  "monterey jack cheese | 8 oz | Dairy & Refrigerated | Great Value Shredded Monterey Jack, 8 oz"
+ ],
  "8 oz Pasta Shells*": [
   "pasta shells | 8 oz | Pasta, Rice & Grains | Great Value Shells, 16 oz"
  ],
@@ -10522,6 +10606,9 @@
  ],
  "8 oz uncooked DeLallo whole wheat or gluten free elbows": [
   "delallo whole wheat | 8 oz | Pantry & Canned | "
+ ],
+ "8 oz white American cheese, cubed": [
+  "white american cheese | 8 oz | Dairy & Refrigerated | Great Value American Singles, 16 slices"
  ],
  "8 oz. Brie, cut into 8 slices with rind intact on edges": [
   "brie | 8 oz | Dairy & Refrigerated | President Brie, 8 oz"
@@ -10637,6 +10724,9 @@
  "8 thick slices brioche": [
   "brioche | 8 | Bakery | Sara Lee Artesano Brioche Bread, 20 oz"
  ],
+ "8 thick slices sourdough bread": [
+  "sourdough bread | 8 | Bakery | Marketside Sliced Sourdough Boule, 24 oz"
+ ],
  "8 to 10 basil leaves, thinly sliced or roughly chopped": [
   "basil leaves | 10 | Produce | Fresh Basil, 0.5 oz clamshell"
  ],
@@ -10719,6 +10809,7 @@
  "Beef Taco Mixture": [
   "beef taco mixture |  | Meat & Deli | "
  ],
+ "Birria beef:": [],
  "Black Pepper": [
   "black pepper |  | Spices & Baking | Great Value Ground Black Pepper, 6 oz"
  ],
@@ -10771,6 +10862,7 @@
  ],
  "Chicken Seasoning**": [],
  "Chicken:": [],
+ "Chile sauce:": [],
  "Chili Variations": [
   "chili variations |  | Pantry & Canned | "
  ],
@@ -10800,6 +10892,7 @@
  "Chopped romaine lettuce": [
   "romaine lettuce |  | Produce | Fresh Romaine Hearts, 3 ct"
  ],
+ "Chorizo queso:": [],
  "Cilantro avocado crema": [
   "cilantro avocado crema |  | Produce | "
  ],
@@ -11055,6 +11148,7 @@
  "Green onions, sliced thin": [
   "green onions |  | Produce | Fresh Green Onions, 1 bunch"
  ],
+ "Grilled cheese:": [],
  "Grocery store French or Italian loaf, sliced into sandwich rolls": [
   "grocery store french |  | Pantry & Canned | Freshness Guaranteed French Bread Loaf, 14 oz"
  ],
@@ -11688,6 +11782,7 @@
   "provolone slices |  | Dairy & Refrigerated | Great Value Sliced Provolone, 8 oz"
  ],
  "QUESABIRRIA TACOS": [],
+ "Quick pickled red onions:": [],
  "Ranch dressing": [
   "ranch dressing |  | Sauces & Condiments | Great Value Classic Ranch Dressing, 16 oz"
  ],
