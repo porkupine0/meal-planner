@@ -216,4 +216,106 @@ add({ id: 'new-a267186bb2', n: 'Frozen Negroni', pour: 6, t: 45, h: 15,
   ],
   garnish: 'Twist an orange peel over each glass to release its oil, then drop it in (optional).',
 });
+
+// ---------- New: Spiked Slush Max (strong; small pours) ----------
+add({ id: 'new-1689164927', n: 'Frozen Hurricane', pour: 5, t: 45, h: 15,
+  de: 'Light and dark rum with passion fruit, orange, lime and grenadine: the New Orleans party drink, frozen and strong.',
+  notes: 'This is a strong one; the pours are small on purpose.',
+  items: [
+    sp(18, 'white rum', 40, 'light rum', 'light (white) rum, 80-proof'),
+    sp(18, 'dark rum', 40, 'dark rum', 'dark rum, 80-proof'),
+    lq(24, 'passion fruit nectar', 'passion fruit nectar', 'passion fruit nectar, such as Goya or Ceres, chilled'),
+    lq(12, 'orange juice', 'orange juice', 'orange juice, chilled'),
+    lq(8, 'lime juice', 'lime juice', 'fresh lime juice (about 8 limes)'),
+    lq(6, 'grenadine', 'grenadine', 'grenadine'),
+    lq(6, 'simple syrup', 'simple syrup', SYR(6)),
+    'Optional garnish: orange wheels and maraschino cherries',
+  ],
+  prep: [
+    'Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.',
+    'Stir both rums, the passion fruit nectar, orange juice, lime juice, grenadine and syrup together in a large pitcher. Chill until cold.',
+  ],
+  garnish: 'Garnish with an orange wheel and a cherry on a pick (optional).',
+});
+
+add({ id: 'new-a04dddb062', n: 'Frozen Mai Tai', pour: 5, t: 45, h: 15,
+  de: 'Aged rum, fresh lime, orange liqueur and almond orgeat, with a dark-rum backbone: the real tiki classic, no pineapple needed.',
+  notes: 'Contains almond (orgeat). This is a strong one; the pours are small on purpose.',
+  items: [
+    sp(22, 'gold rum', 40, 'aged gold rum', 'aged gold rum, such as Appleton Signature, 80-proof'),
+    sp(10, 'dark rum', 40, 'dark Jamaican rum', 'dark Jamaican rum, 80-proof'),
+    sp(6, 'cointreau', 40, 'Cointreau', 'Cointreau or orange curaçao, 80-proof'),
+    lq(12, 'lime juice', 'lime juice', 'fresh lime juice (about 12 limes; save a few spent halves for garnish)'),
+    lq(14, 'orgeat', 'orgeat', 'orgeat (almond syrup), such as Torani or Monin'),
+    lq(6, 'simple syrup', 'simple syrup', SYR(6)),
+    lq(22, 'water', 'water', 'cold water'),
+    'Optional garnish: mint sprigs and spent lime shells',
+  ],
+  prep: [
+    'Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.',
+    'Stir both rums, the Cointreau, lime juice, orgeat, syrup and water together in a large pitcher. Chill until cold.',
+  ],
+  garnish: 'Garnish with a spent lime shell and a big sprig of mint, slapped first to wake it up (optional).',
+});
+
+add({ id: 'new-3395efb660', n: 'Espresso Martini Slush', pour: 5, t: 45, h: 15,
+  de: 'Vodka, coffee liqueur and strong cold espresso, frozen into a rich, bittersweet after-dinner slush.',
+  notes: 'Has caffeine from the espresso and coffee liqueur. This is a strong one; the pours are small on purpose.',
+  items: [
+    sp(30, 'vodka', 40, 'vodka', 'vodka, 80-proof'),
+    sp(16, 'coffee liqueur', 20, 'coffee liqueur', 'coffee liqueur, such as Kahlúa, 40-proof'),
+    lq(24, 'espresso', 'espresso', 'strong espresso or cold-brew concentrate, chilled'),
+    lq(18, 'simple syrup', 'simple syrup', SYR(18)),
+    lq(6, 'water', 'water', 'cold water'),
+    'Pinch of kosher salt',
+    'Optional garnish: whole coffee beans',
+  ],
+  prep: [
+    'Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.',
+    'Brew the espresso (or measure the cold-brew concentrate) and chill it until cold; hot coffee must never go in the machine.',
+    'Stir the vodka, coffee liqueur, espresso, syrup, water and salt together in a large pitcher. Chill until cold.',
+  ],
+  garnish: 'Float three coffee beans on each glass (optional).',
+});
+
+add({ id: 'new-b327731061', n: 'Frozen Long Island Iced Tea', pour: 5, t: 45, h: 15,
+  de: 'Vodka, gin, rum, tequila and Cointreau with lemon and a splash of cola: the five-spirit classic, frozen and fearless.',
+  notes: 'This is a strong one; the pours are small on purpose. No tea in it, despite the name.',
+  items: [
+    sp(8, 'vodka', 40, 'vodka', 'vodka, 80-proof'),
+    sp(8, 'gin', 40, 'gin', 'gin, 80-proof'),
+    sp(8, 'white rum', 40, 'white rum', 'white rum, 80-proof'),
+    sp(8, 'tequila', 40, 'blanco tequila', 'blanco tequila, 80-proof'),
+    sp(8, 'cointreau', 40, 'Cointreau', 'Cointreau (orange liqueur), 80-proof'),
+    lq(14, 'lemon juice', 'lemon juice', 'fresh lemon juice (about 9 lemons)'),
+    lq(18, 'simple syrup', 'simple syrup', SYR(18)),
+    lq(20, 'cola', 'cola', 'cola, stirred flat'),
+    'Optional to finish: a splash of fresh cola and lemon wedges',
+  ],
+  prep: [
+    'Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.',
+    'Stir the cola in a pitcher until it stops fizzing; carbonation can\'t go in the machine.',
+    'Stir in the five spirits, lemon juice and syrup. Chill until cold.',
+  ],
+  garnish: 'Top with a splash of fresh cola for color and add a lemon wedge (optional).',
+});
+
+add({ id: 'new-9255f02a93', n: 'Limoncello Basil Slush', pour: 5, t: 60, h: 25,
+  de: 'Limoncello and vodka with fresh lemon and sweet basil: an Amalfi-coast lemon ice with a kick.',
+  notes: 'This is a strong one; the pours are small on purpose.',
+  items: [
+    sp(32, 'limoncello', 30, 'limoncello', 'limoncello, 60-proof'),
+    sp(12, 'vodka', 40, 'vodka', 'vodka, 80-proof'),
+    lq(14, 'lemon juice', 'lemon juice', 'fresh lemon juice (about 9 lemons)'),
+    lq(9, 'simple syrup', 'basil syrup', 'basil syrup (3/4 cup sugar dissolved in 3/4 cup hot water, steeped with 1 packed cup basil leaves, strained and cooled)'),
+    lq(27, 'water', 'basil water', 'basil water (cold water blended with 1/2 packed cup basil leaves, then strained)'),
+    'Optional garnish: basil leaves and lemon wheels',
+  ],
+  prep: [
+    'Make the basil syrup: stir the sugar into the hot water until dissolved, add the basil, steep 15 minutes, strain, then chill until cold.',
+    'Make the basil water: blend the cold water with the basil for 30 seconds and pour through a fine strainer.',
+    'Stir the limoncello, vodka, lemon juice, basil syrup and basil water together in a large pitcher. Chill until cold.',
+  ],
+  garnish: 'Garnish with a small basil leaf and a lemon wheel (optional).',
+});
 };

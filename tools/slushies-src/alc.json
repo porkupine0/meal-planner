@@ -760,5 +760,384 @@
     "line": 5
    }
   ]
+ },
+ {
+  "id": "new-1689164927",
+  "n": "Frozen Hurricane",
+  "k": "drink",
+  "c": [],
+  "t": 45,
+  "h": 15,
+  "s": "About 18 servings (5 oz)",
+  "r": 0,
+  "i": [
+   "2 1/4 cups (18 oz) light (white) rum, 80-proof",
+   "2 1/4 cups (18 oz) dark rum, 80-proof",
+   "3 cups (24 oz) passion fruit nectar, such as Goya or Ceres, chilled",
+   "1 1/2 cups (12 oz) orange juice, chilled",
+   "1 cup (8 oz) fresh lime juice (about 8 limes)",
+   "3/4 cup (6 oz) grenadine",
+   "3/4 cup (6 oz) simple syrup (1/2 cup sugar dissolved in the same amount of hot water, cooled)",
+   "Optional garnish: orange wheels and maraschino cherries"
+  ],
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nStir both rums, the passion fruit nectar, orange juice, lime juice, grenadine and syrup together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 5 oz each. Garnish with an orange wheel and a cherry on a pick (optional).",
+  "no": "15.7% ABV (Spiked Slush Max), worked out from the proofs listed; a bottle at a different proof changes it. This is a strong one; the pours are small on purpose.",
+  "de": "Light and dark rum with passion fruit, orange, lime and grenadine: the New Orleans party drink, frozen and strong.",
+  "src": "Added by Claude",
+  "u": "",
+  "nu": "Calories: 215\nProtein: 0g\nCarbohydrate: 21g\nFat: 0g\nServing Size: 1 of 18 servings",
+  "red": null,
+  "img": false,
+  "nw": 1,
+  "sl": "alc",
+  "abv": 15.7,
+  "sug": 13.5,
+  "preset": "Spiked Slush Max",
+  "mix": [
+   {
+    "n": "light rum",
+    "oz": 18,
+    "abv": 40,
+    "s": "white rum",
+    "line": 0
+   },
+   {
+    "n": "dark rum",
+    "oz": 18,
+    "abv": 40,
+    "s": "dark rum",
+    "line": 1
+   },
+   {
+    "n": "passion fruit nectar",
+    "oz": 24,
+    "s": "passion fruit nectar",
+    "line": 2
+   },
+   {
+    "n": "orange juice",
+    "oz": 12,
+    "s": "orange juice",
+    "line": 3
+   },
+   {
+    "n": "lime juice",
+    "oz": 8,
+    "s": "lime juice",
+    "line": 4
+   },
+   {
+    "n": "grenadine",
+    "oz": 6,
+    "s": "grenadine",
+    "line": 5
+   },
+   {
+    "n": "simple syrup",
+    "oz": 6,
+    "s": "simple syrup",
+    "line": 6
+   }
+  ]
+ },
+ {
+  "id": "new-a04dddb062",
+  "n": "Frozen Mai Tai",
+  "k": "drink",
+  "c": [],
+  "t": 45,
+  "h": 15,
+  "s": "About 18 servings (5 oz)",
+  "r": 0,
+  "i": [
+   "2 3/4 cups (22 oz) aged gold rum, such as Appleton Signature, 80-proof",
+   "1 1/4 cups (10 oz) dark Jamaican rum, 80-proof",
+   "3/4 cup (6 oz) Cointreau or orange curaçao, 80-proof",
+   "1 1/2 cups (12 oz) fresh lime juice (about 12 limes; save a few spent halves for garnish)",
+   "1 3/4 cups (14 oz) orgeat (almond syrup), such as Torani or Monin",
+   "3/4 cup (6 oz) simple syrup (1/2 cup sugar dissolved in the same amount of hot water, cooled)",
+   "2 3/4 cups (22 oz) cold water",
+   "Optional garnish: mint sprigs and spent lime shells"
+  ],
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nStir both rums, the Cointreau, lime juice, orgeat, syrup and water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 5 oz each. Garnish with a spent lime shell and a big sprig of mint, slapped first to wake it up (optional).",
+  "no": "16.5% ABV (Spiked Slush Max), worked out from the proofs listed; a bottle at a different proof changes it. Contains almond (orgeat). This is a strong one; the pours are small on purpose.",
+  "de": "Aged rum, fresh lime, orange liqueur and almond orgeat, with a dark-rum backbone: the real tiki classic, no pineapple needed.",
+  "src": "Added by Claude",
+  "u": "",
+  "nu": "Calories: 235\nProtein: 0g\nCarbohydrate: 24g\nFat: 0g\nServing Size: 1 of 18 servings",
+  "red": null,
+  "img": false,
+  "nw": 1,
+  "sl": "alc",
+  "abv": 16.5,
+  "sug": 15.4,
+  "preset": "Spiked Slush Max",
+  "mix": [
+   {
+    "n": "aged gold rum",
+    "oz": 22,
+    "abv": 40,
+    "s": "gold rum",
+    "line": 0
+   },
+   {
+    "n": "dark Jamaican rum",
+    "oz": 10,
+    "abv": 40,
+    "s": "dark rum",
+    "line": 1
+   },
+   {
+    "n": "Cointreau",
+    "oz": 6,
+    "abv": 40,
+    "s": "cointreau",
+    "line": 2
+   },
+   {
+    "n": "lime juice",
+    "oz": 12,
+    "s": "lime juice",
+    "line": 3
+   },
+   {
+    "n": "orgeat",
+    "oz": 14,
+    "s": "orgeat",
+    "line": 4
+   },
+   {
+    "n": "simple syrup",
+    "oz": 6,
+    "s": "simple syrup",
+    "line": 5
+   },
+   {
+    "n": "water",
+    "oz": 22,
+    "s": "water",
+    "line": 6
+   }
+  ]
+ },
+ {
+  "id": "new-3395efb660",
+  "n": "Espresso Martini Slush",
+  "k": "drink",
+  "c": [],
+  "t": 45,
+  "h": 15,
+  "s": "About 18 servings (5 oz)",
+  "r": 0,
+  "i": [
+   "3 3/4 cups (30 oz) vodka, 80-proof",
+   "2 cups (16 oz) coffee liqueur, such as Kahlúa, 40-proof",
+   "3 cups (24 oz) strong espresso or cold-brew concentrate, chilled",
+   "2 1/4 cups (18 oz) simple syrup (1 1/2 cups sugar dissolved in the same amount of hot water, cooled)",
+   "3/4 cup (6 oz) cold water",
+   "Pinch of kosher salt",
+   "Optional garnish: whole coffee beans"
+  ],
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nBrew the espresso (or measure the cold-brew concentrate) and chill it until cold; hot coffee must never go in the machine.\n\nStir the vodka, coffee liqueur, espresso, syrup, water and salt together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 5 oz each. Float three coffee beans on each glass (optional).",
+  "no": "16.2% ABV (Spiked Slush Max), worked out from the proofs listed; a bottle at a different proof changes it. Has caffeine from the espresso and coffee liqueur. This is a strong one; the pours are small on purpose.",
+  "de": "Vodka, coffee liqueur and strong cold espresso, frozen into a rich, bittersweet after-dinner slush.",
+  "src": "Added by Claude",
+  "u": "",
+  "nu": "Calories: 240\nProtein: 0g\nCarbohydrate: 26g\nFat: 0g\nServing Size: 1 of 18 servings",
+  "red": null,
+  "img": false,
+  "nw": 1,
+  "sl": "alc",
+  "abv": 16.2,
+  "sug": 16.1,
+  "preset": "Spiked Slush Max",
+  "mix": [
+   {
+    "n": "vodka",
+    "oz": 30,
+    "abv": 40,
+    "s": "vodka",
+    "line": 0
+   },
+   {
+    "n": "coffee liqueur",
+    "oz": 16,
+    "abv": 20,
+    "s": "coffee liqueur",
+    "line": 1
+   },
+   {
+    "n": "espresso",
+    "oz": 24,
+    "s": "espresso",
+    "line": 2
+   },
+   {
+    "n": "simple syrup",
+    "oz": 18,
+    "s": "simple syrup",
+    "line": 3
+   },
+   {
+    "n": "water",
+    "oz": 6,
+    "s": "water",
+    "line": 4
+   }
+  ]
+ },
+ {
+  "id": "new-b327731061",
+  "n": "Frozen Long Island Iced Tea",
+  "k": "drink",
+  "c": [],
+  "t": 45,
+  "h": 15,
+  "s": "About 18 servings (5 oz)",
+  "r": 0,
+  "i": [
+   "1 cup (8 oz) vodka, 80-proof",
+   "1 cup (8 oz) gin, 80-proof",
+   "1 cup (8 oz) white rum, 80-proof",
+   "1 cup (8 oz) blanco tequila, 80-proof",
+   "1 cup (8 oz) Cointreau (orange liqueur), 80-proof",
+   "1 3/4 cups (14 oz) fresh lemon juice (about 9 lemons)",
+   "2 1/4 cups (18 oz) simple syrup (1 1/2 cups sugar dissolved in the same amount of hot water, cooled)",
+   "2 1/2 cups (20 oz) cola, stirred flat",
+   "Optional to finish: a splash of fresh cola and lemon wedges"
+  ],
+  "d": "Make the simple syrup: stir the sugar into the hot water until it dissolves, then cool it completely.\n\nStir the cola in a pitcher until it stops fizzing; carbonation can't go in the machine.\n\nStir in the five spirits, lemon juice and syrup. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 5 oz each. Top with a splash of fresh cola for color and add a lemon wedge (optional).",
+  "no": "17.4% ABV (Spiked Slush Max), worked out from the proofs listed; a bottle at a different proof changes it. This is a strong one; the pours are small on purpose. No tea in it, despite the name.",
+  "de": "Vodka, gin, rum, tequila and Cointreau with lemon and a splash of cola: the five-spirit classic, frozen and fearless.",
+  "src": "Added by Claude",
+  "u": "",
+  "nu": "Calories: 240\nProtein: 0g\nCarbohydrate: 24g\nFat: 0g\nServing Size: 1 of 18 servings",
+  "red": null,
+  "img": false,
+  "nw": 1,
+  "sl": "alc",
+  "abv": 17.4,
+  "sug": 15,
+  "preset": "Spiked Slush Max",
+  "mix": [
+   {
+    "n": "vodka",
+    "oz": 8,
+    "abv": 40,
+    "s": "vodka",
+    "line": 0
+   },
+   {
+    "n": "gin",
+    "oz": 8,
+    "abv": 40,
+    "s": "gin",
+    "line": 1
+   },
+   {
+    "n": "white rum",
+    "oz": 8,
+    "abv": 40,
+    "s": "white rum",
+    "line": 2
+   },
+   {
+    "n": "blanco tequila",
+    "oz": 8,
+    "abv": 40,
+    "s": "tequila",
+    "line": 3
+   },
+   {
+    "n": "Cointreau",
+    "oz": 8,
+    "abv": 40,
+    "s": "cointreau",
+    "line": 4
+   },
+   {
+    "n": "lemon juice",
+    "oz": 14,
+    "s": "lemon juice",
+    "line": 5
+   },
+   {
+    "n": "simple syrup",
+    "oz": 18,
+    "s": "simple syrup",
+    "line": 6
+   },
+   {
+    "n": "cola",
+    "oz": 20,
+    "s": "cola",
+    "line": 7
+   }
+  ]
+ },
+ {
+  "id": "new-9255f02a93",
+  "n": "Limoncello Basil Slush",
+  "k": "drink",
+  "c": [],
+  "t": 60,
+  "h": 25,
+  "s": "About 18 servings (5 oz)",
+  "r": 0,
+  "i": [
+   "4 cups (32 oz) limoncello, 60-proof",
+   "1 1/2 cups (12 oz) vodka, 80-proof",
+   "1 3/4 cups (14 oz) fresh lemon juice (about 9 lemons)",
+   "1 cup plus 2 tbsp (9 oz) basil syrup (3/4 cup sugar dissolved in 3/4 cup hot water, steeped with 1 packed cup basil leaves, strained and cooled)",
+   "3 1/4 cups plus 2 tbsp (27 oz) basil water (cold water blended with 1/2 packed cup basil leaves, then strained)",
+   "Optional garnish: basil leaves and lemon wheels"
+  ],
+  "d": "Make the basil syrup: stir the sugar into the hot water until dissolved, add the basil, steep 15 minutes, strain, then chill until cold.\n\nMake the basil water: blend the cold water with the basil for 30 seconds and pour through a fine strainer.\n\nStir the limoncello, vodka, lemon juice, basil syrup and basil water together in a large pitcher. Chill until cold.\n\nPour the cold mix into the Ninja SLUSHi Max vessel; it should sit between the MIN and MAX lines. Select Spiked Slush Max and start. Nothing warm goes in: a mix straight from the fridge freezes fastest.\n\nDispense into chilled glasses, about 5 oz each. Garnish with a small basil leaf and a lemon wheel (optional).",
+  "no": "15.3% ABV (Spiked Slush Max), worked out from the proofs listed; a bottle at a different proof changes it. This is a strong one; the pours are small on purpose.",
+  "de": "Limoncello and vodka with fresh lemon and sweet basil: an Amalfi-coast lemon ice with a kick.",
+  "src": "Added by Claude",
+  "u": "",
+  "nu": "Calories: 220\nProtein: 0g\nCarbohydrate: 23g\nFat: 0g\nServing Size: 1 of 18 servings",
+  "red": null,
+  "img": false,
+  "nw": 1,
+  "sl": "alc",
+  "abv": 15.3,
+  "sug": 14.1,
+  "preset": "Spiked Slush Max",
+  "mix": [
+   {
+    "n": "limoncello",
+    "oz": 32,
+    "abv": 30,
+    "s": "limoncello",
+    "line": 0
+   },
+   {
+    "n": "vodka",
+    "oz": 12,
+    "abv": 40,
+    "s": "vodka",
+    "line": 1
+   },
+   {
+    "n": "lemon juice",
+    "oz": 14,
+    "s": "lemon juice",
+    "line": 2
+   },
+   {
+    "n": "basil syrup",
+    "oz": 9,
+    "s": "simple syrup",
+    "line": 3
+   },
+   {
+    "n": "basil water",
+    "oz": 27,
+    "s": "water",
+    "line": 4
+   }
+  ]
  }
 ]
