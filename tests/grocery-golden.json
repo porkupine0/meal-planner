@@ -857,7 +857,7 @@
   "black vinegar | 1 tbsp | Sauces & Condiments | "
  ],
  "1 Tablespoon Lime Juice": [
-  "lime | 1 | Produce | Fresh Lime, each"
+  "lime juice | 1 tbsp | Pantry & Canned | Fresh Lime, each"
  ],
  "1 Tablespoon Low Sodium Soy Sauce**": [],
  "1 Tablespoon Olive Oil": [
@@ -3260,10 +3260,10 @@
   "kosher salt | 1 tbsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "1 tablespoon lemon juice": [
-  "lemon | 1 | Produce | Fresh Lemon, each"
+  "lemon juice | 1 tbsp | Pantry & Canned | Fresh Lemon, each"
  ],
  "1 tablespoon lime juice": [
-  "lime | 1 | Produce | Fresh Lime, each"
+  "lime juice | 1 tbsp | Pantry & Canned | Fresh Lime, each"
  ],
  "1 tablespoon minced fresh garlic": [
   "garlic | 1 tbsp | Produce | Fresh Garlic Bulb, each"
@@ -3326,7 +3326,7 @@
   "thyme | 1 tbsp | Produce | Fresh Thyme, 0.5 oz clamshell"
  ],
  "1 tbsp (15 g) lemon juice": [
-  "lemon | 1 | Produce | Fresh Lemon, each"
+  "lemon juice | 1 tbsp | Pantry & Canned | Fresh Lemon, each"
  ],
  "1 tbsp (15 g) minced garlic": [
   "garlic | 1 tbsp | Produce | Fresh Garlic Bulb, each"
@@ -3458,16 +3458,16 @@
   "kosher salt | 1 tbsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "1 tbsp lemon juice": [
-  "lemon | 1 | Produce | Fresh Lemon, each"
+  "lemon juice | 1 tbsp | Pantry & Canned | Fresh Lemon, each"
  ],
  "1 tbsp lemon juice or white balsamic vinegar": [
   "lemon juice vinegar | 1 tbsp | Sauces & Condiments | "
  ],
  "1 tbsp lime juice": [
-  "lime | 1 | Produce | Fresh Lime, each"
+  "lime juice | 1 tbsp | Pantry & Canned | Fresh Lime, each"
  ],
  "1 tbsp lime juice (~1 small lime)": [
-  "lime | 1 | Produce | Fresh Lime, each"
+  "lime juice | 1 tbsp | Pantry & Canned | Fresh Lime, each"
  ],
  "1 tbsp liquid smoke": [
   "liquid smoke | 1 tbsp | Pantry & Canned | Wright's Hickory Liquid Smoke, 3.5 fl oz"
@@ -3875,13 +3875,13 @@
   "kosher salt | 1 tsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "1 tsp lemon juice": [
-  "lemon | 1 | Produce | Fresh Lemon, each"
+  "lemon juice | 1 tsp | Pantry & Canned | Fresh Lemon, each"
  ],
  "1 tsp lemon zest": [
   "lemon | 1 tsp | Produce | Fresh Lemon, each"
  ],
  "1 tsp lime juice": [
-  "lime | 1 | Produce | Fresh Lime, each"
+  "lime juice | 1 tsp | Pantry & Canned | Fresh Lime, each"
  ],
  "1 tsp mexican oregano": [
   "mexican oregano | 1 tsp | Spices & Baking | Dried Mexican Oregano Whole Leaves, 8 oz"
@@ -4229,7 +4229,7 @@
   "kosher salt | 1.5 tbsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "1.5 tbsp lemon juice": [
-  "lemon | 1 | Produce | Fresh Lemon, each"
+  "lemon juice | 1.5 tbsp | Pantry & Canned | Fresh Lemon, each"
  ],
  "1.5 tbsp vinegar, mixed with 1/3 cup of water": [
   "vinegar | 1.5 tbsp | Sauces & Condiments | "
@@ -4934,7 +4934,7 @@
   "kosher salt | 0.5 tsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "1/2 teaspoon lemon juice": [
-  "lemon | 1 | Produce | Fresh Lemon, each"
+  "lemon juice | 0.5 tsp | Pantry & Canned | Fresh Lemon, each"
  ],
  "1/2 teaspoon minced garlic": [
   "garlic | 0.5 tsp | Produce | Fresh Garlic Bulb, each"
@@ -6347,7 +6347,7 @@
   "parsley | 2 tbsp | Produce | Fresh Curly Parsley, 1 bunch"
  ],
  "1–2 tbsp lime juice (start with 1)": [
-  "lime | 1 | Produce | Fresh Lime, each"
+  "lime juice | 2 tbsp | Pantry & Canned | Fresh Lime, each"
  ],
  "1–2 tsp apple cider vinegar": [
   "apple cider vinegar | 2 tsp | Produce | Great Value Apple Cider Vinegar, 32 fl oz"
@@ -6634,7 +6634,7 @@
   "chili garlic sauce | 2 tbsp | Sauces & Condiments | Huy Fong Chili Garlic Sauce, 8 oz"
  ],
  "2 Tablespoons (30g) Lemon Juice": [
-  "lemon | 1 | Produce | Fresh Lemon, each"
+  "lemon juice | 2 tbsp | Pantry & Canned | Fresh Lemon, each"
  ],
  "2 Tablespoons Avocado Oil, divided": [
   "avocado oil | 2 tbsp | Produce | Great Value Refined Avocado Oil, 25.5 fl oz"
@@ -7991,22 +7991,22 @@
   "flour | 2 tbsp | Spices & Baking | Great Value All-Purpose Flour, 5 lb"
  ],
  "2 tablespoons fresh lemon juice": [
-  "lemon | 1 | Produce | Fresh Lemon, each"
+  "lemon juice | 2 tbsp | Pantry & Canned | Fresh Lemon, each"
  ],
  "2 tablespoons fresh lemon juice (from 1 large lemon)": [
-  "lemon | 1 | Produce | Fresh Lemon, each"
+  "lemon juice | 2 tbsp | Pantry & Canned | Fresh Lemon, each"
  ],
  "2 tablespoons fresh lemon juice (from 1 lemon), divided": [
-  "lemon | 1 | Produce | Fresh Lemon, each"
+  "lemon juice | 2 tbsp | Pantry & Canned | Fresh Lemon, each"
  ],
  "2 tablespoons fresh lime juice": [
-  "lime | 1 | Produce | Fresh Lime, each"
+  "lime juice | 2 tbsp | Pantry & Canned | Fresh Lime, each"
  ],
  "2 tablespoons fresh mint leaves, minced": [
   "mint leaves | 2 tbsp | Produce | Fresh Mint, 0.5 oz"
  ],
  "2 tablespoons freshly squeezed lime juice": [
-  "lime | 1 | Produce | Fresh Lime, each"
+  "squeezed lime juice | 2 tbsp | Pantry & Canned | Fresh Lime, each"
  ],
  "2 tablespoons granulated sugar": [
   "granulated sugar | 2 tbsp | Spices & Baking | Great Value Pure Granulated Sugar, 4 lb"
@@ -8198,7 +8198,7 @@
   "cilantro | 2 tbsp | Produce | Fresh Cilantro, 1 bunch"
  ],
  "2 tbsp fresh lime juice (to taste)": [
-  "lime | 1 | Produce | Fresh Lime, each"
+  "lime juice | 2 tbsp | Pantry & Canned | Fresh Lime, each"
  ],
  "2 tbsp garlic powder": [
   "garlic powder | 2 tbsp | Spices & Baking | Great Value Garlic Powder, 3.4 oz"
@@ -8234,7 +8234,7 @@
   "kosher salt | 2 tbsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "2 tbsp lime juice": [
-  "lime | 1 | Produce | Fresh Lime, each"
+  "lime juice | 2 tbsp | Pantry & Canned | Fresh Lime, each"
  ],
  "2 tbsp low-sodium soy sauce": [
   "low-sodium soy sauce | 2 tbsp | Sauces & Condiments | Great Value Less Sodium Soy Sauce, 15 fl oz"
@@ -8474,7 +8474,7 @@
   "kosher salt | 2 tsp | Spices & Baking | Great Value Coarse Kosher Salt, 48 oz"
  ],
  "2 tsp lemon juice": [
-  "lemon | 1 | Produce | Fresh Lemon, each"
+  "lemon juice | 2 tsp | Pantry & Canned | Fresh Lemon, each"
  ],
  "2 tsp lemon pepper seasoning": [
   "lemon pepper seasoning | 2 tsp | Spices & Baking | Great Value Lemon & Pepper Seasoning, 4.25 oz"
@@ -8591,7 +8591,7 @@
   "garlic | 4 clove | Produce | Fresh Garlic Bulb, each"
  ],
  "2-4 tablespoons fresh lemon juice": [
-  "lemon | 2 | Produce | Fresh Lemon, each"
+  "lemon juice | 4 tbsp | Pantry & Canned | Fresh Lemon, each"
  ],
  "2-6 tbsp buttermilk or milk": [
   "buttermilk | 6 tbsp | Dairy & Refrigerated | Great Value 1% Low Fat Cultured Buttermilk, 32 fl oz"
@@ -9311,7 +9311,7 @@
   "celery | 3 stalk | Produce | Fresh Celery, 1 stalk"
  ],
  "3 tablespoons (45 milliliters) fresh lemon juice": [
-  "lemon | 1 | Produce | Fresh Lemon, each"
+  "lemon juice | 3 tbsp | Pantry & Canned | Fresh Lemon, each"
  ],
  "3 tablespoons all-purpose flour": [
   "all-purpose flour | 3 tbsp | Spices & Baking | Great Value All-Purpose Flour, 5 lb"
@@ -9338,7 +9338,7 @@
   "extra-virgin olive oil | 3 tbsp | Sauces & Condiments | Great Value Extra Virgin Olive Oil, 17 fl oz"
  ],
  "3 tablespoons fresh lime juice": [
-  "lime | 2 | Produce | Fresh Lime, each"
+  "lime juice | 3 tbsp | Pantry & Canned | Fresh Lime, each"
  ],
  "3 tablespoons good olive oil": [
   "olive oil | 3 tbsp | Sauces & Condiments | Great Value Extra Virgin Olive Oil, 17 fl oz"

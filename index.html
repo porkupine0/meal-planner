@@ -751,7 +751,8 @@ function drinkBuy(name, qty, unit, line){
   // lime or lemon juice by the cup, as in older recipes: buy the fruit, not one of it. "(2 limes)" wins; otherwise about 1 oz a lime, 1.5 oz a lemon.
   if ((m = name.match(/^(?:squeezed )?(lime|lemon) juice$/)) && qty && !/bottled|concentrate|\breal(?:lemon|lime)\b/i.test(L)) {
     const said = amt(new RegExp('\\(\\s*(\\d+)\\s+' + m[1] + 's?\\b', 'i'));
-    const oz = unit === 'cup' ? qty * 8 : unit === 'tbsp' ? qty / 2 : unit === 'tsp' ? qty / 6 : unit === 'oz' ? qty : null;
+    // cups and ounces only: tsp and tbsp amounts stay as juice, so a few small amounts across the week add up to one fruit, not one each
+    const oz = unit === 'cup' ? qty * 8 : unit === 'oz' ? qty : null;
     const n = said || (oz != null ? Math.max(1, Math.ceil(oz / (m[1] === 'lime' ? 1 : 1.5) - 0.01)) : null);
     if (n) return [mk(m[1], n, null, L)];
   }
