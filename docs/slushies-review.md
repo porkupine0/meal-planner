@@ -38,7 +38,17 @@ Each recipe gets 1–5 on five lines. 5 is best; for **texture**, 5 means low ri
 | NA-9 | Classic Lemonade Slush | 5 | 5 | 5 | 5 | 4 | keep |
 | NA-10 | Fresh Watermelon Slush | 4 | 5 | 4 | 4 | 4 | keep |
 
-<!-- NA-11..30 rows are added in later commits -->
+| NA-11 | Arnold Palmer Slush | 4 | 5 | 5 | 5 | 4 | keep |
+| NA-12 | Strawberry Lemonade Slush | 4 | 5 | 5 | 5 | 4 | keep |
+| NA-13 | Orange Creamsicle Milkshake | 4 | 5 | 3 | 4 | 4 | keep |
+| NA-14 | Concord Grape Slush | 4 | 5 | 4 | 5 | 5 | keep |
+| NA-15 | Root Beer Float Milkshake | 4 | 4 | 4 | 3 | 3 | **fix** |
+| NA-16 | Frozen Hot Chocolate | 4 | 5 | 3 | 4 | 4 | **fix** |
+| NA-17 | Banana Pudding Milkshake | 4 | 5 | 4 | 3 | 3 | **fix** |
+| NA-18 | Mocha Frappé | 4 | 5 | 4 | 4 | 5 | keep |
+| NA-19 | Vietnamese Coffee Frappé | 4 | 4 | 4 | 3 | 3 | **fix** |
+| NA-20 | Vanilla Chai Frappé | 4 | 4 | 4 | 4 | 5 | keep |
+<!-- NA-21..30 rows are added in a later commit -->
 
 ---
 
@@ -118,3 +128,83 @@ Each recipe gets 1–5 on five lines. 5 is best; for **texture**, 5 means low ri
 - **Acc 4:** Amounts add up (64 + 16 + 8 + 4 = 92 oz).
 - **Prac 4:** Needs a whole melon and batch blending.
 - **Optional:** for a softer slush, change simple syrup 16 → 18 oz and water 4 → 2 oz (sugar 13.5% → 14.5%, checked with `calc()`).
+
+### NA-11 Arnold Palmer Slush: keep
+- **Bal 4:** About 0.75% acid against 15.9% sugar; tea tannin adds grip.
+- **Clar 5:** Half tea, half lemonade, as promised.
+- **Tex 5:** Clear liquids. Tea is brewed hot, then the generic "chill" line covers it.
+- **Acc 5:** The lemonade half (28 syrup + 12 lemon + 8 water) and the tea half (44 oz) are a true 1 : 1.
+- **Prac 4:** Brew, cool, make syrup: three waits.
+- **Caffeine:** "about 30 mg per serving" checks out (8 bags at roughly 40–45 mg ÷ 11). The decaf tip for kids is good.
+
+### NA-12 Strawberry Lemonade Slush: keep
+- **Bal 4:** About 0.8% acid against 16.1% sugar (about 15.3% with the corrected strawberry value).
+- **Clar 5:** Pink lemonade with real berries.
+- **Tex 5:** Strained, clear.
+- **Acc 5:** Classic proportions.
+- **Prac 4:** Straining strawberries.
+- **Near-duplicate:** very close to NA-2 Strawberry Lime Slush (44 oz strawberry with lime vs 32 oz strawberry with lemon). Both are on the plan's list, so keep both, but see the set-level note for an easy way to set them apart.
+
+### NA-13 Orange Creamsicle Milkshake: keep
+- **Bal 4:** 15.6% sugar by the table, about 14.4% after correcting the ice cream value (see set-level). Orange plus vanilla is balanced.
+- **Clar 5:** Creamsicle exactly.
+- **Tex 3:** Two real risks. (1) Orange juice is acidic enough (around 0.65% acid in the base) to thicken or curdle milk protein, more so while it churns for 30+ minutes. Orange Julius proves it can work, but it is the riskiest dairy combination in the set. (2) Softened ice cream still holds air, so 28 oz "measured soft" melts down to less liquid and the batch lands under 92 oz.
+- **Acc 4:** Fine for the style.
+- **Prac 4:** Fine.
+- **Optional polish:** add to step 2: "Whisk the orange juice into the dairy last, right before it goes in the machine. If the base looks slightly grainy, that's the orange meeting the milk; it smooths out as it freezes." Consider swapping the 18 oz whole milk for half-and-half (more fat protects against curdling; sugar barely changes).
+
+### NA-14 Concord Grape Slush: keep
+- **Bal 4:** 13.5% sugar, all from juice. Concord juice is already fairly tart, so the 6 oz lemon pushes it toward sour once frozen (cold mutes sweetness more than acid).
+- **Clar 5:** The purple slushie.
+- **Tex 4:** 13.5% is slightly below the rubric range; Frozen Juice preset is the right choice.
+- **Acc 5:** Amounts add up; the bottle math (64 oz + 2 3/4 cups) is right.
+- **Prac 5:** Two ingredients.
+- **Optional:** lemon 6 → 3 oz, grape juice 86 → 89 oz (sugar 13.5% → 13.9%). It stays "no added sugar".
+
+### NA-15 Root Beer Float Milkshake: **fix**
+- **Bal 4:** No acid needed; 14.7% by the table, about 13.3% after correcting the ice cream value. A milkshake at 13% is on the thin side but fine.
+- **Clar 4:** Root beer at about half the base reads clearly; the fizzy top is a nice touch.
+- **Tex 4:** The flattening method (whisk, then an hour in the fridge until no bubbles rise) is the best one in either file. Same softened-ice-cream volume caveat as NA-13.
+- **Acc 3:** **The bottle count is wrong.** "6 cups (48 oz) root beer, flattened (from two 2-liter bottles or a 12-pack)": one 2-liter is 67.6 oz, so two bottles is almost three times what's needed, and the shopping list will say so.
+- **Prac 3:** An hour of flattening plus softening ice cream.
+- **Fix:** ingredient line → "6 cups (48 oz) root beer, flattened (one 2-liter bottle, with some left fizzy for the tops; see step 1)". Keep the A&W / Mug / Barq's caffeine note; it's a good catch.
+
+### NA-16 Frozen Hot Chocolate: **fix**
+- **Bal 4:** 17.2% sugar suits a rich chocolate drink; the pinch of salt helps.
+- **Clar 5:** Frozen hot chocolate.
+- **Tex 3:** **Hot-ingredient rule.** Step 1 heats 2 cups of milk "until steaming", and step 2 only says "chill until cold, at least 1 hour". A 92 oz pitcher with 16 oz of near-boiling milk in it will still be cool-to-lukewarm after an hour in a fridge, not fridge-cold. The manual's safety text is "DO NOT add hot ingredients to the unit."
+- **Acc 4:** Amounts add up (60 + 16 + 12 + 4 = 92 oz).
+- **Prac 4:** Fine.
+- **Fix:** step 1 → "Warm 2 cups of the milk just until steaming, then whisk in the cocoa powder until completely smooth (no dry lumps, which can clog the spout)." Step 2's last sentence → "Refrigerate until fridge-cold, at least 4 hours or overnight. Never pour a warm base into the machine." Optional: make a cocoa paste with 1/2 cup of the warm milk instead of 2 cups, so there's far less heat to remove.
+
+### NA-17 Banana Pudding Milkshake: **fix**
+- **Bal 4:** 15.3% by the table, about 14.0% after the ice cream correction. Good for a dessert shake.
+- **Clar 5:** Banana, vanilla, wafers on top: banana pudding.
+- **Tex 4:** Banana purée is smooth; serve promptly (stated).
+- **Acc 3:** **Same volume bug as NA-5.** "Blend the bananas with 1 cup of the milk …; measure 2 1/2 cups of purée and count that cup of milk toward the 4 3/4 cups below." If the 2 1/2 cups includes the milk, the batch has only 12 oz banana and comes to 84 oz, not 92.
+- **Prac 3:** Same confusing step.
+- **Fix (step 2):** "Blend the bananas with 1 cup of the milk until completely smooth, with no lumps. Measure 3 1/2 cups (this is the 2 1/2 cups of banana plus the cup of milk)." Step 3: "… whisk the ice cream, the banana mixture, the remaining 3 3/4 cups of milk, the syrup and the vanilla …". No `mix` change.
+
+### NA-18 Mocha Frappé: keep
+- **Bal 4:** 16.8% sugar against coffee bitterness: coffeehouse-sweet.
+- **Clar 5:** Mocha frappé.
+- **Tex 4:** Milk plus chocolate syrup; fine on Frappé.
+- **Acc 4:** About 40% coffee, in line with a bottled-base frappé.
+- **Prac 5:** Store-bought cold brew makes it easy.
+- **Caffeine:** "about 50 mg per serving" is in the right range for ready-to-drink cold brew.
+
+### NA-19 Vietnamese Coffee Frappé: **fix**
+- **Bal 4:** 16.3% sugar; condensed milk against dark coffee is right.
+- **Clar 4:** Reads as cà phê sữa đá, though the extra 24 oz of whole milk moves it toward bạc xỉu (the milkier version). Fine for a frappé, but worth knowing.
+- **Tex 4:** Fine on Frappé.
+- **Acc 3:** **The brewing math doesn't match the words.** "About twice as strong as usual (roughly 1 1/4 cups ground coffee for 6 cups water)": standard strength for 6 cups (48 oz) is about 1 cup of grounds (2 tbsp per 6 oz), so 1 1/4 cups is 1.25×, not 2×. Also, grounds hold back water: 6 cups of water through 1 1/4 cups of grounds yields only about 5 1/4 cups of coffee, so the batch comes up short of 48 oz.
+- **Prac 3:** Most US kitchens have a drip machine, not a phin; the recipe needs to work with that.
+- **Fix:** step 1 → "Brew the coffee extra strong: about 2 cups of ground dark-roast (or coffee-and-chicory, like Café du Monde) with 7 cups of water, which yields about 6 cups. Cool it completely." Then set the caffeine line in `no` to "about 100 mg per serving, about a cup of coffee" (2× strength drip at 48 oz is roughly 1,100 mg ÷ 11).
+
+### NA-20 Vanilla Chai Frappé: keep
+- **Bal 4:** 14.8% sugar; chai concentrate is already sweetened, so 14 oz extra syrup is about right.
+- **Clar 4:** Chai latte, frozen. Vanilla is subtle.
+- **Tex 4:** Fine; the oat-milk swap works on Frappé.
+- **Acc 4:** Fine.
+- **Prac 5:** Two store items and a syrup.
+- **Optional:** the caffeine figure is low. Tazo and Oregon Chai concentrates run roughly 45–95 mg per 8 oz of concentrate, so 40 oz ÷ 11 servings is about 20–45 mg. Change "about 25 mg" to "about 25–45 mg depending on the brand".
