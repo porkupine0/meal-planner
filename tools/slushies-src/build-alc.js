@@ -34,7 +34,7 @@ function amt(oz) {
 }
 
 const R = [];
-// def: {id, n, tw, pour, t, h, de, items:[string | {oz, s, abv, n, txt, a}], prep:[steps], garnish, notes}
+// def: {id, n, tw, (pour is set from the ABV), t, h, de, items:[string | {oz, s, abv, n, txt, a}], prep:[steps], garnish, notes}
 function add(def) { R.push(def); }
 
 function build(def) {
@@ -49,6 +49,8 @@ function build(def) {
   }
   const c = T.calc({ mix });
   const preset = c.abv > T.LIM.spikedMax ? 'Spiked Slush Max' : 'Spiked Slush';
+  // Pour size by strength (review rule, Dec 17): under 9% 8 oz, 9–12% 6 oz, 12–15% 5 oz, over 15% 4 oz.
+  def = { ...def, pour: c.abv < 9 ? 8 : c.abv < 12 ? 6 : c.abv <= 15 ? 5 : 4 };
   const serv = Math.floor(c.oz / def.pour);
   // nutrition per serving
   let kcal = 0, carb = 0, fat = 0, prot = 0;
