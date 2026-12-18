@@ -2756,13 +2756,13 @@ const WM_DRINK_DEFAULTS = [
   [/^cold[- ]brew concentrate$/, "892348301", "Starbucks Signature Black Cold Brew Concentrate, 32 fl oz"],
   [/^cold brew coffee$/, "52694732", "SToK Black Unsweetened Cold Brew Coffee, 48 fl oz"],
   [/^ground coffee$/, "861275001", "Great Value French Roast Dark Ground Coffee, 12 oz"],
-  [/^eggnog$/, "116558599", "Pet Eggnog, 64 fl oz (half gallon)"],
+  [/^eggnog$/, "22153305", "Kemps Golden Eggnog, 64 fl oz (half gallon)"],
   [/^(dried )?hibiscus flowers?$/, "12371660223", "Suchiate Dried Hibiscus Flowers (Flor de Jamaica), 4 oz"],
   [/^black tea bags?$/, "10315396", "Great Value Black Tea Bags, 100 ct"],
   [/^cinnamon sticks?$/, "15332623100", "Great Value Cinnamon Sticks, 0.75 oz"],
   [/^honeydew( melon)?$/, "44391113", "Fresh Honeydew Melon, each"],
   [/^(seedless )?watermelon$/, "44391101", "Fresh Seedless Watermelon, each"],
-  [/^blood oranges?$/, "51259185", "Fresh Blood Oranges, 2 lb bag (about 6 ct)"],
+  [/^blood oranges?$/, "51259185", "Fresh Blood Oranges, 2 lb bag (about 6 ct)"], // "about 6 ct" is our estimate for a 2 lb bag, so a count of oranges buys enough bags
   [/^maraschino cherr(y|ies)$/, "10315487", "Great Value Maraschino Cherries, 10 oz"],
   [/^taj[ií]n( seasoning)?$/, "10849977", "Tajín Clásico Chili Lime Seasoning, 5 oz"],
   [/^club soda$/, "10448533", "Great Value Club Soda, 33.8 fl oz"],
@@ -2805,7 +2805,7 @@ function grocerySwap(it, r){
 // How many packages to buy: add up what the week's recipes need and divide by the package size in the product name.
 const PKG_UNITS = /^(can|jar|package|packet|bag|box|container|bottle|tub|head|bunch|sleeve|loaf|roll|tray|carton|pint|ball)$/;
 // a rotisserie chicken gives about 3 cups of meat; bananas come by the bunch; ramen comes 12 packets to a case
-const PACK_RULES = {'682789099': {cupsPer: 3, perLoose: 1}, '44390948': {min: 6}, '10450904': {pkgPer: 12}, '786004155': {pkgPer: 6}, '44390953': {min: 6}}; // bananas and apples: a week's worth for a houseful, not one
+const PACK_RULES = {'37743589': {cupsPer: 1.4, perLoose: 1}, '682789099': {cupsPer: 3, perLoose: 1}, '44390948': {min: 6}, '10450904': {pkgPer: 12}, '786004155': {pkgPer: 6}, '44390953': {min: 6}}; // cream of coconut: a 15 oz (net weight) can of dense syrup holds about 1.4 cups. bananas and apples: a week's worth for a houseful, not one
 function packSize(label){
   const l = String(label || '').toLowerCase(); let m; const o = {};
   // a weight range like "2.25-3.38 lb" is sold by the piece: count the middle of the range
@@ -3900,7 +3900,7 @@ async function boot(){
 }
 // For automated checks only: ?debug exposes the internals.
 if (/[?&]debug\b/.test(location.search)) window.__T = {weekDates, flexOf, flexBoundary, ironBanner, ironCfg, isIronDay, ironNext, ironScore, ironTier, inCat, plannable, menuText, daySlots, proteinNote, proteinOf, tileEmoji, nuOf, S, asLeanBeef, parseIngredient, ingOf, cleanName, whiteSwap, swapsList, fitsDay, reminder, groceryModel, groceryEntries, walmartModel, wmDefault, wmPick, packsFor, editWeek, getWeek, curStart, pick, generateWeek, render, scaleLine, aisleOf, FB, setFb: v => { fb = v; }};
-if (/[?&]debug\b/.test(location.search)) Object.assign(window.__T || {}, {buyCount, buyState, buyAuto, buyEdit, groceryText, writeWeek, migrateWeekStart, packsFor, WM_DRINK_DEFAULTS});
+if (/[?&]debug\b/.test(location.search)) Object.assign(window.__T || {}, {buyCount, buyState, buyAuto, buyEdit, groceryText, writeWeek, migrateWeekStart});
 if (/[?&]debug\b/.test(location.search)) Object.assign(window.__T || {}, {hasPlan, mealOn, isBoozy, filteredRecipes, rebuildRecipes, menuText, migrateWeekStart});
 boot();
 // ---------- updates (GitHub Pages) ----------
