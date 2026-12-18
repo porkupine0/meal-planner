@@ -50,6 +50,8 @@ Iron week:
 
 Groceries and slushies (Dec 17):
 - Blueberries by the pound buy one "Fresh Blueberries, 1 pint" (the product label has no size), so 1 3/4 lb puts 1 pint in the cart. Raise it with + in Check products.
-- About 50 slushie ingredients have no Walmart product yet (cream of coconut, agave nectar, nectars, cola, ginger beer, syrups, cold brew, dried hibiscus and others). They show under "Not sent" with a Search link. walmart.com was blocked from the cloud container, so no product IDs could be added.
+- Slushie ingredients now have default Walmart products (Dec 18, `WM_DRINK_DEFAULTS`). The IDs come from walmart.com product URLs in web search results; the pages themselves were not opened, because walmart.com blocks automated loads. A product that has since been discontinued or relisted will fail to add; pick another in Check products. Several of these (Goya passion fruit nectar, the hibiscus, the Torani syrups) are sold by outside sellers, so price and stock vary.
+- The Great Value frozen limeade and lemonade concentrates are now sweetened with a sugar and stevia blend. The slushie sugar figures assume regular concentrate, so those drinks (No-Rita, Cherry Limeade, Lemon Shandy) may freeze a little firmer. If that's a problem, buy a full-sugar brand instead.
+- Frozen peaches and raspberries for slushie purées are bought frozen, but the store list still files them under Produce.
 - The recipe window opened from a drink at ½× (or any batch) shows the full-batch amounts; the grocery list does scale. 1½× and 2× are more than one machine fill (the machine holds one batch).
 - Sugar % on the alcoholic slushies uses a sugar table that differs from some labels (coffee liqueur, grenadine, RumChata, elderflower liqueur): stored sugar can be off by up to about 2 points. No ABV, preset or pour changes.
