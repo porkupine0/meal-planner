@@ -59,7 +59,7 @@ Groceries and slushies (Dec 17):
 Recipe import (Dec 20):
 - Not tried against the real Claude API yet (no key in the build container); the tests feed canned replies. The request format (image blocks, the `web_fetch_20260318` tool, resuming a paused turn) follows the Claude API docs bundled with the coding tools; no web pages were opened for it.
 - Web fetch hands Claude the page's text, which may not include the JSON-LD block or the og:image tag, so some imports may come back without a picture or product links.
-- Web pictures are shown straight from the recipe site, not copied. A site that blocks this, or moves the photo, shows the tile instead.
+- Web pictures are shown straight from the recipe site, not copied. A site that blocks this, or moves the photo, shows the tile instead. Any https image address the page names is accepted, so a hostile page could point it at a tracking image.
 - Photo pictures are stored inside the recipe (about 15 to 30 KB each). Without family sync that is in the browser's own storage, which holds a few MB in all.
 - Editing an ingredient line on the review form drops that line's product link (links must match a saved line exactly).
 - The claude.ai copy can't import from a web address, and imports photos only if the artifact is republished with `sample: {images: true}`.

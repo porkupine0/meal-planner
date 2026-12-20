@@ -113,6 +113,20 @@ const text = t => ({content: [{type: 'text', text: t}], stop_reason: 'end_turn'}
   rec = await p.evaluate(() => Object.values(__T.S.custom).find(r => r.n === 'Shrimp Scampi'));
   ok(rec && rec.sf === true && rec.src === 'example.com' && !('im' in rec), 'seafood flagged, site name from the address');
   await p.click('[data-act="close"]');
+  // a dessert from a photo: type kept; unticking the picture and clearing a field survive a redraw (a sync update)
+  await p.click('[data-act="newrecipe"]'); await p.click('[data-act="impphoto"]');
+  await p.setInputFiles('#imp-files', [{name: 'cookies.png', mimeType: 'image/png', buffer: small}]); await p.waitForSelector('.imp-ph');
+  await queue(text(JSON.stringify({...RECIPE, name: 'Snickerdoodles', type: 'dessert', categories: [], dish_photo: 1, dish_box: null}))); await p.click('[data-act="impgo"]'); await p.waitForSelector('#newform');
+  ok(await p.$eval('#nf-k', e => e.value) === 'dessert', 'dish type from Claude prefills Type');
+  await p.uncheck('#nf-im'); await p.fill('#nf-s', ''); await p.evaluate(() => __T.render()); await p.waitForTimeout(100);
+  ok(await p.evaluate(() => !document.getElementById('nf-im').checked && document.getElementById('nf-s').value === '' && document.getElementById('nf-n').value === 'Snickerdoodles'), 'a redraw keeps the unticked picture and the cleared field');
+  await p.click('#newform [type="submit"]'); await p.waitForTimeout(300);
+  rec = await p.evaluate(() => Object.values(__T.S.custom).find(r => r.n === 'Snickerdoodles'));
+  ok(rec && rec.k === 'dessert' && rec.s === '' && !('im' in rec), 'saved as a dessert, without the picture or the cleared serving size');
+  await p.click('[data-act="close"]');
+  r = await tryUrl({code: 'paused'});
+  ok(/took too long/.test(r.err), 'a turn still paused: clear message');
+  await p.click('[data-act="close"]');
   // photos with no recipe in them
   await p.click('[data-act="newrecipe"]'); await p.click('[data-act="impphoto"]');
   await p.setInputFiles('#imp-files', [{name: 'cat.png', mimeType: 'image/png', buffer: small}]); await p.waitForSelector('.imp-ph');
@@ -147,6 +161,22 @@ const text = t => ({content: [{type: 'text', text: t}], stop_reason: 'end_turn'}
   await q.click('[data-act="impgo"]'); await q.waitForSelector('#newform');
   ok(await q.evaluate(() => __sampled.images === 1 && __sampled.isBlob && document.getElementById('nf-n').value === 'Baked Ziti Night' && !document.querySelector('.imp-pic')), 'claude.ai copy with images: photo sent as a Blob, form prefilled, no picture');
   ok(!errs2.length, 'no page errors in the claude.ai copy: ' + errs2.join(' | '));
+  // 5. the real request code, with a fake SDK served in place of the CDN one: a paused turn is resumed with its container, and a fetch that failed before the pause still counts
+  const c3 = await b.newContext({viewport: {width: 390, height: 844}});
+  await c3.route(/firebase|gstatic|googleapis|anthropic\.com/, r => r.abort());
+  await c3.route(/cdn\.jsdelivr\.net\/npm\/@anthropic-ai\/sdk/, r => r.fulfill({status: 200, contentType: 'text/javascript', body: 'export default class { constructor(o) { window.__sdkKey = o.apiKey; this.beta = {messages: {create: async q => window.__sdk(q)}}; } }'}));
+  await c3.addInitScript(() => { localStorage.setItem('sb.anthropicKey', 'sk-test'); window.__reqs = []; window.__sdk = async q => { __reqs.push(JSON.parse(JSON.stringify(q))); return __reqs.length === 1
+    ? {stop_reason: 'pause_turn', container: {id: 'cont_1'}, content: [{type: 'server_tool_use', id: 's1', name: 'web_fetch', input: {url: 'https://blocked.example/r'}}, {type: 'web_fetch_tool_result', tool_use_id: 's1', content: {type: 'web_fetch_tool_error', error_code: 'url_not_accessible'}}]}
+    : {stop_reason: 'end_turn', content: [{type: 'text', text: 'I was not able to open that page.'}]}; }; });
+  const u = await c3.newPage(); const errs3 = []; u.on('pageerror', e => errs3.push(e.message));
+  await u.goto('http://localhost:8800/?debug&nosw'); await u.waitForSelector('.tab'); await u.waitForTimeout(800);
+  await u.$eval('.tab[data-view="recipes"]', e => e.click()); await u.click('[data-act="newrecipe"]'); await u.click('[data-act="impurl"]');
+  await u.fill('#imp-url', 'https://blocked.example/r'); await u.click('[data-act="impgo"]'); await u.waitForSelector('#imp-err');
+  const reqs = await u.evaluate(() => __reqs);
+  ok(/couldn't read that page/.test(await u.$eval('#imp-err', e => e.textContent)), 'real request code: failed fetch before a pause still reads as an unreadable page');
+  ok(reqs.length === 2 && reqs[1].container === 'cont_1' && reqs[1].messages.length === 2 && reqs[1].messages[1].role === 'assistant' && !reqs[0].container, 'paused turn resumed with the container and the paused reply');
+  ok(reqs[0].tools?.[0]?.type === 'web_fetch_20260318' && reqs[0].output_config?.effort === 'medium' && reqs[0].fallbacks === 'default' && await u.evaluate(() => __sdkKey) === 'sk-test', 'request carries the web fetch tool, effort, fallbacks and the key');
+  ok(!errs3.length, 'no page errors with the fake SDK: ' + errs3.join(' | '));
   await b.close();
   console.log(fail.length ? `\n${fail.length} failed` : '\nall passed'); process.exit(fail.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

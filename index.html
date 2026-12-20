@@ -3180,7 +3180,7 @@ async function aiAskBlocks(content, {tools} = {}){
   const key = getKey(); if (!key) throw {code:'no_key'};
   const mod = await import(SDK_URL); const Anthropic = mod.default || mod.Anthropic;
   const client = new Anthropic({apiKey: key, dangerouslyAllowBrowser: true});
-  const messages = [{role: 'user', content}]; let resp, container;
+  const messages = [{role: 'user', content}]; let resp, container; const all = [];
   // a long server-tool turn can pause: send it back unchanged so the server carries on (a few times at most)
   for (let n = 0; n < 4; n++) {
     resp = await client.beta.messages.create({
@@ -3191,11 +3191,13 @@ async function aiAskBlocks(content, {tools} = {}){
       messages,
     });
     if (resp.container?.id) container = resp.container.id;
+    all.push(...(resp.content || []));
     if (resp.stop_reason !== 'pause_turn') break;
     messages.push({role: 'assistant', content: resp.content});
   }
   if (resp.stop_reason === 'refusal') throw {code:'refusal'};
-  return resp;
+  if (resp.stop_reason === 'pause_turn') throw {code:'paused'};
+  return {...resp, content: all}; // every round's blocks, so tool results from before a pause are kept
 }
 // The answer is the text after the last tool call (text before it is Claude saying what it's about to do).
 function replyText(resp){
@@ -3207,7 +3209,7 @@ function replyText(resp){
 // Saved like any custom recipe, plus optional fields: im (picture: https URL or a small JPEG data URL) and
 // pl ([{i: ingredient line as saved in r.i, url: Walmart or Hy-Vee product page}], links the recipe page gave).
 const IMP_MAX_PHOTOS = 10, IMP_EDGE = 1600, IM_W = 320, IM_H = 240, IM_MAX = 40000; // IM_MAX: data URL length (about 30 KB)
-const impShape = () => `"name": "recipe name", "description": "one sentence about the dish, from the recipe if it has one", "categories": ["codes from: ${TAGS.map(([k,l]) => `${k}=${l}`).join(', ')}"], "total_minutes": 45, "hands_on_minutes": 20, "servings": "4", "ingredients": ["one ingredient line per string, exactly as written, amount first; a section heading like For the sauce: is its own string"], "steps": ["one step per string, as written"]`;
+const impShape = () => `"name": "recipe name", "description": "one sentence about the dish, from the recipe if it has one", "categories": ["codes from: ${TAGS.map(([k,l]) => `${k}=${l}`).join(', ')}"], "total_minutes": 45, "hands_on_minutes": 20, "servings": "4", "type": "one of: main (a dinner), side, app (appetizer), dessert, bkfst (breakfast)", "ingredients": ["one ingredient line per string, exactly as written, amount first; a section heading like For the sauce: is its own string"], "steps": ["one step per string, as written"]`;
 const IMP_RULES = `Copy the recipe as written. Don't change ingredients, amounts or steps, don't leave anything out, and don't add anything that isn't there. Fix only obvious misreadings and split run-together lines. If the recipe doesn't give the minutes or servings, give your best estimate.`;
 function importPhotoPrompt(photos){
   return `${photos.length === 1 ? 'This photo shows' : `These ${photos.length} photos show`} one recipe: a cookbook page, a recipe card or a screenshot${photos.length > 1 ? ', maybe spread over the photos in order' : ''}. Read it.
@@ -3237,6 +3239,7 @@ function parseImport(v){
   if (typeof v === 'string') { const a = v.indexOf('{'), b = v.lastIndexOf('}'); if (a < 0 || b < a) throw {code:'bad_output'}; o = JSON.parse(v.slice(a, b + 1)); }
   if (o && o.error) throw {code: o.error === 'no_recipe' ? 'no_recipe' : 'unreadable'};
   const r = parseRecipeJSON(o);
+  r.kind = ['main','side','app','dessert','bkfst'].includes(o.type) ? o.type : 'main';
   const n = Math.round(+o.dish_photo); r.photo = n >= 1 ? n : null;
   const box = Array.isArray(o.dish_box) && o.dish_box.length === 4 && o.dish_box.map(Number); r.box = box && box.every(Number.isFinite) ? box : null;
   r.site = String(o.site || '').trim().slice(0, 60);
@@ -3305,6 +3308,7 @@ function importErrorText(e, kind){
   if (c === 'no_recipe') return kind === 'photo' ? "Claude didn't find a recipe in those photos. Try clear photos of the whole recipe, in order." : "Claude didn't find a recipe on that page.";
   if (c === 'unreadable') return "Claude couldn't read that page. Some sites block it. Try a screenshot of the recipe with Import from photos instead.";
   if (c === 'bad_photo') return "Couldn't open that picture. Try a photo or screenshot in JPEG or PNG.";
+  if (c === 'paused') return 'Claude took too long reading that. Try again.';
   if (c === 'images_unavailable') return 'Reading photos needs your Claude key on the phone app.';
   return aiErrorText(e);
 }
@@ -3321,7 +3325,7 @@ async function runImport(m){
     let im = '';
     if (m.kind === 'url') im = r.image;
     else if (r.photo && m.photos[r.photo - 1]) im = dishPicture(m.photos[r.photo - 1], r.box);
-    openModal({type:'new', pre:{n:r.name, h:r.hands, t:r.total, s:r.servings, k:'main', c:r.categories, i:r.ingredients.join('\n'), d:r.steps.join('\n\n'), u: m.kind === 'url' ? m.url : ''},
+    openModal({type:'new', pre:{n:r.name, h:r.hands, t:r.total, s:r.servings, k:r.kind, c:r.categories, i:r.ingredients.join('\n'), d:r.steps.join('\n\n'), u: m.kind === 'url' ? m.url : ''},
       imp:{kind:m.kind, src: m.kind === 'url' ? (r.site || siteName(m.url) || 'From the web') : 'From photos', de:r.description, im, pl:r.links}});
   } catch (e) { if (S.modal !== m) return; m.err = importErrorText(e, m.kind); m.state = 'form'; renderModal(); }
 }
@@ -3586,6 +3590,11 @@ function flSync(){ // update in place so the number box keeps focus while typing
 
 function renderModal(){
   const m = S.modal; if (!m) return;
+  if (m.type === 'new' && m.pre && document.getElementById('newform')) { // an import's review form is drawn from m.pre: keep what was typed, cleared or unticked
+    const v = id => document.getElementById(id)?.value ?? '';
+    Object.assign(m.pre, {n: v('nf-n'), h: v('nf-h'), t: v('nf-t'), s: v('nf-s'), k: v('nf-k'), i: v('nf-i'), d: v('nf-d'), u: v('nf-u'), c: [...document.querySelectorAll('.nf-c:checked')].map(x => x.value)});
+    const box = document.getElementById('nf-im'); if (box && m.imp) m.imp.noIm = !box.checked;
+  }
   let title = '', body = '', head = '';
   if (m.type === 'recipe' && m.edit && S.byId[m.id]) {
     title = 'Edit ' + S.byId[m.id].n; body = editBody(m);
@@ -3661,7 +3670,7 @@ function renderModal(){
     const warn = imp ? [SEAFOOD.test((pre.n || '') + ' ' + (pre.i || '')) ? '<b>Seafood:</b> it stays in the recipe box but is never planned.' : '',
       redKind(pre.n || '', (pre.i || '').split('\n'), pre.d || '') ? '<b>Red sauce:</b> the recipe shows the white-sauce swap.' : ''].filter(Boolean) : [];
     body = `${imp ? `<p style="margin:0">Claude copied this ${imp.kind === 'url' ? `from <b>${esc(imp.src)}</b>` : 'from your photos'}. Fix anything it got wrong, then save.</p>
-      ${im ? `<div class="imp-pic"><img src="${esc(im)}" alt="" referrerpolicy="no-referrer" onerror="this.closest('.imp-pic').hidden=true"><label><input type="checkbox" id="nf-im" checked> Use this picture</label></div>` : ''}
+      ${im ? `<div class="imp-pic"><img src="${esc(im)}" alt="" referrerpolicy="no-referrer" onerror="this.closest('.imp-pic').hidden=true"><label><input type="checkbox" id="nf-im" ${imp.noIm ? '' : 'checked'}> Use this picture</label></div>` : ''}
       ${warn.map(w => `<div class="tip" style="margin:0">${w}</div>`).join('')}
       ${(imp.pl || []).length ? `<p class="muted" style="margin:0;font-size:13px">The page links ${imp.pl.length} product${imp.pl.length > 1 ? 's' : ''} for its ingredients. They're kept with the recipe for Find links.</p>` : ''}`
       : `<div class="row imp-row"><button type="button" class="btn" data-act="impphoto">${I.plus}Import from photos</button><button type="button" class="btn" data-act="impurl">${I.plus}Import from a web address</button></div>`}
@@ -3803,6 +3812,8 @@ function renderModal(){
   const nm = $('.modal'); if (keepScroll) nm.scrollTop = keepScroll; m._shown = m.type + (m.id||m.day||'');
   if (actId && !m.focus) { const el = document.getElementById(actId); if (el) { el.focus({preventScroll:true}); if (actSel) try { el.setSelectionRange(...actSel); } catch {} } }
   if (m.type === 'copy') { const t = $('#copy-ta'); t.focus(); t.select(); }
+  // its own listener (not the page's): a picker left open while the modal was redrawn reports to the old, detached input
+  if (m.type === 'import') $('#imp-files')?.addEventListener('change', e => { const files = [...e.target.files]; e.target.value = ''; if (S.modal === m) addImportPhotos(m, files); });
   if (m.focus) { const el = document.getElementById(m.focus); if (el) { el.focus(); const v = el.value; el.setSelectionRange?.(v.length, v.length); } m.focus = null; }
 }
 
@@ -3990,7 +4001,6 @@ function addFromInput(id, fn){ const el = document.getElementById(id); const v =
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.cooking) { S.modal.done[t.dataset.cooking] = t.checked; return; }
-  if (t.id === 'imp-files' && S.modal?.type === 'import') { const files = [...t.files]; t.value = ''; return addImportPhotos(S.modal, files); }
   if (t.dataset.lofrom) { const id = t.dataset.lofrom; const v = t.value; editWeek(w => { const d = w.days[id]; if (d.from && w.days[d.from] && w.days[d.from].scale === 2 && d.from !== v) w.days[d.from].scale = 1; d.from = v || null; if (v && w.days[v] && (w.days[v].scale || 1) < 2) w.days[v].scale = 2; }); if (v) toast(`${DOWL[parseISO(v).getDay()]} is now a double batch, so there are leftovers.`); return; }
   if (t.dataset.mscale) { const [mid, mk] = t.dataset.mscale.split('|'); editWeek(w => { const v = w.days[mid] && w.days[mid][mk]; if (v && v.r) v.s = +t.value; }); return; }
   if (t.dataset.scale) { const id = t.dataset.scale; editWeek(w => { w.days[id].scale = +t.value; }); return; }
