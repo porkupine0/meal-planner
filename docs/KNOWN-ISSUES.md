@@ -55,3 +55,12 @@ Groceries and slushies (Dec 17):
 - Frozen peaches and raspberries for slushie purées are bought frozen, but the store list still files them under Produce.
 - The recipe window opened from a drink at ½× (or any batch) shows the full-batch amounts; the grocery list does scale. 1½× and 2× are more than one machine fill (the machine holds one batch).
 - Sugar % on the alcoholic slushies uses a sugar table that differs from some labels (coffee liqueur, grenadine, RumChata, elderflower liqueur): stored sugar can be off by up to about 2 points. No ABV, preset or pour changes.
+
+Recipe import (Dec 20):
+- Not tried against the real Claude API yet (no key in the build container); the tests feed canned replies. The request format (image blocks, the `web_fetch_20260318` tool, resuming a paused turn) follows the Claude API docs bundled with the coding tools; no web pages were opened for it.
+- Web fetch hands Claude the page's text, which may not include the JSON-LD block or the og:image tag, so some imports may come back without a picture or product links.
+- Web pictures are shown straight from the recipe site, not copied. A site that blocks this, or moves the photo, shows the tile instead.
+- Photo pictures are stored inside the recipe (about 15 to 30 KB each). Without family sync that is in the browser's own storage, which holds a few MB in all.
+- Editing an ingredient line on the review form drops that line's product link (links must match a saved line exactly).
+- The claude.ai copy can't import from a web address, and imports photos only if the artifact is republished with `sample: {images: true}`.
+

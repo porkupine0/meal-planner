@@ -14,6 +14,7 @@ A weekly family meal planner. It runs entirely in the browser: open `index.html`
 - **Change days (holidays, a different pickup day):** under the week's dates, **Change days** lets a week take a night from the week next to it or give one away (Add / Drop at the start or the end). A night that moves takes its dinner, notes, meals and groceries with it, so the next week's list includes it. Example: pickup moves from Friday to Wednesday, so this week drops Wed and Thu and next week runs Wed through the following Thu (9 nights). Nights already past can't move. Saved as `settings.weekFlex` (a week's usual first day → days earlier or later it really starts), synced key by key; changing the week start day clears it.
 - **Sides:** pick a side recipe or just type one, like "fruit" or "chips", and it goes on the grocery list.
 - **Create with Claude:** describe what you're in the mood for, match a night's category, or ask for something new, and Claude writes a recipe that follows the family rules (no seafood, no red sauce). On this GitHub site it needs an Anthropic API key, which you add in Settings and which is stored only in your browser.
+- **Import a recipe:** Recipes → **Add** → **Import from photos** (take or choose one or more photos of a cookbook page, a recipe card or a screenshot) or **Import from a web address** (paste a recipe page's link). Claude reads it and the Add form opens filled in so you can fix anything before saving. The recipe is kept as written; seafood and red sauce are flagged the same way as other recipes, so the white-sauce swap shows. Needs the Anthropic API key, like Create with Claude.
 - **Use up first:** track leftover ingredients from the Plan page. The planner favors recipes that use them early in the week.
 - **One meal from your leftovers:** Claude writes a single recipe that uses every leftover you've listed, checks which ones it used, and lets you plan it for any night.
 - **Busy nights:** mark nights as busy (in Settings for every week, or per week) and they get a quick or slow cooker meal.
@@ -116,6 +117,20 @@ service cloud.firestore {
 
 In **Authentication → Settings → Authorized domains**, add the GitHub Pages domain (for example `yourname.github.io`). The Claude version of the board keeps using Claude's own storage and doesn't use Firebase.
 
+## Importing recipes
+
+Recipes → **Add** shows **Import from photos** and **Import from a web address** above the form.
+
+- **Photos:** up to 10 photos in one go (the camera or the photo library). Each is shrunk to about 1600 px on the long side and sent to Claude in one request. If one of the photos shows the finished dish, a 320×240 picture of it (about 15 to 30 KB) is cut out and becomes the recipe's picture.
+- **Web address:** Claude opens the page with its web fetch tool (a browser can't read other sites directly), preferring the page's structured recipe data. The site's name becomes the source, the link is kept, and the page's main photo becomes the recipe's picture (shown straight from the site; if it stops loading, the usual tile shows). If the page links Walmart or Hy-Vee products for its ingredients, those links are kept with the recipe for **Find links**.
+- **Review:** the Add form opens filled in, with the picture (untick **Use this picture** to leave it out) and notes for seafood or red sauce. Nothing is saved until you tap **Save recipe**.
+- **claude.ai copy:** web addresses always need the API key on the phone app. Photos work only where the artifact is allowed to send images to Claude; otherwise it says to use the phone app.
+
+Data shape (all optional and additive on custom recipes, `custom/<id>`; older versions of the app ignore them):
+- `im`: the recipe's picture: an `https://` image URL (web import) or a small `data:image/jpeg;base64,…` (photo import). Thumbnails, the recipe's top picture and the pick lists use it before `thumbs.json`. Well under Firestore's 1 MiB document limit.
+- `pl`: `[{i, url}]`, product links the recipe page gave: `i` is the ingredient line exactly as saved in `r.i`, `url` a `walmart.com/ip/…` or `hy-vee.com/…/p/…` page. Not copied into the shared product maps; Find links reads `r.pl` first. Left out when there are none, and a link is dropped if you change its ingredient line before saving.
+- `imp`: `'photo'` or `'url'`, how it was imported. `src` is the site's name or "From photos" and `u` the page's address.
+
 ## Editing and adjusting recipes
 
 Open any recipe and tap **Edit or adjust**. Change the name, servings, ingredients (one per line) or directions and tap **Save changes**. The grocery list uses the edited version. **Adjust with Claude** rewrites the recipe for a change you describe (white sauce instead of red, healthier, quicker, slow cooker, use the fridge leftovers, or anything you type); review what it filled in, then save or tap **Undo**. **Restore original** puts back the imported version of one of your recipes.
@@ -129,6 +144,8 @@ In Settings, set a next start date, how many days it repeats and how many days i
 `node tests/grocery.js` runs every ingredient line in `recipes.json` through the app's parser and Walmart matcher and compares the result to `tests/grocery-golden.json`. After an intended change to the grocery engine or the catalog, review the differences it prints and accept them with `node tests/grocery.js --update`. Needs Playwright.
 
 `tools/nutrition.js` reads the nutrition text on recipes and estimates it from ingredients. Run `node tools/nutrition.js test` for its checks. The planner uses it softly: dinners at or above 28 g protein, no more than two nights over 900 kcal a week, no two heavy nights in a row. Unknown nutrition always counts as fine, and 4 and 5 star favorites always pass the protein line. Night types are soft preferences too: Mexican nights lean to tacos, burritos, fajitas, nachos and quesadillas; Slow Cooker nights to recipes that start in the morning; Pasta nights to recipes with pasta. When fewer than 12 recipes fit, the whole category is used. Favorites under 28 g can carry one optional protein add-on (an "Optional:" ingredient line and a closing sentence; the grams it adds are saved as `pAdd`), shown as "20 g protein · 34 with add-on"; optional lines show on the grocery list but stay out of the Walmart cart. Choosing a night by hand shows a quiet "Beef again: Mon and Wed too" note when the same main protein is on a neighboring night.
+
+`node tests/import-smoke.js` (app served on :8800) imports at 390 px with the Claude call stubbed (there's no key in CI): two photos (the big one shrunk to 1600 px, both sent as JPEG image blocks in one request), the review form filled in, the 320×240 dish picture, the saved `src`/`u`/`im`/`pl`, the thumbnail and top picture using `im`, a broken web picture falling back to the tile, a junk reply, no recipe, a page that couldn't be read, a bad address, seafood, no key, and the claude.ai copy with and without images. `SHOTS=<dir>` saves screenshots.
 
 `node tests/iron-smoke.js` checks Iron week: the Settings fields, the banner and heads-up, the night marker and chip, the vitamin C tip, and that nothing shows when it is off. The `settings-iron` sync scenario (`MOCKFILE=fbmock2f.js node tests/sync/run.js settings-iron 10`) checks that the Iron week settings sync between phones without losing other settings.
 
