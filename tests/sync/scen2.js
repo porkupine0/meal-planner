@@ -119,14 +119,14 @@ SP['hyvee-old-phone'] = async ({ browser, docs, prof }) => {
   const R = new H.Relay(clone(docs)); const A = await H.phone(browser, R, 'A', { lat: prof }), B = await H.phone(browser, R, 'B', { lat: prof, html: OLD_HTML });
   if (await B.ev(() => 'hvPick' in __T)) throw new Error('phone B is not running the old app');
   await go(A, 'grocery'); await go(B, 'grocery');
-  const ik = (await A.ev(() => [...document.querySelectorAll('select[data-store]')].map(s => s.dataset.store))).filter(k => k.startsWith('i:')).map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-  const [x1, x2, y, z] = ik; const sel = k => 'select[data-store="' + k.replace(/"/g, '\\"') + '"]';
+  const ik = (await A.ev(() => [...document.querySelectorAll('select[data-store]')].filter(s => s.value === 'walmart').map(s => s.dataset.store))).filter(k => k.startsWith('i:')).map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const [x1, x2, y, z] = ik; const ek = k => k.replace(/"/g, '\\"'), sel = k => 'select[data-store="' + ek(k) + '"]';
   const setSel = (P, k, v) => P.ev(([s, v]) => { const e = document.querySelector(s); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); }, [sel(k), v]);
-  const hvSave = async (k, id) => { await setSel(A, k, 'hyvee'); await sleep(120); await click(A, '#hv-box [data-act="hvset"][data-key="' + k + '"]'); await sleep(60); await setIn(A, '#hv-url', 'https://www.hy-vee.com/aisles-online/p/' + id); await click(A, '[data-act="hvsave"]'); };
+  const hvSave = async (k, id) => { await setSel(A, k, 'hyvee'); await sleep(120); await click(A, '#hv-box [data-act="hvset"][data-key="' + ek(k) + '"]'); await sleep(60); await setIn(A, '#hv-url', 'https://www.hy-vee.com/aisles-online/p/' + id); await click(A, '[data-act="hvsave"]'); };
   // the board already has one Hy-Vee item with a product when the old phone loads it
   await hvSave(x1, '1111111'); await H.quiesce(R, 600); await go(B, 'grocery');
   const oldWm = async () => { await setSel(B, y, 'sams'); await sleep(rnd([80, 300])); await go(B, 'grocery'); await click(B, '[data-act="wmedit"]'); await sleep(80);
-    await click(B, '[data-act="wmset"][data-key="' + z + '"]'); await sleep(60); await setIn(B, '#wm-url', 'https://www.walmart.com/ip/99887766'); await click(B, '[data-act="wmsave"]'); };
+    await click(B, '[data-act="wmset"][data-key="' + ek(z) + '"]'); await sleep(60); await setIn(B, '#wm-url', 'https://www.walmart.com/ip/99887766'); await click(B, '[data-act="wmsave"]'); };
   await Promise.all([hvSave(x2, '2222222'), sleep(rnd([0, 700])).then(oldWm)]); await H.quiesce(R);
   const w = R.store['app/walmart'] || {}, st = w.stores || {}, hv = w.hyvee || {}, lost = [];
   if (st[x1] !== 'hyvee') lost.push('store ' + x1); if (st[x2] !== 'hyvee') lost.push('store ' + x2); if (st[y] !== 'sams') lost.push('sams ' + y);

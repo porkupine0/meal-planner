@@ -2236,8 +2236,12 @@ const wmSearch = name => 'https://www.walmart.com/search?q=' + encodeURIComponen
 // plus a link per item. Picks are saved per item like Walmart's: S.walmart.hyvee = {<item key>: {url, label, qty, name, auto?}}.
 const HV_HOME = 'https://www.hy-vee.com/aisles-online';
 const hvSearch = name => HV_HOME + '/search?search=' + encodeURIComponent(name);
-const hvItemId = text => { const t = String(text || '').trim(); const m = t.match(/^(?:https?:\/\/)?(?:[\w-]+\.)*hy-vee\.com\/aisles-online\/p\/(\d{3,})(?:[/?#]|$)/i) || t.match(/^(\d{3,})$/); return m ? m[1] : null; };
 const hvUrl = id => HV_HOME + '/p/' + id;
+// the link can come inside share text ("Check out … https://www.hy-vee.com/aisles-online/p/123"): find it anywhere
+const HV_LINK_RE = /(?:https?:\/\/)?(?:[\w-]+\.)*hy-vee\.com\/aisles-online\/p\/(\d{3,})(?:[/?#][^\s"'<>]*)?(?=$|[\s"'<>)])/i;
+const hvLink = text => { const t = String(text || '').trim(); const m = t.match(HV_LINK_RE); if (m) return {id: m[1], url: /^https?:/i.test(m[0]) ? m[0].split('#')[0] : 'https://' + m[0].split('#')[0]};
+  const n = t.match(/^(\d{3,})$/); return n ? {id: n[1], url: hvUrl(n[1])} : null; };
+const hvItemId = text => (hvLink(text) || {}).id || null;
 const hvPick = key => { const p = (S.walmart.hyvee || {})[key]; const id = p && hvItemId(p.url); return id ? {...p, id: 'hv' + id, hvId: id} : null; };
 const STORE_NAME = {walmart: 'Walmart', sams: "Sam's Club", hyvee: 'Hy-Vee'}, STORE_CHIP = {sams: "Sam's", hyvee: 'Hy-Vee'};
 function wmItemId(text){
@@ -2898,14 +2902,29 @@ const BIG_STAPLE = /^s:(milk|sandwich bread)$/; // milk and sandwich bread go fa
 const bigHouse = () => (+S.settings.family || 0) >= 5;
 const buyKey = g => g.core != null ? 'i:' + g.core : g.key; // a recipe line (g.core) or a staple / added item ({key})
 // a Hy-Vee item counts packages by its Hy-Vee product when it has one, else by the Walmart product, as a size guide
-const buyPick = (key, name, parts) => (storeOf(key) === 'hyvee' && hvPick(key)) || wmPick(key, name, parts);
-const buyAuto = g => g.core != null ? (g.opt ? 0 : packsFor(g.parts, buyPick('i:' + g.core, g.name, g.parts), g.name)) : BIG_STAPLE.test(g.key) && bigHouse() ? 2 : 1;
+// (a Hy-Vee product named with no size borrows the Walmart product's size, with the Hy-Vee "how many")
+const buyPick = (key, name, parts) => { const wp = wmPick(key, name, parts), hp = storeOf(key) === 'hyvee' && hvPick(key); if (!hp) return wp;
+  return Object.keys(packSize(hp.label)).length || !wp ? hp : {...wp, qty: hp.qty, auto: hp.auto}; };
+// a staple or added item at Hy-Vee uses the "how many" saved with its Hy-Vee product
+const hvQty = key => { const hp = storeOf(key) === 'hyvee' && hvPick(key); return hp && !hp.auto ? Math.max(1, Math.min(24, +hp.qty || 1)) : 1; };
+const buyAuto = g => g.core != null ? (g.opt ? 0 : packsFor(g.parts, buyPick('i:' + g.core, g.name, g.parts), g.name)) : Math.max(BIG_STAPLE.test(g.key) && bigHouse() ? 2 : 1, hvQty(g.key));
 // a bare number (saved by an early test build) reads as {n, was: null}: an edit that never goes stale
 const buyEdit = (key, w) => { const v = ((w || {}).buy || {})[key]; const o = typeof v === 'number' ? {n: v, was: null} : v && typeof v === 'object' ? v : null;
   return o && typeof o.n === 'number' && o.n >= 0 ? {n: Math.min(24, Math.round(o.n)), was: typeof o.was === 'number' ? o.was : null} : null; };
 function buyState(g, w){ const auto = buyAuto(g), e = buyEdit(buyKey(g), w), stale = !!e && e.was != null && e.was !== auto;
   return {auto, e, stale, n: e && !stale ? e.n : auto, diff: !!e && !stale && e.n !== auto}; }
 const buyCount = (g, w) => buyState(g, w).n;
+// Moving an item to or from Hy-Vee, or changing its Hy-Vee product, can change the computed count. A number you set for this week
+// is a choice, not something the list changed under you, so it stays in effect (its "was" follows the new count).
+function keepBuy(key, change){
+  const w0 = getWeek(curStart()), e = buyEdit(key, w0);
+  const g = () => Object.values(groceryModel().groups).find(x => 'i:' + x.core === key) || {key};
+  const before = e && e.was != null && !isDraft(curStart()) ? buyAuto(g()) : null;
+  change();
+  if (before == null || e.was !== before) return;
+  const now = buyAuto(g()); if (now === before) return;
+  editWeek(w => { if (!w.buy || !w.buy[key]) return; if (w.buy[key].n === now) delete w.buy[key]; else w.buy[key] = {...w.buy[key], was: now}; });
+}
 function walmartModel(m){
   const ch = m.w.checked || {};
   const rows = [
@@ -2945,7 +2964,8 @@ function viewGrocery(){
   const m = groceryModel(); const w = m.w; const ch = w.checked || {};
   const edit = !!S.wmEdit; const done = [];
   const li = (k, name, qty, sub, extra='', cls='', prod='') => `<li class="${ch[k]?'done':''} ${cls}"><input type="checkbox" class="check" id="ck-${hashStr(k)}" data-check="${esc(k)}" ${ch[k]?'checked':''} aria-label="${esc(name)}"><label class="it-b" for="ck-${hashStr(k)}"><div class="it-name">${qty?`<span class="it-qty">${esc(qty)}</span> `:''}${esc(name)}</div>${sub?`<div class="it-for">${sub}</div>`:''}${prod}</label>${extra}</li>`;
-  const view = S.storeView || 'all';
+  // a store filter with nothing left at that store (its last item moved or checked off) shows everything, so the list never goes blank
+  const view = S.storeView && groceryEntries(m).some(e => !e.checked && e.store === S.storeView) ? S.storeView : 'all';
   // Recipe ingredients also get "Pantry": we already have it, so it joins the pantry list and drops off the list.
   const storeSel = (key, name) => { const st = storeOf(key); const pan = key.startsWith('i:') ? key.slice(2) : '';
     return `<label class="store-pick ${st}"><span aria-hidden="true">${STORE_CHIP[st] || '⋯'}</span><select data-store="${esc(key)}" ${pan ? `data-pantry="${esc(pan)}"` : ''} aria-label="Store for ${esc(name)}: ${STORE_NAME[st] || 'Walmart'}">${STORES.map(([v,l]) => `<option value="${v}" ${st === v ? 'selected' : ''}>${l}</option>`).join('')}${pan ? '<option value="pantry">In my pantry</option>' : ''}</select></label>`; };
@@ -2984,7 +3004,7 @@ function viewGrocery(){
   const t = new Date(); const midweek = groceryFrom({...w, listAll: false});
   return `<div class="g-wrap"><div class="section-h"><div><div class="label">${m.from ? `${esc(fmtD(parseISO(m.from)))} – ${MON[dates.at(-1).getMonth()]} ${dates.at(-1).getDate()}` : `${MON[dates[0].getMonth()]} ${dates[0].getDate()} – ${MON[dates.at(-1).getMonth()]} ${dates.at(-1).getDate()}`} · ${planned + (m.slotMeals || 0)} meal${planned + (m.slotMeals || 0) === 1 ? '' : 's'}${m.slotDrinks ? ` · ${m.slotDrinks} drink${m.slotDrinks === 1 ? '' : 's'}` : ''}</div><h1>Grocery list</h1></div>
     <div class="row"><button class="btn" data-act="copylist" ${m.total?'':'disabled'}>${I.share}Send list</button></div></div>
-    ${(() => { const ents = groceryEntries(m).filter(e => !e.checked); const nS = ents.filter(e => e.store === 'sams').length, nH = ents.filter(e => e.store === 'hyvee').length, nW = ents.length - nS - nH, nSbuy = ents.filter(e => e.store === 'sams' && e.packs > 0).length, nHbuy = ents.filter(e => e.store === 'hyvee' && e.packs > 0).length;
+    ${(() => { const ents = groceryEntries(m).filter(e => !e.checked); const nS = ents.filter(e => e.store === 'sams').length, nH = ents.filter(e => e.store === 'hyvee').length, nW = ents.length - nS - nH, nSbuy = ents.filter(e => e.store === 'sams' && e.packs > 0).length, nHbuy = hyveeItems(m).length;
       // In the store the list comes first: one compact row for ordering, and a sticky bar with progress and the store filter.
       return `${edit ? `<div class="wm-bar editing"><div class="grow"><b>Pick Walmart products</b><div class="muted" style="font-size:13px">Tap a product to change it, or <b>+ Walmart</b> to pick one. Each pick is saved for every week. Use <b>−</b> and <b>+</b> to change how many to buy this week; 0 skips it.</div></div><button class="btn primary" data-act="wmedit">Done</button></div>`
         : `<div class="order-row">${n ? `<a class="btn primary" href="${esc(wm.url)}" target="_blank" rel="noopener" data-wmcart aria-label="Add ${n} product${n === 1 ? '' : 's'} to Walmart cart">${I.cart}Walmart cart · ${n}</a>` : `<button class="btn primary" data-act="wmedit">${I.cart}Set up Walmart pickup</button>`}${nSbuy ? `<button class="btn" data-act="sendsams" aria-label="Send Sam's Club list, ${nSbuy} item${nSbuy === 1 ? '' : 's'}">${I.share}Sam's list · ${nSbuy}</button>` : ''}${nHbuy ? `<a class="btn" href="#hv-box" data-act="hvjump" aria-label="Hy-Vee pickup, ${nHbuy} item${nHbuy === 1 ? '' : 's'}">${I.cart}Hy-Vee · ${nHbuy}</a>` : ''}${n ? `<button class="btn ghost" data-act="wmedit">Check products</button>` : ''}</div>`}
@@ -2996,7 +3016,7 @@ function viewGrocery(){
     ${!m.total ? `<div class="empty">Nothing on the list yet. Plan some meals or add weekly staples in Settings.</div>` : ''}
     ${staplesHTML}${aisles}${extrasHTML}
     <div class="addrow"><input type="text" id="extra-in" placeholder="Paper towels, snacks…" aria-label="Add grocery item"><button class="btn" data-act="addextra">${I.plus}Add</button></div>
-    ${hyveeSection(m)}
+    ${view === 'all' || view === 'hyvee' ? hyveeSection(m) : ''}
     ${!edit && (n || wm.missing.length) ? `<details class="wm-check" style="margin-top:18px" ${S.wmSent ? 'open' : ''}><summary><b>${S.wmSent ? 'Did everything make it into the cart?' : 'What goes in your Walmart cart'}</b> <span class="muted">${n} product${n === 1 ? '' : 's'} in your cart${wm.missing.length ? ` · ${wm.missing.length} with no product picked` : ''}</span></summary>
       <p class="muted" style="margin:0 0 8px;font-size:13px">Walmart can skip items it doesn't have at your store, without telling you. Check your cart against this list, and tap <b>Open</b> to add anything missing. Optional items, beer, wine and spirits, and Sam's Club items aren't sent.</p>
       ${n ? `<ul class="items">${wm.mapped.map(x => `<li><div class="it-b"><div class="it-name"><span class="it-qty">${x.n} ×</span> ${esc(x.p.label || ('Item #' + x.p.id))}</div><div class="it-for">for ${esc(x.name)}</div></div><a class="btn sm it-x" href="https://www.walmart.com/ip/${esc(x.p.id)}" target="_blank" rel="noopener">Open</a></li>`).join('')}</ul>` : ''}
@@ -3983,12 +4003,13 @@ document.addEventListener('click', async e => {
     case 'hvjump': e.preventDefault(); { const b = $('#hv-box'); if (b) b.scrollIntoView({behavior: 'smooth', block: 'start'}); } return;
     case 'hvset': return openModal({type:'hv', key:t.dataset.key, name:t.dataset.name, focus:'hv-url'});
     case 'hvsave': {
-      const m = S.modal; const raw = $('#hv-url').value.trim(); const id = hvItemId(raw);
-      if (!id) { m.err = raw ? "That isn't a Hy-Vee product link. Open the product on hy-vee.com (Aisles Online) and copy the address: it has /aisles-online/p/ and a number in it." : 'Paste a Hy-Vee product link first.'; m.focus = 'hv-url'; return renderModal(); }
-      S.walmart.hyvee = {...(S.walmart.hyvee || {}), [m.key]: {url: /^https?:/i.test(raw) ? raw.split('#')[0] : hvUrl(id), qty: Math.max(1, +$('#hv-qty').value || 1), label: $('#hv-label').value.trim(), name: m.name}};
-      saveWalmart(); closeModal(); render(); toast('Hy-Vee product saved'); return;
+      const m = S.modal; const raw = $('#hv-url').value.trim(); const hl = hvLink(raw);
+      if (!hl) { m.err = raw ? "That isn't a Hy-Vee product link. Open the product on hy-vee.com (Aisles Online) and copy the address: it has /aisles-online/p/ and a number in it." : 'Paste a Hy-Vee product link first.'; m.focus = 'hv-url'; return renderModal(); }
+      const qty = Math.max(1, Math.min(24, +$('#hv-qty').value || 1)), label = $('#hv-label').value.trim();
+      keepBuy(m.key, () => { S.walmart.hyvee = {...(S.walmart.hyvee || {}), [m.key]: {url: hl.url, qty, label, name: m.name}}; saveWalmart(); });
+      closeModal(); render(); toast('Hy-Vee product saved'); return;
     }
-    case 'hvremove': { const m = S.modal; const map = {...(S.walmart.hyvee || {})}; delete map[m.key]; S.walmart.hyvee = map; saveWalmart(); closeModal(); render(); toast('Hy-Vee product removed'); return; }
+    case 'hvremove': { const m = S.modal; keepBuy(m.key, () => { const map = {...(S.walmart.hyvee || {})}; delete map[m.key]; S.walmart.hyvee = map; saveWalmart(); }); closeModal(); render(); toast('Hy-Vee product removed'); return; }
     case 'wmedit': S.wmEdit = !S.wmEdit; S.buyOpen = null; return render();
     // how many to buy, this week only: back at the computed count means no edit, so later recipe changes still flow through
     case 'buy': case 'buyuse': { const k = t.dataset.key, n = Math.max(0, Math.min(24, Math.round(+t.dataset.n) || 0)), auto = +t.dataset.auto; editWeek(w => { w.buy ||= {}; if (n === auto) delete w.buy[k]; else w.buy[k] = {n, was: auto}; }); return; }
@@ -4070,7 +4091,8 @@ document.addEventListener('change', e => {
     const w = getWeek(curStart()); if ((w.need || []).includes(name)) editWeek(w => { w.need = w.need.filter(x => x !== name); });
     render(); toast(`Added ${name} to your pantry. It'll stay off the list.`, true); return;
   }
-  if (t.dataset.store) { const stores = {...(S.walmart.stores || {})}; if (t.value === 'walmart') delete stores[t.dataset.store]; else stores[t.dataset.store] = t.value; S.walmart = {...S.walmart, stores}; saveWalmart(); render(); toast(t.value === 'walmart' ? 'Moved to Walmart' : `Moved to ${STORE_NAME[t.value] || t.value}. It'll stay there every week.`); return; }
+  if (t.dataset.store) { const k = t.dataset.store, hvBefore = storeOf(k) === 'hyvee' || t.value === 'hyvee'; const move = () => { const stores = {...(S.walmart.stores || {})}; if (t.value === 'walmart') delete stores[k]; else stores[k] = t.value; S.walmart = {...S.walmart, stores}; saveWalmart(); };
+    if (hvBefore) keepBuy(k, move); else move(); render(); toast(t.value === 'walmart' ? 'Moved to Walmart' : `Moved to ${STORE_NAME[t.value] || t.value}. It'll stay there every week.`); return; }
   if (t.dataset.draftcat) { const w = getWeek(curStart()); w.days[t.dataset.draftcat].cat = t.value; return; }
   if (t.dataset.cat) { const id = t.dataset.cat; const v = t.value; editWeek(w => { if (v !== 'LO') dropLeftoverLink(w, id); const d = w.days[id]; d.cat = v; d.locked = false; d.rid = NOCOOK.some(n=>n[0]===v) || !v ? null : pick(v, w, id); }); if (v === 'TBD' && !getWeek(curStart()).days[id]?.note) openModal({type:'note', day:id, focus:'note-text'}); return; }
   if (t.dataset.check) { const k = t.dataset.check; editWeek(w => { w.checked ||= {}; if (t.checked) w.checked[k] = true; else delete w.checked[k]; }); return; }
