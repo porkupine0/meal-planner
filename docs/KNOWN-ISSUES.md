@@ -64,3 +64,4 @@ Recipe import (Dec 20):
 - Editing an ingredient line on the review form drops that line's product link (links must match a saved line exactly).
 - The claude.ai copy can't import from a web address, and imports photos only if the artifact is republished with `sample: {images: true}`.
 
+Hy-Vee pickup (Dec 20): Hy-Vee has no public add-to-cart or list-import link, so its items go out as a copied list plus a link per item, not a one-tap cart. The URL patterns (`/aisles-online/p/<number>` for a product, `/aisles-online/search?search=` for a search) come from web search summaries, because hy-vee.com is blocked from the build machine; if Hy-Vee changes them, the search links break first. A phone still on an older version shows a Hy-Vee item with Walmart's menu and leaves it out of its cart and lists (the store and product are kept when it saves).

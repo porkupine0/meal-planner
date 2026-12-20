@@ -110,4 +110,30 @@ SP['plan-draft-both'] = async ({ browser, docs, prof }) => { // week unplanned o
   const fin = cnt(R.store[WID]); if (!R.store[WID]) lost.push('week missing'); else if (fin < 5) lost.push('plan wiped: only ' + fin + ' nights planned in the shared week');
   return { lost, relay: R, phones: [A, B] };
 };
+// An old phone (the app before Hy-Vee, OLD_REF, default 84b0cc6) and a new one share a board. The new phone moves items to Hy-Vee and
+// saves Hy-Vee products while the old phone moves another item to Sam's and picks a Walmart product. Nothing either saves may be lost:
+// the old phone doesn't know the Hy-Vee store or walmart.hyvee, and keeps them as they are.
+let OLD_HTML = null;
+SP['hyvee-old-phone'] = async ({ browser, docs, prof }) => {
+  OLD_HTML ||= require('child_process').execSync(`git show ${process.env.OLD_REF || '84b0cc6'}:index.html`, { cwd: __dirname, maxBuffer: 1 << 26 }).toString();
+  const R = new H.Relay(clone(docs)); const A = await H.phone(browser, R, 'A', { lat: prof }), B = await H.phone(browser, R, 'B', { lat: prof, html: OLD_HTML });
+  if (await B.ev(() => 'hvPick' in __T)) throw new Error('phone B is not running the old app');
+  await go(A, 'grocery'); await go(B, 'grocery');
+  const ik = (await A.ev(() => [...document.querySelectorAll('select[data-store]')].map(s => s.dataset.store))).filter(k => k.startsWith('i:')).map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const [x1, x2, y, z] = ik; const sel = k => 'select[data-store="' + k.replace(/"/g, '\\"') + '"]';
+  const setSel = (P, k, v) => P.ev(([s, v]) => { const e = document.querySelector(s); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); }, [sel(k), v]);
+  const hvSave = async (k, id) => { await setSel(A, k, 'hyvee'); await sleep(120); await click(A, '#hv-box [data-act="hvset"][data-key="' + k + '"]'); await sleep(60); await setIn(A, '#hv-url', 'https://www.hy-vee.com/aisles-online/p/' + id); await click(A, '[data-act="hvsave"]'); };
+  // the board already has one Hy-Vee item with a product when the old phone loads it
+  await hvSave(x1, '1111111'); await H.quiesce(R, 600); await go(B, 'grocery');
+  const oldWm = async () => { await setSel(B, y, 'sams'); await sleep(rnd([80, 300])); await go(B, 'grocery'); await click(B, '[data-act="wmedit"]'); await sleep(80);
+    await click(B, '[data-act="wmset"][data-key="' + z + '"]'); await sleep(60); await setIn(B, '#wm-url', 'https://www.walmart.com/ip/99887766'); await click(B, '[data-act="wmsave"]'); };
+  await Promise.all([hvSave(x2, '2222222'), sleep(rnd([0, 700])).then(oldWm)]); await H.quiesce(R);
+  const w = R.store['app/walmart'] || {}, st = w.stores || {}, hv = w.hyvee || {}, lost = [];
+  if (st[x1] !== 'hyvee') lost.push('store ' + x1); if (st[x2] !== 'hyvee') lost.push('store ' + x2); if (st[y] !== 'sams') lost.push('sams ' + y);
+  if (!/1111111/.test(hv[x1]?.url || '')) lost.push('hyvee ' + x1); if (!/2222222/.test(hv[x2]?.url || '')) lost.push('hyvee ' + x2);
+  if ((w.map || {})[z]?.id !== '99887766') lost.push('walmart ' + z);
+  const onB = await B.ev(() => __T.S.walmart); if (!/2222222/.test(JSON.stringify(onB.hyvee || {}))) lost.push('old phone dropped hyvee from memory');
+  // the old phone saves its whole walmart doc in local mode: the Hy-Vee picks it holds are written back with it
+  return { lost, relay: R, phones: [A, B] };
+};
 module.exports = { SP };

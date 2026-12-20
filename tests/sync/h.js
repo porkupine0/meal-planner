@@ -56,6 +56,8 @@ async function phone(browser, relay, name, o = {}) {
     return r;
   });
   if (o.ls) await page.addInitScript(({ ls }) => { try { if (sessionStorage.getItem('__seeded')) return; sessionStorage.setItem('__seeded', '1'); for (const [k, v] of Object.entries(ls)) localStorage.setItem(k, v); } catch {} }, { ls: o.ls });
+  // o.html: serve this index.html instead of the repo's (an old version of the app, as on a phone that hasn't updated)
+  if (o.html) await ctx.route(u => /^http:\/\/localhost:\d+\/(?:index\.html)?(?:\?|$)/.test(u.href), r => r.fulfill({ contentType: 'text/html', body: o.html }));
   await page.addInitScript(v => { window.__FBINIT = v; }, o.fbInit || {});
   await page.goto(`http://localhost:${PORT}/?debug&nosw`);
   await page.waitForFunction(() => window.__T && __T.S.recipes.length, null, { timeout: 20000 });
