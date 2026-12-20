@@ -121,6 +121,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .chip.iron{background:var(--surface-2);color:var(--tomato);box-shadow:inset 0 0 0 1px var(--tomato-soft)}
 .chip.new{background:var(--surface-2);color:var(--ink)}
 .chip.warn{background:var(--sun-soft);color:var(--sun)}
+button.chip.found{border:1px dashed var(--sky);background:var(--sky-soft);color:var(--sky);cursor:pointer;font:inherit;font-size:12px;font-weight:700;white-space:normal;text-align:left}
 .section-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 12px}
 .section-h h1{font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1.05}
 .section-h h2{font-size:20px;font-weight:700}
@@ -2945,7 +2946,10 @@ function walmartModel(m){
   const url = mapped.length ? WM_CART + mapped.map(x => `${x.p.id}|${x.n}`).join(',') : '';
   return {mapped, missing, url};
 }
-const wmBtn = (key, name, parts) => { const p = wmPick(key, name, parts); const on = !!p; return `<button class="wm-btn ${on?'on':''}" data-act="wmset" data-key="${esc(key)}" data-name="${esc(name)}" title="${on ? esc(p.label || 'Change the Walmart product') : 'Choose the Walmart product'}">${on ? (p.auto ? (/^Great Value/.test(p.label) ? 'Great Value ✓' : 'Default ✓') : 'Walmart ✓') : '+ Walmart'}</button>`; };
+const wmBtn = (key, name, parts) => { const p = wmPick(key, name, parts); const on = !!p, found = on && ownWm(key) && p.auto; return `<button class="wm-btn ${found ? 'found' : on ? 'on' : ''}" data-act="wmset" data-key="${esc(key)}" data-name="${esc(name)}" title="${on ? esc(p.label || 'Change the Walmart product') : 'Choose the Walmart product'}">${found ? 'Found · check' : on ? (p.auto ? (/^Great Value/.test(p.label) ? 'Great Value ✓' : 'Default ✓') : 'Walmart ✓') : '+ Walmart'}</button>`; };
+// a product Find links saved for this item at its store, still waiting for a person to check it: 'walmart', 'hyvee' or null
+const foundAt = key => { const st = storeOf(key); if (st === 'walmart') { const p = (S.walmart.map || {})[key]; return p && p.id && p.auto ? st : null; } if (st === 'hyvee') { const p = hvPick(key); return p && p.auto ? st : null; } return null; };
+const foundChip = (key, name) => { const st = foundAt(key); return st ? `<button class="chip found" data-act="${st === 'hyvee' ? 'hvset' : 'wmset'}" data-key="${esc(key)}" data-name="${esc(name)}">Found automatically, tap to check</button>` : ''; };
 const hvBtn = (key, name) => { const p = hvPick(key); return `<button class="wm-btn ${p ? (p.auto ? 'found' : 'on') : ''}" data-act="hvset" data-key="${esc(key)}" data-name="${esc(name)}" title="${p ? esc(p.label || 'Change the Hy-Vee product') : 'Choose the Hy-Vee product'}">${p ? (p.auto ? 'Found · check' : 'Hy-Vee ✓') : '+ Hy-Vee'}</button>`; };
 // Hy-Vee items still to get, with the product picked for each (or none): the Hy-Vee section and the copied Hy-Vee list use it
 const hyveeItems = m => groceryEntries(m).filter(e => !e.checked && e.store === 'hyvee' && (e.packs !== 0 || e.opt)).map(e => ({...e, p: hvPick(e.key)})).sort((x, y) => x.name.localeCompare(y.name));
@@ -2984,6 +2988,7 @@ function viewGrocery(){
     const p = edit && storeOf(wmKey) === 'walmart' ? wmPick(wmKey, name, parts) : null, hp = edit && storeOf(wmKey) === 'hyvee' ? hvPick(wmKey) : null;
     if (!bl) { bl = buyLine(wmKey, name, {key: wmKey}); if (bl.n > 1 && !bl.diff && !bl.step && !bl.stale) sub = `<button class="chip buyn" data-act="buyopen" data-key="${esc(wmKey)}" aria-label="Buy ${bl.n}. Change how many">Buy ${bl.n}</button>` + (sub ? ' ' + sub : ''); } // milk and bread for a big house
     if (bl.n === 0 && !bl.opt0) cls = (cls || '') + ' skip';
+    const fc = foundChip(wmKey, name); if (fc) sub = (sub ? sub + ' ' : '') + fc;
     const prod = (p ? `<div class="it-prod">${esc(p.label || 'Your Walmart product')}</div>` : hp ? `<div class="it-prod">${esc(hp.label || 'Your Hy-Vee product')}</div>` : '') + bl.html;
     const html = li(k, name, qty, sub, `<span class="it-x row">${edit && storeOf(wmKey) === 'walmart' && !isBooze(name) ? wmBtn(wmKey, name, parts) : ''}${edit && storeOf(wmKey) === 'hyvee' ? hvBtn(wmKey, name) : ''}${storeSel(wmKey, name)}${extra}</span>`, cls, prod);
     if (ch[k]) { done.push(html); return ''; } return html; };
@@ -3004,10 +3009,10 @@ function viewGrocery(){
   const t = new Date(); const midweek = groceryFrom({...w, listAll: false});
   return `<div class="g-wrap"><div class="section-h"><div><div class="label">${m.from ? `${esc(fmtD(parseISO(m.from)))} – ${MON[dates.at(-1).getMonth()]} ${dates.at(-1).getDate()}` : `${MON[dates[0].getMonth()]} ${dates[0].getDate()} – ${MON[dates.at(-1).getMonth()]} ${dates.at(-1).getDate()}`} · ${planned + (m.slotMeals || 0)} meal${planned + (m.slotMeals || 0) === 1 ? '' : 's'}${m.slotDrinks ? ` · ${m.slotDrinks} drink${m.slotDrinks === 1 ? '' : 's'}` : ''}</div><h1>Grocery list</h1></div>
     <div class="row"><button class="btn" data-act="copylist" ${m.total?'':'disabled'}>${I.share}Send list</button></div></div>
-    ${(() => { const ents = groceryEntries(m).filter(e => !e.checked); const nS = ents.filter(e => e.store === 'sams').length, nH = ents.filter(e => e.store === 'hyvee').length, nW = ents.length - nS - nH, nSbuy = ents.filter(e => e.store === 'sams' && e.packs > 0).length, nHbuy = hyveeItems(m).length;
+    ${(() => { const ents = groceryEntries(m).filter(e => !e.checked); const nS = ents.filter(e => e.store === 'sams').length, nH = ents.filter(e => e.store === 'hyvee').length, nW = ents.length - nS - nH, nSbuy = ents.filter(e => e.store === 'sams' && e.packs > 0).length, nHbuy = hyveeItems(m).length, nFind = findEntsWeek().filter(needsLink).length;
       // In the store the list comes first: one compact row for ordering, and a sticky bar with progress and the store filter.
       return `${edit ? `<div class="wm-bar editing"><div class="grow"><b>Pick Walmart products</b><div class="muted" style="font-size:13px">Tap a product to change it, or <b>+ Walmart</b> to pick one. Each pick is saved for every week. Use <b>−</b> and <b>+</b> to change how many to buy this week; 0 skips it.</div></div><button class="btn primary" data-act="wmedit">Done</button></div>`
-        : `<div class="order-row">${n ? `<a class="btn primary" href="${esc(wm.url)}" target="_blank" rel="noopener" data-wmcart aria-label="Add ${n} product${n === 1 ? '' : 's'} to Walmart cart">${I.cart}Walmart cart · ${n}</a>` : `<button class="btn primary" data-act="wmedit">${I.cart}Set up Walmart pickup</button>`}${nSbuy ? `<button class="btn" data-act="sendsams" aria-label="Send Sam's Club list, ${nSbuy} item${nSbuy === 1 ? '' : 's'}">${I.share}Sam's list · ${nSbuy}</button>` : ''}${nHbuy ? `<a class="btn" href="#hv-box" data-act="hvjump" aria-label="Hy-Vee pickup, ${nHbuy} item${nHbuy === 1 ? '' : 's'}">${I.cart}Hy-Vee · ${nHbuy}</a>` : ''}${n ? `<button class="btn ghost" data-act="wmedit">Check products</button>` : ''}</div>`}
+        : `<div class="order-row">${n ? `<a class="btn primary" href="${esc(wm.url)}" target="_blank" rel="noopener" data-wmcart aria-label="Add ${n} product${n === 1 ? '' : 's'} to Walmart cart">${I.cart}Walmart cart · ${n}</a>` : `<button class="btn primary" data-act="wmedit">${I.cart}Set up Walmart pickup</button>`}${nSbuy ? `<button class="btn" data-act="sendsams" aria-label="Send Sam's Club list, ${nSbuy} item${nSbuy === 1 ? '' : 's'}">${I.share}Sam's list · ${nSbuy}</button>` : ''}${nHbuy ? `<a class="btn" href="#hv-box" data-act="hvjump" aria-label="Hy-Vee pickup, ${nHbuy} item${nHbuy === 1 ? '' : 's'}">${I.cart}Hy-Vee · ${nHbuy}</a>` : ''}${n ? `<button class="btn ghost" data-act="wmedit">Check products</button>` : ''}${nFind ? `<button class="btn ghost" data-act="findlinks" aria-label="Find product links for ${nFind} item${nFind === 1 ? '' : 's'}">${I.wand}Find links · ${nFind}</button>` : ''}</div>`}
         ${midweek ? `<div class="chips" role="group" aria-label="Which nights"><button class="chipbtn" data-act="listscope" data-v="rest" aria-pressed="${!w.listAll}">From today</button><button class="chipbtn" data-act="listscope" data-v="all" aria-pressed="${!!w.listAll}">Whole week</button>${!w.listAll && m.skipped ? `<span class="muted" style="font-size:13px;align-self:center">${m.skipped} earlier night${m.skipped > 1 ? 's' : ''} left off</span>` : ''}</div>` : ''}
       <div class="g-sticky">
         ${nS || nH ? `<div class="chips" role="group" aria-label="Show items for">${[['all','All',ents.length],['walmart','Walmart',nW],...(nS ? [['sams',"Sam's Club",nS]] : []),...(nH ? [['hyvee','Hy-Vee',nH]] : [])].map(([v,l,c]) => `<button class="chipbtn" data-act="storeview" data-v="${v}" aria-pressed="${view === v}">${l} <span class="muted">${c}</span></button>`).join('')}</div>` : ''}
@@ -3256,6 +3261,119 @@ async function aiAskBlocks(content, {tools} = {}){
 function replyText(resp){
   const c = resp.content || []; let i = c.length; while (i > 0 && c[i - 1].type === 'text') i--;
   return c.slice(i).map(b => b.text).join('') || c.filter(b => b.type === 'text').map(b => b.text).join('');
+}
+// ---------- Find links ----------
+// Items with no product at their store (no pick of yours, no built-in default) get one: first from the product links a recipe page
+// carried (r.pl, kept by recipe import), then from one Claude request that searches walmart.com / hy-vee.com. Both are saved with
+// auto: 1 ("Found automatically, tap to check") in the same maps as your own picks. A product you chose is never replaced.
+const FIND_MAX = 25; // items per search; tap again for the rest
+const ownWm = key => { const p = (S.walmart.map || {})[key]; return !!(p && (p.id || p.off)); };
+// a product page's name from its address: walmart.com/ip/<name>/<id>, hy-vee.com/aisles-online/p/<id>/<name>
+const slugLabel = url => { try { const p = new URL(url).pathname.split('/').filter(Boolean); const s = p[0] === 'ip' && p.length > 2 ? p[1] : p[1] === 'p' && p[3] ? p[3] : '';
+  return decodeURIComponent(s).replace(/[-+_]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120); } catch { return ''; } };
+const needsLink = e => e.store === 'walmart' ? !isBooze(e.name) && !ownWm(e.key) && !wmPick(e.key, e.name, e.parts) : e.store === 'hyvee' ? !hvPick(e.key) : false;
+// what to look for: this week's list (not checked off), or one recipe's ingredients (what would go on the list)
+function findEntsWeek(){
+  const m = groceryModel(); const byKey = {}; for (const g of Object.values(m.groups)) byKey['i:' + g.core] = g;
+  return groceryEntries(m).filter(e => !e.checked).map(e => { const g = byKey[e.key]; return {key: e.key, name: g ? g.name : e.name, label: e.name, parts: g ? g.parts : [], qty: e.qty, packs: e.packs, store: e.store}; });
+}
+function findEntsRecipe(r){
+  const pantry = new Map((S.settings.pantry || []).map(p => [p.name.toLowerCase(), p.on])); const out = new Map();
+  for (const it0 of ingOf(r)) { const it1 = grocerySwap(it0, r); if (NOT_GROCERY.test(it1.name) || pantry.get(pantryKey(it1, pantry)) === true) continue;
+    const it = asLeanBeef(it1), key = 'i:' + (it.core || it.key); const e = out.get(key) || {key, name: it.name, label: cap(it.name), parts: [], store: storeOf(key)}; e.parts.push(it); out.set(key, e); }
+  return [...out.values()].map(e => ({...e, qty: qtyText(e.parts)}));
+}
+function findRecipesWeek(){
+  const w = getWeek(curStart()), ids = new Set();
+  for (const day of Object.values(w.days || {})) { if (day.rid) ids.add(day.rid); if (day.side) ids.add(day.side); for (const sl of daySlots(day)) if (sl.r) ids.add(sl.r.id); }
+  return [...ids].map(id => S.byId[id]).filter(Boolean);
+}
+// Saves an automatic pick unless the item already has a product there (yours, a default, or one found earlier).
+function saveFound(key, name, store, url, label){
+  if (store === 'walmart') { const id = /walmart\.com/i.test(url) && wmItemId(url); if (!id || ownWm(key) || wmPick(key, name)) return false;
+    S.walmart.map = {...(S.walmart.map || {}), [key]: {id, url: url.split('#')[0], qty: 1, label: label || slugLabel(url), name: cap(name), auto: 1}}; return true; }
+  const hl = hvLink(url); if (!hl || hvPick(key)) return false;
+  S.walmart.hyvee = {...(S.walmart.hyvee || {}), [key]: {url: hl.url, qty: 1, label: label || slugLabel(hl.url), name: cap(name), auto: 1}}; return true;
+}
+// 1) the recipe's own product links. Each link's line is parsed the same way the list does it, so it lands on the same item.
+function applyRecipeLinks(recipes, ents){
+  const byKey = new Map(ents.map(e => [e.key, e])), got = [];
+  for (const r of recipes) for (const x of Array.isArray(r.pl) ? r.pl : []) {
+    if (!x || typeof x.url !== 'string' || !r.i.includes(x.i)) continue; // a line edited since the import has lost its link
+    const store = /(^|\.)walmart\.com\//i.test(x.url.replace(/^https?:\/\//i, '')) ? 'walmart' : hvLink(x.url) ? 'hyvee' : null; if (!store) continue;
+    for (const it0 of parseIngredient(x.i)) { const it = asLeanBeef(grocerySwap(it0, r)), e = byKey.get('i:' + (it.core || it.key)); if (!e) continue;
+      if (saveFound(e.key, e.name, store, x.url, '')) got.push({...e, store, how: 'recipe', p: store === 'walmart' ? S.walmart.map[e.key] : S.walmart.hyvee[e.key]}); }
+  }
+  return got;
+}
+function findPrompt(items){
+  return `You are finding grocery products for a family's weekly pickup order. For each item below, search that store's website and choose ONE product.
+
+Rules:
+- Walmart items: a walmart.com product page, like https://www.walmart.com/ip/Great-Value-Sour-Cream-16-oz/10450114
+- Hy-Vee items: a Hy-Vee Aisles Online product page, like https://www.hy-vee.com/aisles-online/p/1234567
+- Prefer the store brand (Great Value at Walmart, Hy-Vee brand at Hy-Vee) when there is one.
+- Choose a package size that covers the amount the recipes need with little left over. The plain, everyday version: not organic or a specialty version unless the item says so.
+- Fresh produce: the store's own loose or bagged produce.
+- Only give an address you saw in your search results. Never guess or build one. If you can't find a good match, answer none for that item.
+- No alcohol.
+
+Items (number. store | item | amount the recipes need):
+${items.map((e, n) => `${n + 1}. ${e.store === 'hyvee' ? 'Hy-Vee' : 'Walmart'} | ${e.name}${e.qty ? ` | ${e.qty}` : ''}${e.packs > 1 ? ` (about ${e.packs} packages)` : ''}`).join('\n')}
+
+Reply with only a JSON object, no other text, in exactly this shape:
+{"items": [{"n": 1, "url": "https://www.walmart.com/ip/...", "label": "product name with its size, like Great Value Sour Cream, 16 oz"}, {"n": 2, "none": true}]}`;
+}
+// 2) one Claude request with web search for the rest. Returns [{e, url, label}] for the answers that check out: the right store,
+// a product address, and an item number that appears in what the search actually returned (so nothing made up is saved).
+async function findSearch(items){
+  const resp = await aiAskBlocks(findPrompt(items), {tools: [{type: 'web_search_20260318', name: 'web_search', max_uses: Math.min(40, items.length * 2 + 2)}]});
+  const txt = replyText(resp), a = txt.indexOf('{'), b = txt.lastIndexOf('}'); if (a < 0 || b < a) throw {code: 'bad_output'};
+  const o = JSON.parse(txt.slice(a, b + 1)); if (!o || !Array.isArray(o.items)) throw {code: 'bad_output'};
+  const seen = JSON.stringify((resp.content || []).filter(x => x.type !== 'text'));
+  const out = [];
+  for (const x of o.items) { const e = items[(+x?.n || 0) - 1]; if (!e || x.none || typeof x.url !== 'string') continue;
+    const url = x.url.trim(), id = e.store === 'walmart' ? /(^|\.)walmart\.com\/ip\//i.test(url.replace(/^https?:\/\//i, '')) && wmItemId(url) : hvItemId(url);
+    if (!id || !seen.includes(id)) continue;
+    out.push({e, url: /^https?:/i.test(url) ? url : 'https://' + url, label: String(x.label || '').trim().slice(0, 120)}); }
+  return out;
+}
+async function runFind(m){
+  const r = m.rid && S.byId[m.rid];
+  const ents = (r ? findEntsRecipe(r) : findEntsWeek()).filter(needsLink); m.total = ents.length;
+  const show = () => { if (S.modal === m) renderModal(); };
+  if (!ents.length) { m.state = 'done'; return show(); }
+  m.fromLinks = applyRecipeLinks(r ? [r] : findRecipesWeek(), ents); if (m.fromLinks.length) { saveWalmart(); render(); }
+  const rest = ents.filter(needsLink); m.left = rest.length;
+  if (!rest.length) { m.state = 'done'; return show(); }
+  const mode = aiMode();
+  if (mode !== 'key') { m.state = 'done'; m.blocked = IN_CLAUDE || mode === 'sample' ? 'claude' : 'key'; m.none = rest; return show(); }
+  const items = rest.slice(0, FIND_MAX); m.more = rest.length - items.length; m.searching = items.length; m.state = 'search'; show();
+  try {
+    const found = await findSearch(items); m.found = [];
+    for (const f of found) if (saveFound(f.e.key, f.e.name, f.e.store, f.url, f.label)) m.found.push({...f.e, p: f.e.store === 'walmart' ? S.walmart.map[f.e.key] : S.walmart.hyvee[f.e.key]});
+    if (m.found.length) saveWalmart();
+    const hit = new Set(m.found.map(x => x.key)); m.none = items.filter(e => !hit.has(e.key)); m.state = 'done';
+  } catch (e) { m.state = 'error'; m.err = e?.code === 'bad_output' || e instanceof SyntaxError ? "Claude's answer didn't come back as a product list. Try again." : e?.code === 'paused' ? 'The search took too long. Try again.' : e?.code === 'refusal' ? "Claude couldn't search for these. Try again later." : aiErrorText(e); }
+  render(); show();
+}
+function findBody(m){
+  const store = e => e.store === 'hyvee' ? 'Hy-Vee' : 'Walmart';
+  const row = (e, note) => `<li><div class="it-b"><div class="it-name">${esc(e.label || cap(e.name))} <span class="muted">· ${store(e)}</span></div><div class="it-for">${note}</div></div>${e.p ? `<button class="wm-btn found it-x" data-act="${e.store === 'hyvee' ? 'hvset' : 'wmset'}" data-key="${esc(e.key)}" data-name="${esc(e.label || cap(e.name))}">Check</button>` : `<a class="btn sm it-x" href="${esc(e.store === 'hyvee' ? hvSearch(e.name) : wmSearch(e.name))}" target="_blank" rel="noopener">Search</a>`}</li>`;
+  const lbl = e => esc(e.p && e.p.label || 'Item #' + (e.p && (e.p.id || hvItemId(e.p.url)) || ''));
+  if (m.state === 'start') return `<div class="ai-wait"><div class="spin"></div><b style="color:var(--ink)">Looking for links…</b></div>`;
+  if (m.state === 'search') return `<div class="ai-wait" role="status"><div class="spin"></div><b style="color:var(--ink)">Claude is searching ${m.searching === 1 ? 'for 1 product' : `for ${m.searching} products`}…</b><span>This can take a minute or two. You can close this: what's found is saved when it's done.</span></div>
+    ${(m.fromLinks || []).length ? `<p class="muted" style="margin:0;font-size:13.5px">${m.fromLinks.length} came from the recipe's own links.</p>` : ''}`;
+  const parts = [];
+  if (!m.total) parts.push(`<p style="margin:0">Every item ${m.rid ? 'in this recipe ' : 'on the list '}already has a product (yours or a built-in one), or is bought somewhere without product links. Nothing to find.</p>`);
+  if (m.state === 'error') parts.push(`<p style="margin:0;color:var(--tomato)">${esc(m.err)}</p>`);
+  if ((m.fromLinks || []).length) parts.push(`<h3 style="font-size:16px;margin:0">From the recipe's own links <span class="muted">${m.fromLinks.length}</span></h3><ul class="items">${m.fromLinks.map(e => row(e, `<b>Found automatically, tap to check:</b> ${lbl(e)}`)).join('')}</ul>`);
+  if ((m.found || []).length) parts.push(`<h3 style="font-size:16px;margin:0">Found by Claude <span class="muted">${m.found.length}</span></h3><ul class="items">${m.found.map(e => row(e, `<b>Found automatically, tap to check:</b> ${lbl(e)}`)).join('')}</ul>`);
+  if (m.blocked) parts.push(`<p style="margin:0;font-size:14.5px">${m.blocked === 'claude' ? `Searching the web for the other ${m.left === 1 ? 'item' : m.left + ' items'} isn't available in this copy. Open Supper Board in your phone's browser with your own Anthropic API key to search.` : `To have Claude search for the other ${m.left === 1 ? 'item' : m.left + ' items'}, add your Anthropic API key in Settings. Searching uses your key.`}</p>${m.blocked === 'key' ? `<div><button class="btn" data-view="settings">Open Settings</button></div>` : ''}`);
+  if ((m.none || []).length && m.state !== 'error') parts.push(`<h3 style="font-size:16px;margin:0">${m.blocked ? 'Still without a product' : 'Not found'} <span class="muted">${m.none.length}</span></h3><p class="muted" style="margin:0;font-size:13px">These stay as search links. Pick a product yourself any time.</p><ul class="items">${m.none.map(e => row(e, esc(e.qty || ''))).join('')}</ul>`);
+  if (m.more > 0 && m.state === 'done') parts.push(`<p class="muted" style="margin:0;font-size:13.5px">${m.more} more ${m.more === 1 ? 'item' : 'items'} to search. Tap Find links again for ${m.more === 1 ? 'it' : 'them'}.</p>`);
+  if (m.state === 'done' && m.total && !(m.fromLinks || []).length && !(m.found || []).length && !m.blocked && !(m.none || []).length) parts.push('<p style="margin:0">Nothing new found.</p>');
+  return `${parts.join('')}<div class="row" style="justify-content:flex-end">${m.state === 'error' ? '<button class="btn" data-act="findlinks" data-again="1">Try again</button>' : ''}<button class="btn primary" data-act="close">Done</button></div>`;
 }
 // ---------- recipe import (photos, web address) ----------
 // Claude reads a recipe from photos or a web page and the Add-a-recipe form opens prefilled for review.
@@ -3668,7 +3786,7 @@ function renderModal(){
       ${twinLine(r)}
       ${r.red && S.settings.redMode !== 'off' ? `<div class="tip" style="margin:0"><b>White-sauce swap:</b> ${esc(SWAP[r.red]||SWAP.other)}</div>`:''}
       ${sp ? `<div class="tip spicy" style="margin:0"><b>Heat on the side:</b> leave out or halve the ${esc(sp)} and pass it at the table.</div>` : ''}
-      <div><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="font-size:18px">Ingredients</h3>${scaleChips(m)}</div>${m.day && m.scale !== 1 ? `<p class="muted" style="margin:0 0 6px;font-size:13.5px">Sized for ${esc(DOWL[parseISO(m.day).getDay()])}: ${esc(fmtQty(m.scale))}× ${famScale(r) !== 1 ? `to feed ${+S.settings.family}` : 'batch'}, the same as the grocery list.</p>` : ''}${r.i.length ? `<ul class="ing">${r.i.map(l => { const x = scaleLine(l, m.scale); const red = m.white && RED_ING.test(cleanName(x)); return `<li class="${isHeader(l.replace(/^[\s•*·\-–]+/,''))?'hdr':''}${red ? ' swapped' : ''}">${esc(x)}${red ? ' <em>(leave out: white-sauce swap)</em>' : ''}</li>`; }).join('')}</ul>` : '<p class="muted">No ingredients saved.</p>'}</div>
+      <div><div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="font-size:18px">Ingredients</h3>${scaleChips(m)}</div>${m.day && m.scale !== 1 ? `<p class="muted" style="margin:0 0 6px;font-size:13.5px">Sized for ${esc(DOWL[parseISO(m.day).getDay()])}: ${esc(fmtQty(m.scale))}× ${famScale(r) !== 1 ? `to feed ${+S.settings.family}` : 'batch'}, the same as the grocery list.</p>` : ''}${r.i.length ? `<ul class="ing">${r.i.map(l => { const x = scaleLine(l, m.scale); const red = m.white && RED_ING.test(cleanName(x)); return `<li class="${isHeader(l.replace(/^[\s•*·\-–]+/,''))?'hdr':''}${red ? ' swapped' : ''}">${esc(x)}${red ? ' <em>(leave out: white-sauce swap)</em>' : ''}</li>`; }).join('')}</ul>` : '<p class="muted">No ingredients saved.</p>'}${(() => { const n = findEntsRecipe(r).filter(needsLink).length; return n ? `<div class="row" style="margin-top:8px;align-items:center"><button class="btn sm" data-act="findlinks" data-rid="${esc(r.id)}">${I.wand}Find links</button><span class="muted" style="font-size:13px">${n} ingredient${n === 1 ? '' : 's'} with no store product yet</span></div>` : ''; })()}</div>
       <div class="dirs"><h3 style="font-size:18px;margin-bottom:6px">Directions</h3>${paras.length ? `<ol class="steps">${paras.map(p=>`<li>${esc(p.replace(/^(?:step\s*)?\d+[.):]\s*/i,''))}</li>`).join('')}</ol>` : '<p class="muted">No directions saved.</p>'}</div>
       ${r.nu ? `<p class="muted" style="margin:0;font-size:13px">${esc(r.nu)}</p>`:''}
       ${kidButtons(r)}
@@ -3743,6 +3861,7 @@ function renderModal(){
     const own = (S.walmart.map || {})[m.key]; const cur = own && own.id ? own : null; const def = wmDefault(m.name);
     title = 'Walmart product';
     body = `<p style="margin:0">Choose the exact Walmart product you buy for <b>${esc(m.name)}</b>. It's saved for every week.</p>
+      ${cur && cur.auto ? `<p class="wm-def" style="margin:0;font-size:13.5px"><b>Found automatically, please check it:</b> <a href="${esc(cur.url || 'https://www.walmart.com/ip/' + cur.id)}" target="_blank" rel="noopener">${esc(cur.label || 'item #' + cur.id)}</a>. Tap <b>Save</b> if it's right, or paste the one you want.</p>` : ''}
       <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px">
         <li><a href="${esc(wmSearch(m.name))}" target="_blank" rel="noopener">Search Walmart for “${esc(m.name)}”</a> and open the product you want.</li>
         <li>Copy its link. In the Walmart app, tap <b>Share</b>, then <b>Copy link</b>.</li>
@@ -3753,6 +3872,9 @@ function renderModal(){
       ${cur ? `<p class="muted" style="margin:0;font-size:13px">Saved item #${esc(cur.id)}. <a href="https://www.walmart.com/ip/${esc(cur.id)}" target="_blank" rel="noopener">View on Walmart</a></p>` : ''}
       ${def ? `<p class="wm-def" style="margin:0;font-size:13.5px">${cur ? 'Default' : own && own.off ? 'Default (turned off)' : 'Using the default'}: <a href="https://www.walmart.com/ip/${esc(def.id)}" target="_blank" rel="noopener">${esc(def.label)}</a>${cur || (own && own.off) ? ` · <button class="linkbtn" data-act="wmdefault">Use this</button>` : ''}</p>` : ''}
       <div class="row" style="justify-content:flex-end">${cur || (def && !(own && own.off)) ? `<button class="btn" data-act="wmremove">${I.trash}${def && !cur ? "Don't add from Walmart" : 'Remove'}</button>` : ''}<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="wmsave">Save</button></div>`;
+  } else if (m.type === 'fl') {
+    title = m.rid && S.byId[m.rid] ? 'Find links: ' + S.byId[m.rid].n : 'Find links';
+    body = findBody(m);
   } else if (m.type === 'hv') {
     const cur = hvPick(m.key);
     title = 'Hy-Vee product';
@@ -4001,6 +4123,7 @@ document.addEventListener('click', async e => {
     case 'sendsams': return shareText(groceryText('sams'), "Sam's Club list", "Sam's Club list");
     case 'sendhyvee': return shareText(groceryText('hyvee'), 'Hy-Vee list', 'Hy-Vee list');
     case 'hvjump': e.preventDefault(); { const b = $('#hv-box'); if (b) b.scrollIntoView({behavior: 'smooth', block: 'start'}); } return;
+    case 'findlinks': { const m = {type:'fl', rid: t.dataset.again ? S.modal?.rid || null : t.dataset.rid || null, state:'start'}; openModal(m); return runFind(m); }
     case 'hvset': return openModal({type:'hv', key:t.dataset.key, name:t.dataset.name, focus:'hv-url'});
     case 'hvsave': {
       const m = S.modal; const raw = $('#hv-url').value.trim(); const hl = hvLink(raw);
@@ -4192,14 +4315,14 @@ async function boot(){
   else if (FB_CONFIG.apiKey) startFirebase();
 }
 // For automated checks only: ?debug exposes the internals.
-if (/[?&]debug\b/.test(location.search)) window.__T = {hvPick, hvItemId, hyveeItems, groceryText, storeOf, saveWalmart, weekDates, flexOf, flexBoundary, ironBanner, ironCfg, isIronDay, ironNext, ironScore, ironTier, inCat, plannable, menuText, daySlots, proteinNote, proteinOf, tileEmoji, nuOf, S, asLeanBeef, parseIngredient, ingOf, cleanName, whiteSwap, swapsList, fitsDay, reminder, groceryModel, groceryEntries, walmartModel, wmDefault, wmPick, packsFor, editWeek, getWeek, curStart, pick, generateWeek, render, scaleLine, aisleOf, FB, setFb: v => { fb = v; }};
+if (/[?&]debug\b/.test(location.search)) window.__T = {hvPick, hvItemId, hyveeItems, findEntsWeek, findEntsRecipe, needsLink, slugLabel, groceryText, storeOf, saveWalmart, weekDates, flexOf, flexBoundary, ironBanner, ironCfg, isIronDay, ironNext, ironScore, ironTier, inCat, plannable, menuText, daySlots, proteinNote, proteinOf, tileEmoji, nuOf, S, asLeanBeef, parseIngredient, ingOf, cleanName, whiteSwap, swapsList, fitsDay, reminder, groceryModel, groceryEntries, walmartModel, wmDefault, wmPick, packsFor, editWeek, getWeek, curStart, pick, generateWeek, render, scaleLine, aisleOf, FB, setFb: v => { fb = v; }};
 if (/[?&]debug\b/.test(location.search)) Object.assign(window.__T || {}, {buyCount, buyState, buyAuto, buyEdit, groceryText, writeWeek, migrateWeekStart});
 if (/[?&]debug\b/.test(location.search)) Object.assign(window.__T || {}, {hasPlan, mealOn, isBoozy, filteredRecipes, rebuildRecipes, menuText, migrateWeekStart});
 if (/[?&]debug\b/.test(location.search)) Object.assign(window.__T || {}, {parseImport, dishPicture, redKind, safeIm, thumbHTML, openImport, setAsk: f => { aiAskBlocks = f; }});
 boot();
 // ---------- updates (GitHub Pages) ----------
 // Home-screen apps keep running an old copy, so check for a newer version when the app is opened or brought back.
-const APP_VERSION = '2026-12-20.2';
+const APP_VERSION = '2026-12-20.3';
 let updateShown = false;
 let lastCheck = 0;
 async function checkForUpdate(){

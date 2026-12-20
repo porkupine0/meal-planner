@@ -65,3 +65,10 @@ Recipe import (Dec 20):
 - The claude.ai copy can't import from a web address, and imports photos only if the artifact is republished with `sample: {images: true}`.
 
 Hy-Vee pickup (Dec 20): Hy-Vee has no public add-to-cart or list-import link, so its items go out as a copied list plus a link per item, not a one-tap cart. The URL patterns (`/aisles-online/p/<number>` for a product, `/aisles-online/search?search=` for a search) come from web search summaries, because hy-vee.com is blocked from the build machine; if Hy-Vee changes them, the search links break first. A phone still on an older version shows a Hy-Vee item with Walmart's menu and leaves it out of its cart and lists (the store and product are kept when it saves).
+
+Find links (Dec 20):
+- Not tried against the real Claude API yet (no key in the build container); the test stubs Claude's reply. The web search tool type is `web_search_20260318`. Answers are only saved when the item number appears in what the search returned, so if the search tool's results don't carry product addresses, fewer items will be found than expected.
+- Hy-Vee product pages may not be indexed well by web search, so Hy-Vee items are likelier to come back as "Not found" (search links).
+- Removing a found Walmart product (Remove in the product window) makes the item "no product" again, so the next Find links may find the same one. Pick your own, or use Don't add from Walmart where a default exists.
+- Pre-existing, seen while testing: "sunflower seed butter" matches the Great Value salted butter default.
+
