@@ -49,6 +49,7 @@ const shot = async (p, n) => { if (SHOTS !== '0') await p.screenshot({ path: pat
       const res = [{ type: 'web_search_result', url: 'https://www.walmart.com/ip/Great-Value-Paper-Towels-6-Rolls/100200300', title: 'Great Value Paper Towels' }];
       const reply = items.map(x => /paper towels/.test(x.name) ? { n: x.n, url: 'https://www.walmart.com/ip/Great-Value-Paper-Towels-6-Rolls/100200300', label: 'Great Value Paper Towels, 6 rolls' }
         : /birthday candles/.test(x.name) ? { n: x.n, url: 'https://www.walmart.com/ip/Made-Up-Candles/400500600', label: 'Not in the results' } // a made-up item number
+        : /dish soap/.test(x.name) ? { n: x.n, url: 'https://evil.example/x.walmart.com/ip/Foo/100200300', label: 'Not walmart.com' } // the right number on another site
         : /^chicken|^onion|^butter/.test(x.name) && x.store === 'Walmart' ? { n: x.n, url: 'https://www.walmart.com/ip/x/' + (700000000 + x.n), label: 'Should not be asked' }
         : { n: x.n, none: true });
       return { content: [{ type: 'server_tool_use', id: 'srv_1', name: 'web_search', input: { query: 'walmart great value paper towels' } }, { type: 'web_search_tool_result', tool_use_id: 'srv_1', content: res },
@@ -78,6 +79,9 @@ const shot = async (p, n) => { if (SHOTS !== '0') await p.screenshot({ path: pat
   await p.click('[data-act="findlinks"]'); await p.waitForTimeout(250);
   ok(await p.evaluate(() => /Claude is searching for \d+ products/.test(document.querySelector('.modal').textContent) && !!document.querySelector('.modal .spin')), 'a progress message shows while Claude searches');
   await shot(p, 'findlinks-searching.png');
+  // closing the window and tapping again while it searches reopens the same search instead of sending a second request
+  await p.click('.modal [data-act="close"]'); await p.waitForTimeout(80); await p.click('[data-act="findlinks"]'); await p.waitForTimeout(80);
+  ok(await p.evaluate(() => window.__calls.length === 1 && /Claude is searching/.test(document.querySelector('.modal')?.textContent || '')), 'tapping Find links again mid-search reopens it, with no second request');
   await p.waitForFunction(() => /Found by Claude|Not found/.test(document.querySelector('.modal')?.textContent || ''), null, { timeout: 5000 });
   const s3 = await p.evaluate(() => ({ calls: window.__calls, wm: __T.S.walmart.map, saved: JSON.parse(localStorage.getItem('sb.app/walmart')).map, body: document.querySelector('.modal').textContent.replace(/\s+/g, ' '),
     search: [...document.querySelectorAll('.modal a[href*="walmart.com/search"]')].map(a => a.getAttribute('href')) }));
@@ -89,7 +93,7 @@ const shot = async (p, n) => { if (SHOTS !== '0') await p.screenshot({ path: pat
   ok(/store brand/.test(pr) && /package size/.test(pr) && /JSON/.test(pr), 'the prompt asks for store brands, a fitting pack size and JSON');
   ok(s3.wm['x:paper towels']?.id === '100200300' && s3.wm['x:paper towels'].auto === 1 && s3.saved['x:paper towels']?.auto === 1, 'paper towels: found, saved with auto: 1');
   ok(!s3.wm['x:birthday candles'], 'a made-up item number (not in the search results) is not saved');
-  ok(!s3.wm['x:dish soap'] && s3.search.some(u => /Dish%20soap|dish%20soap/i.test(u)), 'dish soap: not found, stays as a search link');
+  ok(!s3.wm['x:dish soap'] && s3.search.some(u => /Dish%20soap|dish%20soap/i.test(u)), 'dish soap: an answer on another site (with walmart.com in its path) is refused, and it stays as a search link');
   ok(/Found by Claude 1/.test(s3.body) && /Not found \d+/.test(s3.body) && /Birthday candles/.test(s3.body.split('Not found')[1]) && /Dish soap/.test(s3.body.split('Not found')[1]), 'the result lists 1 found, and birthday candles and dish soap under Not found');
   await shot(p, 'findlinks-done.png');
   ok(await p.evaluate(k => __T.S.walmart.map[k].id === '55555555' && !__T.S.walmart.map[k].auto, seed.keys.saffron), "the person's own saffron pick is still there after the search");

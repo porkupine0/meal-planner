@@ -2239,8 +2239,9 @@ const HV_HOME = 'https://www.hy-vee.com/aisles-online';
 const hvSearch = name => HV_HOME + '/search?search=' + encodeURIComponent(name);
 const hvUrl = id => HV_HOME + '/p/' + id;
 // the link can come inside share text ("Check out … https://www.hy-vee.com/aisles-online/p/123"): find it anywhere
-const HV_LINK_RE = /(?:https?:\/\/)?(?:[\w-]+\.)*hy-vee\.com\/aisles-online\/p\/(\d{3,})(?:[/?#][^\s"'<>]*)?(?=$|[\s"'<>)])/i;
-const hvLink = text => { const t = String(text || '').trim(); const m = t.match(HV_LINK_RE); if (m) return {id: m[1], url: /^https?:/i.test(m[0]) ? m[0].split('#')[0] : 'https://' + m[0].split('#')[0]};
+// (the saved address is always rebuilt on www.hy-vee.com, whatever came before the path)
+const HV_LINK_RE = /(?:https?:\/\/)?(?:[\w-]+\.)*hy-vee\.com(\/aisles-online\/p\/(\d{3,})(?:[/?#][^\s"'<>]*)?)(?=$|[\s"'<>)])/i;
+const hvLink = text => { const t = String(text || '').trim(); const m = t.match(HV_LINK_RE); if (m) return {id: m[2], url: 'https://www.hy-vee.com' + m[1].split('#')[0]};
   const n = t.match(/^(\d{3,})$/); return n ? {id: n[1], url: hvUrl(n[1])} : null; };
 const hvItemId = text => (hvLink(text) || {}).id || null;
 const hvPick = key => { const p = (S.walmart.hyvee || {})[key]; const id = p && hvItemId(p.url); return id ? {...p, id: 'hv' + id, hvId: id} : null; };
@@ -3267,6 +3268,10 @@ function replyText(resp){
 // carried (r.pl, kept by recipe import), then from one Claude request that searches walmart.com / hy-vee.com. Both are saved with
 // auto: 1 ("Found automatically, tap to check") in the same maps as your own picks. A product you chose is never replaced.
 const FIND_MAX = 25; // items per search; tap again for the rest
+// a walmart.com product page (host checked, not just the text), rebuilt on www.walmart.com
+const wmLink = text => { try { const u = new URL(String(text || '').trim()); if (!/^https?:$/.test(u.protocol) || !/(^|\.)walmart\.com$/i.test(u.hostname) || !/^\/ip\//.test(u.pathname)) return null;
+  const id = wmItemId(u.pathname); return id ? {id, url: 'https://www.walmart.com' + u.pathname} : null; } catch { return null; } };
+const linkAt = (store, url) => store === 'walmart' ? wmLink(url) : store === 'hyvee' ? hvLink(url) : null;
 const ownWm = key => { const p = (S.walmart.map || {})[key]; return !!(p && (p.id || p.off)); };
 // a product page's name from its address: walmart.com/ip/<name>/<id>, hy-vee.com/aisles-online/p/<id>/<name>
 const slugLabel = url => { try { const p = new URL(url).pathname.split('/').filter(Boolean); const s = p[0] === 'ip' && p.length > 2 ? p[1] : p[1] === 'p' && p[3] ? p[3] : '';
@@ -3290,8 +3295,8 @@ function findRecipesWeek(){
 }
 // Saves an automatic pick unless the item already has a product there (yours, a default, or one found earlier).
 function saveFound(key, name, store, url, label){
-  if (store === 'walmart') { const id = /walmart\.com/i.test(url) && wmItemId(url); if (!id || ownWm(key) || wmPick(key, name)) return false;
-    S.walmart.map = {...(S.walmart.map || {}), [key]: {id, url: url.split('#')[0], qty: 1, label: label || slugLabel(url), name: cap(name), auto: 1}}; return true; }
+  if (store === 'walmart') { const wl = wmLink(url); if (!wl || ownWm(key) || wmPick(key, name)) return false;
+    S.walmart.map = {...(S.walmart.map || {}), [key]: {id: wl.id, url: wl.url, qty: 1, label: label || slugLabel(wl.url), name: cap(name), auto: 1}}; return true; }
   const hl = hvLink(url); if (!hl || hvPick(key)) return false;
   S.walmart.hyvee = {...(S.walmart.hyvee || {}), [key]: {url: hl.url, qty: 1, label: label || slugLabel(hl.url), name: cap(name), auto: 1}}; return true;
 }
@@ -3300,8 +3305,9 @@ function applyRecipeLinks(recipes, ents){
   const byKey = new Map(ents.map(e => [e.key, e])), got = [];
   for (const r of recipes) for (const x of Array.isArray(r.pl) ? r.pl : []) {
     if (!x || typeof x.url !== 'string' || !r.i.includes(x.i)) continue; // a line edited since the import has lost its link
-    const store = /(^|\.)walmart\.com\//i.test(x.url.replace(/^https?:\/\//i, '')) ? 'walmart' : hvLink(x.url) ? 'hyvee' : null; if (!store) continue;
-    for (const it0 of parseIngredient(x.i)) { const it = asLeanBeef(grocerySwap(it0, r)), e = byKey.get('i:' + (it.core || it.key)); if (!e) continue;
+    const store = wmLink(x.url) ? 'walmart' : hvLink(x.url) ? 'hyvee' : null; if (!store) continue;
+    // only a link at the store the item is bought from (a Walmart link doesn't help an item bought at Hy-Vee)
+    for (const it0 of parseIngredient(x.i)) { const it = asLeanBeef(grocerySwap(it0, r)), e = byKey.get('i:' + (it.core || it.key)); if (!e || e.store !== store) continue;
       if (saveFound(e.key, e.name, store, x.url, '')) got.push({...e, store, how: 'recipe', p: store === 'walmart' ? S.walmart.map[e.key] : S.walmart.hyvee[e.key]}); }
   }
   return got;
@@ -3330,14 +3336,18 @@ async function findSearch(items){
   const resp = await aiAskBlocks(findPrompt(items), {tools: [{type: 'web_search_20260318', name: 'web_search', max_uses: Math.min(40, items.length * 2 + 2)}]});
   const txt = replyText(resp), a = txt.indexOf('{'), b = txt.lastIndexOf('}'); if (a < 0 || b < a) throw {code: 'bad_output'};
   const o = JSON.parse(txt.slice(a, b + 1)); if (!o || !Array.isArray(o.items)) throw {code: 'bad_output'};
-  const seen = JSON.stringify((resp.content || []).filter(x => x.type !== 'text'));
+  // the product pages the search actually returned, by store and item number (every "url" in the tool blocks)
+  const seen = {walmart: new Set(), hyvee: new Set()};
+  const walk = v => { if (Array.isArray(v)) return v.forEach(walk); if (!v || typeof v !== 'object') return; if (typeof v.url === 'string') { const w = wmLink(v.url), h = hvLink(v.url); if (w) seen.walmart.add(w.id); if (h) seen.hyvee.add(h.id); } Object.values(v).forEach(walk); };
+  walk((resp.content || []).filter(x => x.type !== 'text'));
   const out = [];
   for (const x of o.items) { const e = items[(+x?.n || 0) - 1]; if (!e || x.none || typeof x.url !== 'string') continue;
-    const url = x.url.trim(), id = e.store === 'walmart' ? /(^|\.)walmart\.com\/ip\//i.test(url.replace(/^https?:\/\//i, '')) && wmItemId(url) : hvItemId(url);
-    if (!id || !seen.includes(id)) continue;
-    out.push({e, url: /^https?:/i.test(url) ? url : 'https://' + url, label: String(x.label || '').trim().slice(0, 120)}); }
+    const l = linkAt(e.store, /^https?:/i.test(x.url.trim()) ? x.url.trim() : 'https://' + x.url.trim());
+    if (!l || !seen[e.store].has(l.id)) continue;
+    out.push({e, url: l.url, label: String(x.label || '').trim().slice(0, 120)}); }
   return out;
 }
+let findRun = null; // the search in progress: Find links while one runs reopens it instead of paying for a second
 async function runFind(m){
   const r = m.rid && S.byId[m.rid];
   const ents = (r ? findEntsRecipe(r) : findEntsWeek()).filter(needsLink); m.total = ents.length;
@@ -3348,14 +3358,16 @@ async function runFind(m){
   if (!rest.length) { m.state = 'done'; return show(); }
   const mode = aiMode();
   if (mode !== 'key') { m.state = 'done'; m.blocked = IN_CLAUDE || mode === 'sample' ? 'claude' : 'key'; m.none = rest; return show(); }
-  const items = rest.slice(0, FIND_MAX); m.more = rest.length - items.length; m.searching = items.length; m.state = 'search'; show();
+  const items = rest.slice(0, FIND_MAX); m.more = rest.length - items.length; m.searching = items.length; m.state = 'search'; findRun = m; show();
   try {
     const found = await findSearch(items); m.found = [];
     for (const f of found) if (saveFound(f.e.key, f.e.name, f.e.store, f.url, f.label)) m.found.push({...f.e, p: f.e.store === 'walmart' ? S.walmart.map[f.e.key] : S.walmart.hyvee[f.e.key]});
     if (m.found.length) saveWalmart();
     const hit = new Set(m.found.map(x => x.key)); m.none = items.filter(e => !hit.has(e.key)); m.state = 'done';
   } catch (e) { m.state = 'error'; m.err = e?.code === 'bad_output' || e instanceof SyntaxError ? "Claude's answer didn't come back as a product list. Try again." : e?.code === 'paused' ? 'The search took too long. Try again.' : e?.code === 'refusal' ? "Claude couldn't search for these. Try again later." : aiErrorText(e); }
-  render(); show();
+  finally { findRun = null; }
+  // redraw only if no other window is open: render() rebuilds an open window and would drop what's typed in it
+  if (!S.modal || S.modal === m) render();
 }
 function findBody(m){
   const store = e => e.store === 'hyvee' ? 'Hy-Vee' : 'Walmart';
@@ -4123,7 +4135,7 @@ document.addEventListener('click', async e => {
     case 'sendsams': return shareText(groceryText('sams'), "Sam's Club list", "Sam's Club list");
     case 'sendhyvee': return shareText(groceryText('hyvee'), 'Hy-Vee list', 'Hy-Vee list');
     case 'hvjump': e.preventDefault(); { const b = $('#hv-box'); if (b) b.scrollIntoView({behavior: 'smooth', block: 'start'}); } return;
-    case 'findlinks': { const m = {type:'fl', rid: t.dataset.again ? S.modal?.rid || null : t.dataset.rid || null, state:'start'}; openModal(m); return runFind(m); }
+    case 'findlinks': { if (findRun) return openModal(findRun); const m = {type:'fl', rid: t.dataset.again ? S.modal?.rid || null : t.dataset.rid || null, state:'start'}; openModal(m); return runFind(m); }
     case 'hvset': return openModal({type:'hv', key:t.dataset.key, name:t.dataset.name, focus:'hv-url'});
     case 'hvsave': {
       const m = S.modal; const raw = $('#hv-url').value.trim(); const hl = hvLink(raw);
