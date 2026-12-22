@@ -3243,7 +3243,7 @@ async function aiAskBlocks(content, {tools} = {}){
   // a long server-tool turn can pause: send it back unchanged so the server carries on (a few times at most)
   for (let n = 0; n < 4; n++) {
     resp = await client.beta.messages.create({
-      model: 'claude-opus-5-5', max_tokens: 16000,
+      model: 'claude-opus-5-6', max_tokens: 16000,
       betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
       output_config: {effort: 'medium'},
       ...(tools ? {tools} : {}), ...(container ? {container} : {}),
@@ -4334,7 +4334,7 @@ if (/[?&]debug\b/.test(location.search)) Object.assign(window.__T || {}, {parseI
 boot();
 // ---------- updates (GitHub Pages) ----------
 // Home-screen apps keep running an old copy, so check for a newer version when the app is opened or brought back.
-const APP_VERSION = '2026-12-20.3';
+const APP_VERSION = '2026-12-21.1';
 let updateShown = false;
 let lastCheck = 0;
 async function checkForUpdate(){
